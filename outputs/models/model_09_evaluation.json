@@ -1,0 +1,8 @@
+{
+  "model_id": "MODEL_09_EVACUATION_ROUTE_ASSESSMENT",
+  "total_study_segments": 42,
+  "affected_segments_count": 3,
+  "route_data_completeness": 1.0,
+  "route_comparison_available": true,
+  "uncertainty_indicator": 0.205
+}

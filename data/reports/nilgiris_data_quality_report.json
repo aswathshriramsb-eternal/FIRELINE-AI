@@ -1,0 +1,100 @@
+{
+  "status": "PASS",
+  "study_area": {
+    "name": "Ooty\u2013Coonoor Forest & Ghat Corridor",
+    "region": "Nilgiris District, Tamil Nadu, India",
+    "rationale": "Positioned along the Ooty\u2013Coonoor corridor in the Nilgiris, capturing steep ghat/ridge relief (Doddabetta/Ketti slopes), mixed shola/montane forest, grassland/shrubland, tea/cropland edges, and built-up settlements inside a single 6.4 km x 6.4 km (64x64, 100 m cell) metric grid.",
+    "crs_metric": "EPSG:32643",
+    "crs_geo": "EPSG:4326",
+    "grid_size": 64,
+    "cell_size_m": 100.0,
+    "total_cells": 4096,
+    "area_km": [
+      6.4,
+      6.4
+    ],
+    "area_km2": 40.96,
+    "center_latlon": [
+      11.382,
+      76.742
+    ],
+    "utm_bounds": {
+      "west": 686900.0,
+      "east": 693300.0,
+      "south": 1255600.0,
+      "north": 1262000.0
+    },
+    "wgs84_bounds": {
+      "west_lon": 76.712687,
+      "east_lon": 76.771673,
+      "south_lat": 11.353004,
+      "north_lat": 11.411204
+    }
+  },
+  "crs_roundtrip_max_error_m": 0.0,
+  "total_cells": 4096,
+  "mean_data_confidence": 1.0,
+  "min_data_confidence": 1.0,
+  "elevation_stats_m": {
+    "min": 1806.58,
+    "mean": 2127.78,
+    "max": 2626.71
+  },
+  "slope_stats_deg": {
+    "min": 0.32,
+    "mean": 13.44,
+    "max": 40.14
+  },
+  "vegetation_density_stats": {
+    "min": 0.0,
+    "mean": 0.712,
+    "max": 1.0
+  },
+  "asset_cells": 437,
+  "flammable_cells": 4095,
+  "land_cover_counts": {
+    "10": 2273,
+    "30": 1367,
+    "40": 201,
+    "50": 253,
+    "60": 1,
+    "80": 1
+  },
+  "weather_stats": {
+    "steps": 145,
+    "wind_speed_ms": [
+      0.28,
+      2.8
+    ],
+    "temp_c": [
+      10.7,
+      19.6
+    ],
+    "humidity_pct": [
+      33.0,
+      90.0
+    ]
+  },
+  "checks": {
+    "shape_elevation": true,
+    "finite_elevation": true,
+    "shape_veg_type": true,
+    "finite_veg_type": true,
+    "shape_veg_density": true,
+    "finite_veg_density": true,
+    "shape_moisture": true,
+    "finite_moisture": true,
+    "shape_asset": true,
+    "finite_asset": true,
+    "shape_land_cover_code": true,
+    "finite_land_cover_code": true,
+    "shape_data_confidence": true,
+    "finite_data_confidence": true,
+    "elevation_nilgiris_range_ok": true,
+    "crs_roundtrip_under_1mm": true,
+    "weather_steps_ok": true,
+    "cell_count": 4096,
+    "total_cells_4096": true
+  },
+  "issues": []
+}

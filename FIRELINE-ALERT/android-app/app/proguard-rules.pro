@@ -1,0 +1,1 @@
+-keep class com.fireline.alert.data.model.** { *; }

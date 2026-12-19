@@ -1,0 +1,3863 @@
+{
+  "version": 0.6,
+  "generator": "Overpass API 0.7.62.11 87bfad18",
+  "osm3s": {
+    "timestamp_osm_base": "2026-12-19T10:17:55Z",
+    "copyright": "The data included in this document is from www.openstreetmap.org. The data is made available under ODbL."
+  },
+  "elements": [
+
+{
+  "type": "node",
+  "id": 245592179,
+  "lat": 11.4126769,
+  "lon": 76.7030504,
+  "tags": {
+    "alt_name": "Ooty",
+    "alt_name:ta": "ஊட்டி",
+    "capital": "5",
+    "is_in:state": "Tamil Nadu",
+    "name": "Udhagamandalam",
+    "name:ar": "أوتي",
+    "name:en": "Udhagamandalam",
+    "name:he": "אויטי",
+    "name:hi": "उदगमंदलम",
+    "name:ja": "ウダカマンダラム",
+    "name:kn": "ಉದಗಮಂಡಲಂ",
+    "name:ml": "ഉദഗമണ്ഡലം",
+    "name:ta": "உதகமண்டலம்",
+    "name:te": "ఉదగమండలం",
+    "old_name": "Ootacamund",
+    "place": "town",
+    "population": "88430",
+    "postal_code": "643001",
+    "wikidata": "Q9888",
+    "wikipedia": "en:Ooty"
+  }
+},
+{
+  "type": "node",
+  "id": 245594831,
+  "lat": 11.5438458,
+  "lon": 76.4403012,
+  "tags": {
+    "name": "Devarshola",
+    "name:ml": "ദേവർശോല",
+    "name:ta": "தேவர்சோலை",
+    "place": "village",
+    "postal_code": "643207",
+    "wikidata": "Q1260500",
+    "wikipedia": "en:Devarshola"
+  }
+},
+{
+  "type": "node",
+  "id": 249659432,
+  "lat": 11.3766990,
+  "lon": 76.7020425,
+  "tags": {
+    "name": "Lovedale",
+    "place": "village"
+  }
+},
+{
+  "type": "node",
+  "id": 249984389,
+  "lat": 11.4121305,
+  "lon": 76.8110265,
+  "tags": {
+    "name": "Kattabettu",
+    "name:ml": "കട്ടബെട്ട്",
+    "name:ta": "கட்டபெட்டு",
+    "place": "village"
+  }
+},
+{
+  "type": "node",
+  "id": 249984397,
+  "lat": 11.4088550,
+  "lon": 76.8740187,
+  "tags": {
+    "name": "Aravenu",
+    "name:ml": "അരവേണു",
+    "name:ta": "அரவேணு",
+    "place": "village",
+    "postal_code": "643201",
+    "source": "https://www.data.gov.in/resource/all-india-pincode-directory-till-last-month"
+  }
+},
+{
+  "type": "node",
+  "id": 249984401,
+  "lat": 11.3059363,
+  "lon": 76.9356545,
+  "tags": {
+    "name": "Mettupalayam",
+    "name:en": "Mettupalayam",
+    "name:hi": "मेट्टुपलयम",
+    "name:kn": "ಮೆಟ್ಟುಪಲಯಂ",
+    "name:ml": "മേട്ടുപ്പാളയം",
+    "name:ta": "மேட்டுப்பாளையம்",
+    "place": "town",
+    "postal_code": "641301",
+    "source": "https://www.data.gov.in/resource/all-india-pincode-directory-till-last-month",
+    "wikidata": "Q198131",
+    "wikipedia": "en:Mettupalayam, Coimbatore"
+  }
+},
+{
+  "type": "node",
+  "id": 278931486,
+  "lat": 11.3428052,
+  "lon": 76.6380227,
+  "tags": {
+    "name": "Ithalar",
+    "place": "village",
+    "postal_code": "643004",
+    "source": "https://www.data.gov.in/resource/all-india-pincode-directory-till-last-month"
+  }
+},
+{
+  "type": "node",
+  "id": 280167028,
+  "lat": 11.3440408,
+  "lon": 76.8488013,
+  "tags": {
+    "name": "Burliar",
+    "name:ml": "വറളിയാർ",
+    "name:ta": "வறளியாறு",
+    "place": "village",
+    "postal_code": "643102",
+    "source": "https://www.data.gov.in/resource/all-india-pincode-directory-till-last-month",
+    "wikimedia_commons": "Category:Burliar"
+  }
+},
+{
+  "type": "node",
+  "id": 280183561,
+  "lat": 11.3743232,
+  "lon": 76.7513024,
+  "tags": {
+    "name": "Periya Bikkatty",
+    "place": "village"
+  }
+},
+{
+  "type": "node",
+  "id": 280387844,
+  "lat": 11.3782052,
+  "lon": 76.7440020,
+  "tags": {
+    "name": "Yellanalli",
+    "name:en": "Yellanalli",
+    "name:ml": "എള്ളനല്ലി",
+    "name:ta": "எல்லநள்ளி",
+    "place": "village",
+    "postal_code": "643243",
+    "source": "https://www.data.gov.in/resource/all-india-pincode-directory-till-last-month"
+  }
+},
+{
+  "type": "node",
+  "id": 282403100,
+  "lat": 11.3459447,
+  "lon": 76.7965283,
+  "tags": {
+    "name": "Coonoor",
+    "name:en": "Coonoor",
+    "name:ja": "クーヌール",
+    "name:kn": "ಕೂನೂರು",
+    "name:ml": "കുന്നൂർ",
+    "name:ta": "குன்னூர்",
+    "place": "town",
+    "postal_code": "643101",
+    "source": "https://www.data.gov.in/resource/all-india-pincode-directory-till-last-month",
+    "wikidata": "Q278964",
+    "wikipedia": "en:Coonoor"
+  }
+},
+{
+  "type": "node",
+  "id": 283590202,
+  "lat": 11.3799056,
+  "lon": 76.7312304,
+  "tags": {
+    "name": "Ketti Valley",
+    "name:ml": "കേത്തി താഴ്വര",
+    "name:ta": "கேத்தி பள்ளத்தாக்கு",
+    "place": "village",
+    "postal_code": "643215",
+    "source": "https://www.data.gov.in/resource/all-india-pincode-directory-till-last-month"
+  }
+},
+{
+  "type": "node",
+  "id": 283592984,
+  "lat": 11.4664150,
+  "lon": 76.6035063,
+  "tags": {
+    "name": "Pykara",
+    "name:kn": "ಪೈಕರ",
+    "name:ml": "പൈക്കര",
+    "name:ta": "பைக்காரா",
+    "place": "village",
+    "postal_code": "643237",
+    "source": "https://www.data.gov.in/resource/all-india-pincode-directory-till-last-month",
+    "wikidata": "Q38198"
+  }
+},
+{
+  "type": "node",
+  "id": 283593164,
+  "lat": 11.4986933,
+  "lon": 76.6080445,
+  "tags": {
+    "name": "Glenmorgan",
+    "name:ml": "ഗ്ലെൻമോർഗൻ",
+    "name:ta": "க்ளென்மார்கன்",
+    "place": "village",
+    "postal_code": "643237",
+    "source": "https://www.data.gov.in/resource/all-india-pincode-directory-till-last-month"
+  }
+},
+{
+  "type": "node",
+  "id": 284613461,
+  "lat": 11.4473798,
+  "lon": 76.6736209,
+  "tags": {
+    "name": "Thalaikundah",
+    "name:ta": "தலைகுந்தா",
+    "place": "village",
+    "postal_code": "643005",
+    "source": "https://www.data.gov.in/resource/all-india-pincode-directory-till-last-month"
+  }
+},
+{
+  "type": "node",
+  "id": 287835454,
+  "lat": 11.4665615,
+  "lon": 76.5624131,
+  "tags": {
+    "name": "T R Bazaar",
+    "place": "village",
+    "postal_code": "643224",
+    "source": "https://www.data.gov.in/resource/all-india-pincode-directory-till-last-month"
+  }
+},
+{
+  "type": "node",
+  "id": 287835457,
+  "lat": 11.5803904,
+  "lon": 76.5824411,
+  "tags": {
+    "name": "Thepakkadu",
+    "name:kn": "ತೆಪ್ಪಕಾಡು",
+    "name:ml": "തെപ്പക്കാട്",
+    "name:ta": "தெப்பக்காடு",
+    "place": "village",
+    "wikipedia": "en:Theppakadu"
+  }
+},
+{
+  "type": "node",
+  "id": 290885849,
+  "lat": 11.4992417,
+  "lon": 76.4923903,
+  "tags": {
+    "name": "Gudalur",
+    "name:ja": "クーダルール",
+    "name:kn": "ಗುಡಲೂರು",
+    "name:ml": "ഗൂഡല്ലൂർ",
+    "name:ta": "கூடலூர்",
+    "place": "town",
+    "postal_code": "643212",
+    "source": "https://www.data.gov.in/resource/all-india-pincode-directory-till-last-month",
+    "wikidata": "Q2407283",
+    "wikipedia": "en:Gudalur, Nilgiris"
+  }
+},
+{
+  "type": "node",
+  "id": 303055229,
+  "lat": 11.2809911,
+  "lon": 76.6498924,
+  "tags": {
+    "name": "Kundah",
+    "name:kn": "ಕುಂತಾ",
+    "name:ml": "കുന്ദ",
+    "name:ta": "குந்தா",
+    "place": "town",
+    "postal_code": "643219",
+    "source": "https://www.data.gov.in/resource/all-india-pincode-directory-till-last-month"
+  }
+},
+{
+  "type": "node",
+  "id": 303055235,
+  "lat": 11.2973653,
+  "lon": 76.6390569,
+  "tags": {
+    "name": "Edakadu",
+    "name:ml": "എടക്കാട്",
+    "name:ta": "எடக்காடு",
+    "place": "village",
+    "postal_code": "643209",
+    "source": "https://www.data.gov.in/resource/all-india-pincode-directory-till-last-month"
+  }
+},
+{
+  "type": "node",
+  "id": 312945156,
+  "lat": 11.4394762,
+  "lon": 76.6915976,
+  "tags": {
+    "name": "Kulisholai",
+    "place": "village"
+  }
+},
+{
+  "type": "node",
+  "id": 321564949,
+  "lat": 11.5478834,
+  "lon": 76.6749160,
+  "tags": {
+    "name": "Mavanalla",
+    "place": "village"
+  }
+},
+{
+  "type": "node",
+  "id": 355095860,
+  "lat": 11.2725045,
+  "lon": 76.9979807,
+  "tags": {
+    "name": "Therampalayam",
+    "name:ml": "തേരംപാളയം",
+    "name:ta": "தேரம்பாளையம்",
+    "place": "village",
+    "postal_code": "641697",
+    "source": "https://www.data.gov.in/resource/all-india-pincode-directory-till-last-month"
+  }
+},
+{
+  "type": "node",
+  "id": 392593661,
+  "lat": 11.2865083,
+  "lon": 76.2407387,
+  "tags": {
+    "admin_level": "6",
+    "name": "Nilambur",
+    "name:hi": "निलंबूर",
+    "name:kn": "ನಿಲಂಬೂರು",
+    "name:ml": "നിലമ്പൂർ",
+    "name:ru": "Ниламбур",
+    "name:ta": "நிலம்பூர்",
+    "name:te": "నిలంబూర్",
+    "place": "town",
+    "population": "5000",
+    "postal_code": "679329",
+    "wikidata": "Q3525638",
+    "wikipedia": "en:Nilambur"
+  }
+},
+{
+  "type": "node",
+  "id": 393111659,
+  "lat": 11.6631885,
+  "lon": 76.2595530,
+  "tags": {
+    "name": "Sultan Bathery",
+    "name:en": "Sultan Bathery",
+    "name:hi": "सुल्तान बत्तेरी",
+    "name:kn": "ಸುಲ್ತನ್ ಬತ್ತೆರಿ",
+    "name:ml": "സുൽത്താൻ ബത്തേരി",
+    "name:ta": "சுல்தான் பத்தேரி",
+    "name:te": "సుల్తాన్ బత్తరీ",
+    "place": "town",
+    "population": "5000",
+    "postal_code": "673592",
+    "source": "https://www.data.gov.in/resource/all-india-pincode-directory-till-last-month",
+    "wikidata": "Q738187",
+    "wikipedia": "en:Sultan Bathery"
+  }
+},
+{
+  "type": "node",
+  "id": 398981297,
+  "lat": 11.5478827,
+  "lon": 76.6749146,
+  "tags": {
+    "name": "Mavanalla",
+    "name:ml": "മാവനല്ല",
+    "name:ta": "மாவனல்ல",
+    "place": "village"
+  }
+},
+{
+  "type": "node",
+  "id": 402240869,
+  "lat": 11.4707071,
+  "lon": 76.4111847,
+  "tags": {
+    "name": "Nadugani",
+    "name:ml": "നാടുകാണി",
+    "name:ta": "நாடுகாணி",
+    "place": "village",
+    "postal_code": "643211",
+    "source": "https://www.data.gov.in/resource/all-india-pincode-directory-till-last-month"
+  }
+},
+{
+  "type": "node",
+  "id": 402861814,
+  "lat": 11.4735609,
+  "lon": 76.3800341,
+  "tags": {
+    "name": "Devala",
+    "name:ml": "ദേവാല",
+    "name:ta": "தேவால",
+    "place": "village",
+    "postal_code": "643270",
+    "source": "https://www.data.gov.in/resource/all-india-pincode-directory-till-last-month"
+  }
+},
+{
+  "type": "node",
+  "id": 402861822,
+  "lat": 11.4868759,
+  "lon": 76.3398232,
+  "tags": {
+    "name": "Pandalur",
+    "name:ml": "പന്തലൂർ",
+    "name:ta": "பந்தலூர்",
+    "place": "town",
+    "wikidata": "Q15265279",
+    "wikipedia": "en:Pandalur"
+  }
+},
+{
+  "type": "node",
+  "id": 405232121,
+  "lat": 11.1955343,
+  "lon": 76.2359913,
+  "tags": {
+    "name": "Wandoor",
+    "name:ml": "വണ്ടൂർ",
+    "name:ta": "வண்டூர்",
+    "place": "town",
+    "population": "5000",
+    "postal_code": "679328",
+    "wikidata": "Q14238852",
+    "wikipedia": "en:Wandoor"
+  }
+},
+{
+  "type": "node",
+  "id": 407877141,
+  "lat": 11.4041114,
+  "lon": 76.2526734,
+  "tags": {
+    "name": "Pothukal",
+    "name:ml": "പോത്തുകല്ല്",
+    "place": "village",
+    "wikidata": "Q7234923"
+  }
+},
+{
+  "type": "node",
+  "id": 581686342,
+  "lat": 11.3917044,
+  "lon": 76.8876107,
+  "tags": {
+    "name": "Tuttapallam",
+    "name:ml": "തുട്ടപ്പള്ളം",
+    "name:ta": "துட்டப்பள்ளம்",
+    "place": "village",
+    "postal_code": "643242",
+    "source": "https://www.data.gov.in/resource/all-india-pincode-directory-till-last-month"
+  }
+},
+{
+  "type": "node",
+  "id": 582062709,
+  "lat": 11.2394311,
+  "lon": 76.4532206,
+  "tags": {
+    "ele": "2468",
+    "name": "Gulkal",
+    "natural": "peak"
+  }
+},
+{
+  "type": "node",
+  "id": 660459135,
+  "lat": 11.4006926,
+  "lon": 76.7356752,
+  "tags": {
+    "ele": "2637",
+    "name": "Doddabetta",
+    "name:en": "Doddabetta",
+    "name:kn": "ದೊಡ್ಡಬೆಟ್ಟ",
+    "name:ml": "ദൊഡ്ഡബെട്ട",
+    "name:ta": "தொட்டபெட்டா",
+    "name:te": "దొడ్డబెట్ట",
+    "natural": "peak",
+    "prominence": "2257",
+    "source": "wikipedia",
+    "source:prominence": "2637-380 (Col at the E of Pollachi)",
+    "wikidata": "Q336749",
+    "wikimedia_commons": "File:Doddabettateles.jpg",
+    "wikipedia": "en:Doddabetta"
+  }
+},
+{
+  "type": "node",
+  "id": 778230883,
+  "lat": 11.2393183,
+  "lon": 76.9600768,
+  "tags": {
+    "name": "Karamadai",
+    "name:ml": "കാരമട",
+    "name:ta": "காரமடை",
+    "place": "town",
+    "population": "10000",
+    "postal_code": "641104",
+    "wikidata": "Q2308150",
+    "wikipedia": "en:Karamadai"
+  }
+},
+{
+  "type": "node",
+  "id": 902588435,
+  "lat": 11.5682904,
+  "lon": 76.6389659,
+  "tags": {
+    "name": "Masinagudi",
+    "name:kn": "ಮಸಿನಗುಡಿ",
+    "name:ml": "മസിനഗുഡി",
+    "name:ta": "மசினகுடி",
+    "place": "village"
+  }
+},
+{
+  "type": "node",
+  "id": 910344193,
+  "lat": 11.3205218,
+  "lon": 76.6247071,
+  "tags": {
+    "name": "Emerald",
+    "place": "village",
+    "postal_code": "643209",
+    "source": "https://www.data.gov.in/resource/all-india-pincode-directory-till-last-month"
+  }
+},
+{
+  "type": "node",
+  "id": 983212579,
+  "lat": 11.5012255,
+  "lon": 76.4932046,
+  "tags": {
+    "name": "Thorapally",
+    "place": "village"
+  }
+},
+{
+  "type": "node",
+  "id": 990875929,
+  "lat": 11.3643358,
+  "lon": 76.7748103,
+  "tags": {
+    "name": "Boys Company",
+    "place": "village"
+  }
+},
+{
+  "type": "node",
+  "id": 1056966590,
+  "lat": 11.3182280,
+  "lon": 77.0066500,
+  "tags": {
+    "name": "Sirumugai",
+    "name:ml": "സിറുമുഖ",
+    "name:ta": "சிறுமுகை",
+    "place": "village",
+    "postal_code": "641302",
+    "source": "https://www.data.gov.in/resource/all-india-pincode-directory-till-last-month",
+    "wikidata": "Q2231112"
+  }
+},
+{
+  "type": "node",
+  "id": 1420157595,
+  "lat": 11.1874720,
+  "lon": 76.4583796,
+  "tags": {
+    "ele": "2383",
+    "name": "Anginda",
+    "natural": "peak"
+  }
+},
+{
+  "type": "node",
+  "id": 1470824467,
+  "lat": 11.3054808,
+  "lon": 76.9245931,
+  "tags": {
+    "name": "UppuPallam",
+    "name:ta": "உப்புபள்ளம்",
+    "place": "village"
+  }
+},
+{
+  "type": "node",
+  "id": 1470825459,
+  "lat": 11.2984483,
+  "lon": 76.9223678,
+  "tags": {
+    "name": "RamaeGounden Pudhur",
+    "place": "village"
+  }
+},
+{
+  "type": "node",
+  "id": 1664468107,
+  "lat": 11.4798876,
+  "lon": 76.5443764,
+  "tags": {
+    "name": "Naduvattam",
+    "name:ml": "നടുവട്ടം",
+    "name:ta": "நடுவட்டம்",
+    "place": "village"
+  }
+},
+{
+  "type": "node",
+  "id": 1664531923,
+  "lat": 11.3335392,
+  "lon": 76.7886080,
+  "tags": {
+    "name": "Katteri",
+    "name:ml": "കാട്ടേരി",
+    "name:ta": "காட்டேரி",
+    "place": "village"
+  }
+},
+{
+  "type": "node",
+  "id": 1664537979,
+  "lat": 11.3378000,
+  "lon": 76.8825000,
+  "tags": {
+    "name": "Kallar",
+    "name:ml": "കല്ലാർ",
+    "name:ta": "கல்லார்",
+    "place": "village",
+    "postal_code": "641305",
+    "source": "https://www.data.gov.in/resource/all-india-pincode-directory-till-last-month"
+  }
+},
+{
+  "type": "node",
+  "id": 1671443581,
+  "lat": 11.3883385,
+  "lon": 76.7246645,
+  "tags": {
+    "image": "https://commons.wikimedia.org/wiki/File:Manthada_Ketti_Valley_Nilgiris_Jul25_A7CR_06129.jpg",
+    "name": "Manthada",
+    "place": "village",
+    "wikidata": "Q135316154",
+    "wikimedia_commons": "Category:Manthada"
+  }
+},
+{
+  "type": "node",
+  "id": 1672344943,
+  "lat": 11.2716051,
+  "lon": 76.6452966,
+  "tags": {
+    "name": "Manjur",
+    "name:en": "Manjur",
+    "name:ta": "மஞ்சூர் ஹாட்டி",
+    "place": "village"
+  }
+},
+{
+  "type": "node",
+  "id": 1672352052,
+  "lat": 11.2146080,
+  "lon": 76.7305954,
+  "tags": {
+    "name": "Mulli",
+    "name:ml": "മുള്ളി",
+    "name:ta": "முள்ளி",
+    "place": "village"
+  }
+},
+{
+  "type": "node",
+  "id": 1672363890,
+  "lat": 11.2346715,
+  "lon": 76.9065734,
+  "tags": {
+    "name": "Marudur",
+    "name:ml": "മരുതൂർ",
+    "name:ta": "மருதூர்",
+    "place": "village",
+    "population": "9491",
+    "postal_code": "641104",
+    "wikidata": "Q12987290",
+    "wikipedia": "ta:மருதூர், கோயம்புத்தூர்"
+  }
+},
+{
+  "type": "node",
+  "id": 1672367975,
+  "lat": 11.2313330,
+  "lon": 76.8951009,
+  "tags": {
+    "int_name": "Saalaiyur",
+    "name": "Saalaiyur",
+    "name:ml": "സാലയൂർ",
+    "name:ta": "சாலையூர்",
+    "place": "village"
+  }
+},
+{
+  "type": "node",
+  "id": 1672380496,
+  "lat": 11.2104977,
+  "lon": 76.8702505,
+  "tags": {
+    "int_name": "Dayanur",
+    "name": "Dayanur",
+    "name:ml": "ദായനൂർ",
+    "name:ta": "தாயனூர்",
+    "place": "village"
+  }
+},
+{
+  "type": "node",
+  "id": 1672380644,
+  "lat": 11.2128945,
+  "lon": 76.8218309,
+  "tags": {
+    "name": "Velliangadu",
+    "name:ml": "വെള്ളിയങ്ങാട്",
+    "name:ta": "வெள்ளியங்காடு",
+    "place": "village",
+    "postal_code": "641104",
+    "source": "https://www.data.gov.in/resource/all-india-pincode-directory-till-last-month",
+    "wikidata": "Q16902600",
+    "wikipedia": "en:Velliangadu"
+  }
+},
+{
+  "type": "node",
+  "id": 1834741293,
+  "lat": 11.5173855,
+  "lon": 76.5249322,
+  "tags": {
+    "name": "Chembakolli",
+    "name:ml": "ചെമ്പക്കൊല്ലി",
+    "name:ta": "செம்பகொல்லி",
+    "place": "village",
+    "source": "Guess from description;bing"
+  }
+},
+{
+  "type": "node",
+  "id": 1888242671,
+  "lat": 11.5332079,
+  "lon": 76.3624374,
+  "tags": {
+    "name": "Nelliyalam",
+    "name:kn": "ನೆಲ್ಲಿಯಳಂ",
+    "name:ml": "നെല്ലിയാളം",
+    "name:ta": "நெல்லியாளம்",
+    "place": "village"
+  }
+},
+{
+  "type": "node",
+  "id": 1933912374,
+  "lat": 11.4285565,
+  "lon": 76.8733762,
+  "tags": {
+    "name": "Karbetta",
+    "place": "village"
+  }
+},
+{
+  "type": "node",
+  "id": 2023333609,
+  "lat": 11.2631510,
+  "lon": 76.9224595,
+  "tags": {
+    "name": "Kittampalayam",
+    "name:ml": "കിട്ടാംപാളയം",
+    "name:ta": "கிட்டாம்பாளையம்",
+    "place": "village",
+    "postal_code": "641104"
+  }
+},
+{
+  "type": "node",
+  "id": 2023337112,
+  "lat": 11.2823113,
+  "lon": 76.9271587,
+  "tags": {
+    "int_name": "Kurumbanur",
+    "name": "Kurumbanur",
+    "name:ml": "കുരുമ്പനൂർ",
+    "name:ta": "குரும்பனுர்",
+    "place": "village"
+  }
+},
+{
+  "type": "node",
+  "id": 2025914481,
+  "lat": 11.2563888,
+  "lon": 76.8868209,
+  "tags": {
+    "name": "Thekkampatti",
+    "name:ml": "തേക്കംപട്ടി",
+    "name:ta": "தேக்கம்பட்டி",
+    "place": "village",
+    "postal_code": "641113",
+    "source": "https://www.data.gov.in/resource/all-india-pincode-directory-till-last-month"
+  }
+},
+{
+  "type": "node",
+  "id": 2025918896,
+  "lat": 11.2264672,
+  "lon": 76.8912835,
+  "tags": {
+    "name": "Bujanganur",
+    "name:ml": "ഭുജംഗനൂർ",
+    "name:ta": "புஜங்கனூர்",
+    "place": "village",
+    "postal_code": "641113",
+    "source": "https://www.data.gov.in/resource/all-india-pincode-directory-till-last-month"
+  }
+},
+{
+  "type": "node",
+  "id": 2025922242,
+  "lat": 11.3083150,
+  "lon": 76.9750370,
+  "tags": {
+    "name": "Mothepalayam",
+    "name:hi": "मोथेपालयं",
+    "name:ml": "മോത്തെപാളയം",
+    "name:ta": "மோத்தேபாளையம்",
+    "place": "village"
+  }
+},
+{
+  "type": "node",
+  "id": 2026143585,
+  "lat": 11.2955880,
+  "lon": 76.9802346,
+  "tags": {
+    "addr:postcode": "641302",
+    "name": "Jadayampalayam",
+    "place": "village"
+  }
+},
+{
+  "type": "node",
+  "id": 2121415337,
+  "lat": 11.3687685,
+  "lon": 76.3274994,
+  "tags": {
+    "name": "Vazhikkadavu",
+    "name:ml": "വഴിക്കടവ്",
+    "place": "village",
+    "postal_code": "679333",
+    "source": "https://www.data.gov.in/resource/all-india-pincode-directory-till-last-month",
+    "wikidata": "Q7917616"
+  }
+},
+{
+  "type": "node",
+  "id": 2153184298,
+  "lat": 11.3896190,
+  "lon": 76.7436753,
+  "tags": {
+    "name": "Thernal Nagar",
+    "place": "village"
+  }
+},
+{
+  "type": "node",
+  "id": 2623272092,
+  "lat": 11.2427393,
+  "lon": 76.9001691,
+  "tags": {
+    "addr:postcode": "641104",
+    "name": "Kembanur",
+    "name:ta": "கெம்பனூர்",
+    "place": "village",
+    "wikidata": "Q591373",
+    "wikipedia": "en:Kembanur"
+  }
+},
+{
+  "type": "node",
+  "id": 2700967379,
+  "lat": 11.3337807,
+  "lon": 76.2756580,
+  "tags": {
+    "name": "Chungathara",
+    "name:ml": "ചുങ്കത്തറ",
+    "place": "village",
+    "postal_code": "679334",
+    "source": "https://www.data.gov.in/resource/all-india-pincode-directory-till-last-month",
+    "wikidata": "Q13111977"
+  }
+},
+{
+  "type": "node",
+  "id": 2884791481,
+  "lat": 11.2439931,
+  "lon": 76.3001825,
+  "tags": {
+    "name": "Pookkottumpadam",
+    "name:ml": "പൂക്കോട്ടുംപാടം",
+    "place": "village",
+    "postal_code": "679332",
+    "source": "https://www.data.gov.in/resource/all-india-pincode-directory-till-last-month"
+  }
+},
+{
+  "type": "node",
+  "id": 2884810750,
+  "lat": 11.2579513,
+  "lon": 76.3174452,
+  "tags": {
+    "name": "Chulliyode",
+    "name:ml": "ചുള്ളിയോട്",
+    "place": "village",
+    "population": "0",
+    "postal_code": "679332",
+    "source": "https://www.data.gov.in/resource/all-india-pincode-directory-till-last-month"
+  }
+},
+{
+  "type": "node",
+  "id": 2884826614,
+  "lat": 11.2904950,
+  "lon": 76.3014212,
+  "tags": {
+    "name": "Karulai",
+    "name:ml": "കരുളായ്",
+    "place": "village",
+    "postal_code": "679330",
+    "source": "https://www.data.gov.in/resource/all-india-pincode-directory-till-last-month",
+    "wikidata": "Q6373625"
+  }
+},
+{
+  "type": "node",
+  "id": 2884932506,
+  "lat": 11.3483376,
+  "lon": 76.2938843,
+  "tags": {
+    "name": "Muppini",
+    "name:ml": "മുപ്പിനി",
+    "place": "village"
+  }
+},
+{
+  "type": "node",
+  "id": 2884932529,
+  "lat": 11.3310702,
+  "lon": 76.3087514,
+  "tags": {
+    "name": "Moothedam",
+    "name:ml": "മൂത്തേടം",
+    "place": "village",
+    "postal_code": "679331",
+    "source": "https://www.data.gov.in/resource/all-india-pincode-directory-till-last-month",
+    "wikidata": "Q6908730",
+    "wikipedia": "en:Moothedam"
+  }
+},
+{
+  "type": "node",
+  "id": 3103083210,
+  "lat": 11.2746845,
+  "lon": 76.7409257,
+  "tags": {
+    "name": "Musambari",
+    "place": "village"
+  }
+},
+{
+  "type": "node",
+  "id": 3103083829,
+  "lat": 11.3279071,
+  "lon": 76.7479464,
+  "tags": {
+    "name": "Selas",
+    "name:en": "Selas",
+    "name:ta": "சேலாஸ்",
+    "place": "village"
+  }
+},
+{
+  "type": "node",
+  "id": 3103083929,
+  "lat": 11.2876785,
+  "lon": 76.7423091,
+  "tags": {
+    "name": "kolacombay",
+    "place": "village"
+  }
+},
+{
+  "type": "node",
+  "id": 3250020366,
+  "lat": 11.7019515,
+  "lon": 76.7355410,
+  "tags": {
+    "name": "Bachahalli",
+    "name:kn": "ಬಾಚಹಳ್ಳಿ",
+    "name:kn:iso15919": "Bācahaḷḷi",
+    "place": "village"
+  }
+},
+{
+  "type": "node",
+  "id": 3250020372,
+  "lat": 11.7121232,
+  "lon": 76.7109066,
+  "tags": {
+    "name": "Belavadi",
+    "name:kn": "ಬೆಳವಾಡಿ",
+    "name:kn:iso15919": "Beḷavāḍi",
+    "place": "village"
+  }
+},
+{
+  "type": "node",
+  "id": 3250020394,
+  "lat": 11.7049206,
+  "lon": 76.7755373,
+  "tags": {
+    "name": "Heggavadi",
+    "name:kn": "ಹೆಗ್ಗವಾಡಿ",
+    "place": "village"
+  }
+},
+{
+  "type": "node",
+  "id": 3250020405,
+  "lat": 11.7070763,
+  "lon": 76.7023289,
+  "tags": {
+    "name": "Kebbepura",
+    "name:kn": "ಕೆಬ್ಬೆಪುರ",
+    "name:kn:iso15919": "Kebbepura",
+    "place": "village"
+  }
+},
+{
+  "type": "node",
+  "id": 3250020410,
+  "lat": 11.6904341,
+  "lon": 76.7876448,
+  "tags": {
+    "name": "Kundakere",
+    "name:kn": "ಕುಂದಕೆರೆ",
+    "name:kn:iso15919": "Kundakere",
+    "place": "village"
+  }
+},
+{
+  "type": "node",
+  "id": 3250020421,
+  "lat": 11.6499959,
+  "lon": 76.6675256,
+  "tags": {
+    "name": "Mangala",
+    "name:kn": "ಮಂಗಲ",
+    "name:kn:iso15919": "Maṅgala",
+    "place": "village"
+  }
+},
+{
+  "type": "node",
+  "id": 3250020423,
+  "lat": 11.7011162,
+  "lon": 76.6389739,
+  "tags": {
+    "name": "Melukamanahalli",
+    "name:kn": "ಮೇಲುಕಾಮನಹಳ್ಳಿ",
+    "name:kn:iso15919": "Mēlukāmanahaḷḷi",
+    "name:ml": "മേലുകാമനഹള്ളി",
+    "place": "village"
+  }
+},
+{
+  "type": "node",
+  "id": 3250020440,
+  "lat": 11.6469700,
+  "lon": 76.7057538,
+  "tags": {
+    "name": "Yalachetti",
+    "name:kn": "ಯಲಚೆಟ್ಟಿ",
+    "name:kn:iso15919": "Yalaceṭṭi",
+    "place": "village"
+  }
+},
+{
+  "type": "node",
+  "id": 3250020441,
+  "lat": 11.7148636,
+  "lon": 76.7592561,
+  "tags": {
+    "name": "Yariyuru",
+    "name:kn": "ಯರಿಯೂರು",
+    "name:kn:iso15919": "Yariyūru",
+    "place": "village"
+  }
+},
+{
+  "type": "node",
+  "id": 3268481888,
+  "lat": 11.2429366,
+  "lon": 76.9043180,
+  "tags": {
+    "name": "Sellappanur",
+    "name:ml": "ചെല്ലപ്പനൂർ",
+    "name:ta": "செல்லப்பனூர்",
+    "place": "village",
+    "place:ta": "கிராமம்"
+  }
+},
+{
+  "type": "node",
+  "id": 3304668764,
+  "lat": 11.2637521,
+  "lon": 76.5819463,
+  "tags": {
+    "ele": "2530",
+    "name": "Devar Betta",
+    "name:kn": "ದೇವರಬೆಟ್ಟ",
+    "natural": "peak"
+  }
+},
+{
+  "type": "node",
+  "id": 3304668891,
+  "lat": 11.2912410,
+  "lon": 76.5572213,
+  "tags": {
+    "ele": "2630",
+    "name": "Kolaribetta",
+    "natural": "peak"
+  }
+},
+{
+  "type": "node",
+  "id": 3337447268,
+  "lat": 11.7108520,
+  "lon": 76.8076833,
+  "tags": {
+    "name": "Chirakanahalli",
+    "name:kn": "ಚಿರಕನಹಳ್ಳಿ",
+    "name:kn:iso15919": "Cirakanahaḷḷi",
+    "place": "village"
+  }
+},
+{
+  "type": "node",
+  "id": 3784383503,
+  "lat": 11.2733539,
+  "lon": 76.6565168,
+  "tags": {
+    "alt_name": "Mattakandi",
+    "int_name": "Mattakandy",
+    "name": "Mattakandy",
+    "place": "village"
+  }
+},
+{
+  "type": "node",
+  "id": 3842282052,
+  "lat": 11.5166570,
+  "lon": 76.2670961,
+  "tags": {
+    "name": "Cherambadi",
+    "name:ml": "ചേരമ്പാടി",
+    "name:ta": "சேரம்பாடி",
+    "place": "village"
+  }
+},
+{
+  "type": "node",
+  "id": 3903465321,
+  "lat": 11.6266469,
+  "lon": 76.2363458,
+  "tags": {
+    "name": "Ambukuthi Mala",
+    "natural": "peak",
+    "wikidata": "Q4741940",
+    "wikipedia": "en:Ambukuthi Mala"
+  }
+},
+{
+  "type": "node",
+  "id": 3911412152,
+  "lat": 11.6007611,
+  "lon": 76.6945945,
+  "tags": {
+    "name": "Guruvegowdanhundi",
+    "place": "village"
+  }
+},
+{
+  "type": "node",
+  "id": 3912949958,
+  "lat": 11.6714546,
+  "lon": 76.3619141,
+  "tags": {
+    "name": "Muthanga",
+    "name:ml": "മുത്തങ്ങ",
+    "place": "village",
+    "postal_code": "673592",
+    "source": "https://www.data.gov.in/resource/all-india-pincode-directory-till-last-month"
+  }
+},
+{
+  "type": "node",
+  "id": 3922107495,
+  "lat": 11.5086261,
+  "lon": 76.3282061,
+  "tags": {
+    "natural": "peak"
+  }
+},
+{
+  "type": "node",
+  "id": 3922107496,
+  "lat": 11.5226138,
+  "lon": 76.4081110,
+  "tags": {
+    "ele": "1500",
+    "image": "https://commons.wikimedia.org/wiki/File:Needle_Rock_Morapu_Malai_Nilgiris_Aug25_A7CR_07355.jpg",
+    "name": "Morapu Malai",
+    "natural": "peak"
+  }
+},
+{
+  "type": "node",
+  "id": 3922107497,
+  "lat": 11.5372721,
+  "lon": 76.3068565,
+  "tags": {
+    "natural": "peak"
+  }
+},
+{
+  "type": "node",
+  "id": 3922107504,
+  "lat": 11.6188467,
+  "lon": 76.2589835,
+  "tags": {
+    "natural": "peak"
+  }
+},
+{
+  "type": "node",
+  "id": 4100380534,
+  "lat": 11.7138381,
+  "lon": 76.6970400,
+  "tags": {
+    "name": "Chaudahalli",
+    "name:kn": "ಚೌಡಹಳ್ಳಿ",
+    "place": "village"
+  }
+},
+{
+  "type": "node",
+  "id": 4100380540,
+  "lat": 11.7105092,
+  "lon": 76.6932323,
+  "tags": {
+    "name": "Hundipura",
+    "name:kn": "ಹುಂಡೀಪುರ",
+    "place": "village"
+  }
+},
+{
+  "type": "node",
+  "id": 4354539831,
+  "lat": 11.4561270,
+  "lon": 76.8965437,
+  "tags": {
+    "name": "Kaggula",
+    "place": "village"
+  }
+},
+{
+  "type": "node",
+  "id": 4471710290,
+  "lat": 11.6758674,
+  "lon": 76.8928015,
+  "tags": {
+    "name": "Palaiya",
+    "place": "village"
+  }
+},
+{
+  "type": "node",
+  "id": 4715571724,
+  "lat": 11.7077962,
+  "lon": 76.7182873,
+  "tags": {
+    "name": "Shettahalli",
+    "name:kn": "ಶೆಟ್ಟಹಳ್ಳಿ",
+    "place": "village"
+  }
+},
+{
+  "type": "node",
+  "id": 4982108247,
+  "lat": 11.4284485,
+  "lon": 76.7589052,
+  "tags": {
+    "name": "Thummanatty",
+    "place": "village",
+    "postal_code": "643002",
+    "source": "https://www.data.gov.in/resource/all-india-pincode-directory-till-last-month"
+  }
+},
+{
+  "type": "node",
+  "id": 4982108422,
+  "lat": 11.4172723,
+  "lon": 76.7413890,
+  "tags": {
+    "name": "Buttercombai",
+    "place": "village"
+  }
+},
+{
+  "type": "node",
+  "id": 5217878582,
+  "lat": 11.3012308,
+  "lon": 76.5451093,
+  "tags": {
+    "ele": "2594",
+    "name": "P. 2594",
+    "natural": "peak"
+  }
+},
+{
+  "type": "node",
+  "id": 5294526688,
+  "lat": 11.4939609,
+  "lon": 76.7244601,
+  "tags": {
+    "natural": "peak"
+  }
+},
+{
+  "type": "node",
+  "id": 5294526689,
+  "lat": 11.4794411,
+  "lon": 76.7078572,
+  "tags": {
+    "natural": "peak"
+  }
+},
+{
+  "type": "node",
+  "id": 5294526690,
+  "lat": 11.4539798,
+  "lon": 76.6738361,
+  "tags": {
+    "natural": "peak"
+  }
+},
+{
+  "type": "node",
+  "id": 5359488229,
+  "lat": 11.3166658,
+  "lon": 76.8370056,
+  "tags": {
+    "ele": "1922",
+    "name": "Bakasura Malai",
+    "natural": "peak"
+  }
+},
+{
+  "type": "node",
+  "id": 5533237382,
+  "lat": 11.2256892,
+  "lon": 76.9744149,
+  "tags": {
+    "name": "Kalattiyur",
+    "name:ta": "காளட்டியூர்",
+    "place": "village"
+  }
+},
+{
+  "type": "node",
+  "id": 5809365964,
+  "lat": 11.4230431,
+  "lon": 76.8658211,
+  "tags": {
+    "name": "Kotagiri",
+    "name:kn": "ಕೊತ್ತಗಿರಿ",
+    "name:ml": "കോത്തഗിരി",
+    "name:ta": "கோத்தகிரி",
+    "place": "town",
+    "postal_code": "643217",
+    "source": "https://www.data.gov.in/resource/all-india-pincode-directory-till-last-month",
+    "wikidata": "Q279106",
+    "wikipedia": "en:Kotagiri"
+  }
+},
+{
+  "type": "node",
+  "id": 5878098869,
+  "lat": 11.3837876,
+  "lon": 76.8427616,
+  "tags": {
+    "name:en": "Halakkarai",
+    "place": "village"
+  }
+},
+{
+  "type": "node",
+  "id": 5878098999,
+  "lat": 11.4394895,
+  "lon": 76.8569130,
+  "tags": {
+    "name": "Kannerimukku",
+    "name:ml": "കണ്ണേരിമുക്ക്",
+    "place": "village",
+    "postal_code": "643217",
+    "source": "https://www.data.gov.in/resource/all-india-pincode-directory-till-last-month"
+  }
+},
+{
+  "type": "node",
+  "id": 5878635240,
+  "lat": 11.4401731,
+  "lon": 76.8509745,
+  "tags": {
+    "name": "Dhimbatty",
+    "place": "village"
+  }
+},
+{
+  "type": "node",
+  "id": 5878635242,
+  "lat": 11.4328330,
+  "lon": 76.8462968,
+  "tags": {
+    "name": "Thanthanad",
+    "name:ml": "തന്തനാട്",
+    "name:ta": "தந்தநாடு",
+    "place": "village"
+  }
+},
+{
+  "type": "node",
+  "id": 5878635293,
+  "lat": 11.4525813,
+  "lon": 76.8550944,
+  "tags": {
+    "name": "Kambatty",
+    "place": "village"
+  }
+},
+{
+  "type": "node",
+  "id": 5879022827,
+  "lat": 11.4828424,
+  "lon": 76.8243563,
+  "tags": {
+    "name": "Kookalthurai",
+    "name:ml": "കൂക്കൽതൊര",
+    "name:ta": "கூக்கல்தொரை",
+    "place": "village"
+  }
+},
+{
+  "type": "node",
+  "id": 5879022833,
+  "lat": 11.4247987,
+  "lon": 76.7875671,
+  "tags": {
+    "name": "T. Main Hatty",
+    "name:ta": "டீ.மணிஹாட்டி",
+    "place": "village",
+    "population": "800"
+  }
+},
+{
+  "type": "node",
+  "id": 5879022834,
+  "lat": 11.4297203,
+  "lon": 76.7805290,
+  "tags": {
+    "name": "Kambatty",
+    "name:ml": "കാമ്പട്ടി",
+    "name:ta": "காம்பட்டி",
+    "place": "village",
+    "population": "1000"
+  }
+},
+{
+  "type": "node",
+  "id": 5879022835,
+  "lat": 11.4462090,
+  "lon": 76.7957639,
+  "tags": {
+    "name": "Ajjoor",
+    "name:ml": "അജ്ജൂർ",
+    "name:ta": "அஜ்ஜூர்",
+    "place": "village"
+  }
+},
+{
+  "type": "node",
+  "id": 5879022836,
+  "lat": 11.4590121,
+  "lon": 76.8200957,
+  "tags": {
+    "name": "Kookal",
+    "name:ml": "കൂക്കൽ",
+    "name:ta": "கூக்கல் ஹாட்டி",
+    "place": "village"
+  }
+},
+{
+  "type": "node",
+  "id": 5879022837,
+  "lat": 11.4709192,
+  "lon": 76.8125653,
+  "tags": {
+    "place": "village"
+  }
+},
+{
+  "type": "node",
+  "id": 5879022838,
+  "lat": 11.4627703,
+  "lon": 76.7970621,
+  "tags": {
+    "name": "Dheenatty",
+    "name:ml": "ദീനട്ടി",
+    "name:ta": "தீனட்டி",
+    "place": "village"
+  }
+},
+{
+  "type": "node",
+  "id": 5879603766,
+  "lat": 11.4701727,
+  "lon": 76.8587851,
+  "tags": {
+    "natural": "peak"
+  }
+},
+{
+  "type": "node",
+  "id": 5879603767,
+  "lat": 11.4467138,
+  "lon": 76.8830537,
+  "tags": {
+    "natural": "peak"
+  }
+},
+{
+  "type": "node",
+  "id": 5879603768,
+  "lat": 11.5449949,
+  "lon": 76.8765735,
+  "tags": {
+    "natural": "peak"
+  }
+},
+{
+  "type": "node",
+  "id": 5879603769,
+  "lat": 11.4816439,
+  "lon": 76.7905497,
+  "tags": {
+    "natural": "peak"
+  }
+},
+{
+  "type": "node",
+  "id": 5879603770,
+  "lat": 11.4207368,
+  "lon": 76.8171626,
+  "tags": {
+    "natural": "peak"
+  }
+},
+{
+  "type": "node",
+  "id": 5879603771,
+  "lat": 11.4359273,
+  "lon": 76.8951210,
+  "tags": {
+    "natural": "peak"
+  }
+},
+{
+  "type": "node",
+  "id": 5879603772,
+  "lat": 11.3948048,
+  "lon": 76.8661880,
+  "tags": {
+    "natural": "peak"
+  }
+},
+{
+  "type": "node",
+  "id": 6141654474,
+  "lat": 11.3358026,
+  "lon": 76.7975257,
+  "tags": {
+    "name": "Gandhipuram",
+    "name:ml": "ഗാന്ധിപുരം",
+    "name:ta": "காந்திபுரம்",
+    "place": "village"
+  }
+},
+{
+  "type": "node",
+  "id": 6216839537,
+  "lat": 11.1792597,
+  "lon": 76.8316305,
+  "tags": {
+    "name": "Tholampalayam",
+    "name:ml": "തോലംപാളയം",
+    "name:ta": "தோலம்பாளையம்",
+    "place": "village",
+    "postal_code": "641113",
+    "source": "https://www.data.gov.in/resource/all-india-pincode-directory-till-last-month"
+  }
+},
+{
+  "type": "node",
+  "id": 6216839538,
+  "lat": 11.2063978,
+  "lon": 76.8264055,
+  "tags": {
+    "name": "Muthukallur",
+    "name:ml": "മുത്തുക്കല്ലൂർ",
+    "name:ta": "முத்துக்கல்லூர்",
+    "place": "village"
+  }
+},
+{
+  "type": "node",
+  "id": 6734865994,
+  "lat": 11.6346364,
+  "lon": 76.2773232,
+  "tags": {
+    "name": "Koliyadi",
+    "name:ml": "കോളിയാടി",
+    "place": "village"
+  }
+},
+{
+  "type": "node",
+  "id": 6734877112,
+  "lat": 11.5849175,
+  "lon": 76.2542857,
+  "tags": {
+    "name": "Thaloor",
+    "name:ml": "താളൂർ",
+    "name:ta": "தாளூர்",
+    "place": "village"
+  }
+},
+{
+  "type": "node",
+  "id": 6856585186,
+  "lat": 11.3582138,
+  "lon": 76.5477350,
+  "tags": {
+    "ele": "2559",
+    "name": "Pichal Bettu",
+    "natural": "peak"
+  }
+},
+{
+  "type": "node",
+  "id": 6856585285,
+  "lat": 11.3534720,
+  "lon": 76.5080584,
+  "tags": {
+    "ele": "2349",
+    "name": "Mukurthi Peak I",
+    "natural": "peak"
+  }
+},
+{
+  "type": "node",
+  "id": 6856585385,
+  "lat": 11.3707850,
+  "lon": 76.5176401,
+  "tags": {
+    "ele": "2554",
+    "name": "Mukurthi Peak",
+    "name:kn": "ಮಕುರ್ತಿ",
+    "natural": "peak",
+    "wikidata": "Q48723673",
+    "wikimedia_commons": "File:Mukurthi peak.jpg",
+    "wikipedia": "en:Mukurthi"
+  }
+},
+{
+  "type": "node",
+  "id": 6880971842,
+  "lat": 11.6324812,
+  "lon": 76.6818988,
+  "tags": {
+    "name": "Kaniyapura",
+    "name:kn": "ಕಣಿಯನಪುರ ಕಾಲೋನಿ",
+    "place": "village"
+  }
+},
+{
+  "type": "node",
+  "id": 6991516591,
+  "lat": 11.3836497,
+  "lon": 76.4750584,
+  "tags": {
+    "ele": "2476",
+    "name": "Nilgiri Peak",
+    "natural": "peak"
+  }
+},
+{
+  "type": "node",
+  "id": 7067369293,
+  "lat": 11.3807424,
+  "lon": 76.7363584,
+  "tags": {
+    "name": "Hullada",
+    "note": "Hullada is a child village of ketti village",
+    "place": "village",
+    "source": "local knowledge;gps"
+  }
+},
+{
+  "type": "node",
+  "id": 7067514616,
+  "lat": 11.4412041,
+  "lon": 76.7748647,
+  "tags": {
+    "name": "Kanakombai",
+    "name:ml": "കണക്കൊമ്പൈ",
+    "name:ta": "கணக்கோம்பை",
+    "place": "village",
+    "population": "150"
+  }
+},
+{
+  "type": "node",
+  "id": 7067514617,
+  "lat": 11.4351190,
+  "lon": 76.7640164,
+  "tags": {
+    "name": "Kappachi",
+    "name:ta": "கப்பச்சி",
+    "place": "village"
+  }
+},
+{
+  "type": "node",
+  "id": 7067514713,
+  "lat": 11.4299451,
+  "lon": 76.7669939,
+  "tags": {
+    "name": "Thummanda",
+    "name:ta": "தும்மனாட",
+    "place": "village",
+    "population": "200"
+  }
+},
+{
+  "type": "node",
+  "id": 7067982702,
+  "lat": 11.4302500,
+  "lon": 76.7715732,
+  "tags": {
+    "name": "Morigal hatty",
+    "name:ta": "மோரிகில் ஹட்ட்டி",
+    "place": "village",
+    "population": "200"
+  }
+},
+{
+  "type": "node",
+  "id": 7067982703,
+  "lat": 11.4304486,
+  "lon": 76.7737079,
+  "tags": {
+    "name": "Baralatty",
+    "name:ta": "பரலாட்டி",
+    "place": "village",
+    "population": "150"
+  }
+},
+{
+  "type": "node",
+  "id": 7067982704,
+  "lat": 11.4375236,
+  "lon": 76.7514323,
+  "tags": {
+    "name": "Kenthorai",
+    "name:ml": "കെന്തോര",
+    "name:ta": "கெந்தோரை",
+    "place": "village",
+    "population": "150",
+    "postal_code": "643002",
+    "source": "https://www.data.gov.in/resource/all-india-pincode-directory-till-last-month"
+  }
+},
+{
+  "type": "node",
+  "id": 7069525001,
+  "lat": 11.3697921,
+  "lon": 76.7449989,
+  "tags": {
+    "name": "Kekkatty",
+    "name:ml": "കെക്കട്ടി",
+    "name:ta": "கெக்கட்டி",
+    "place": "village",
+    "population": "150"
+  }
+},
+{
+  "type": "node",
+  "id": 7069525002,
+  "lat": 11.3681890,
+  "lon": 76.7455334,
+  "tags": {
+    "name": "Kerkandhy",
+    "name:ta": "கெர்கண்டி",
+    "place": "village"
+  }
+},
+{
+  "type": "node",
+  "id": 7069525003,
+  "lat": 11.3656183,
+  "lon": 76.7458838,
+  "tags": {
+    "name": "Mukkatty",
+    "name:ta": "மூக்காட்டி",
+    "place": "village"
+  }
+},
+{
+  "type": "node",
+  "id": 7069525084,
+  "lat": 11.3583717,
+  "lon": 76.7388012,
+  "tags": {
+    "name": "Ketti Odayaratty",
+    "name:ta": "கேத்தி ஓடயரட்டி",
+    "place": "village",
+    "postal_code": "643215",
+    "source": "https://www.data.gov.in/resource/all-india-pincode-directory-till-last-month"
+  }
+},
+{
+  "type": "node",
+  "id": 7069525085,
+  "lat": 11.3524743,
+  "lon": 76.7460118,
+  "tags": {
+    "name": "Kethorai",
+    "name:ta": "கேத்தோரை",
+    "place": "village"
+  }
+},
+{
+  "type": "node",
+  "id": 7069525291,
+  "lat": 11.3567542,
+  "lon": 76.7466352,
+  "tags": {
+    "name": "Kothangatty Hatty",
+    "name:ta": "கோதேங்ஹாட்டி ஹட்ட்டி",
+    "place": "village"
+  }
+},
+{
+  "type": "node",
+  "id": 7069525310,
+  "lat": 11.3597849,
+  "lon": 76.7651462,
+  "tags": {
+    "name": "Hubbtahala",
+    "name:ta": "ஹப்பாதால",
+    "place": "village"
+  }
+},
+{
+  "type": "node",
+  "id": 7069525311,
+  "lat": 11.3603973,
+  "lon": 76.7568431,
+  "tags": {
+    "name": "Pororai hatty",
+    "name:ta": "போறோரை ஹட்ட்டி",
+    "place": "village"
+  }
+},
+{
+  "type": "node",
+  "id": 7069632027,
+  "lat": 11.3819417,
+  "lon": 76.7224808,
+  "tags": {
+    "name": "Achanakal hatty",
+    "name:ta": "அச்சனைகள் ஹட்ட்டி",
+    "place": "village"
+  }
+},
+{
+  "type": "node",
+  "id": 7069737913,
+  "lat": 11.3673929,
+  "lon": 76.7535459,
+  "tags": {
+    "name": "Old Aruvankadu",
+    "place": "village",
+    "postal_code": "643202",
+    "source": "https://www.data.gov.in/resource/all-india-pincode-directory-till-last-month"
+  }
+},
+{
+  "type": "node",
+  "id": 7069830209,
+  "lat": 11.4243111,
+  "lon": 76.7492955,
+  "tags": {
+    "name": "Kundachappai Haaty",
+    "name:ta": "குந்தச்சப்பை ஹாட்டி",
+    "place": "village"
+  }
+},
+{
+  "type": "node",
+  "id": 7086579653,
+  "lat": 11.4580537,
+  "lon": 76.7622695,
+  "tags": {
+    "name": "Beragal hatty",
+    "place": "village"
+  }
+},
+{
+  "type": "node",
+  "id": 7086579654,
+  "lat": 11.4616292,
+  "lon": 76.7656104,
+  "tags": {
+    "name": "Muratala hatty",
+    "place": "village"
+  }
+},
+{
+  "type": "node",
+  "id": 7086579682,
+  "lat": 11.4658591,
+  "lon": 76.7634149,
+  "tags": {
+    "name": "Kodumuddi hatty",
+    "name:ml": "കൊടുമുടി",
+    "name:ta": "கொடுமுடி",
+    "place": "village"
+  }
+},
+{
+  "type": "node",
+  "id": 7086579770,
+  "lat": 11.4920593,
+  "lon": 76.7701697,
+  "tags": {
+    "name": "Ebbanadu hatty",
+    "name:ml": "എബ്ബനാട്",
+    "name:ta": "எப்பநாடு",
+    "place": "village",
+    "postal_code": "643206",
+    "source": "https://www.data.gov.in/resource/all-india-pincode-directory-till-last-month"
+  }
+},
+{
+  "type": "node",
+  "id": 7086579771,
+  "lat": 11.4879821,
+  "lon": 76.7762437,
+  "tags": {
+    "name": "Kenkumudi hatty",
+    "name:ml": "കെങ്കുമുടി",
+    "name:ta": "கெங்குமுடி",
+    "place": "village"
+  }
+},
+{
+  "type": "node",
+  "id": 7086579772,
+  "lat": 11.4744428,
+  "lon": 76.7708305,
+  "tags": {
+    "name": "Morakkattay Hatty",
+    "place": "village"
+  }
+},
+{
+  "type": "node",
+  "id": 7086579773,
+  "lat": 11.4630324,
+  "lon": 76.7766883,
+  "tags": {
+    "name": "Iduhatty",
+    "name:ml": "ഇടുഹട്ടി",
+    "name:ta": "இடுஹட்டி",
+    "place": "village",
+    "postal_code": "643002",
+    "source": "https://www.data.gov.in/resource/all-india-pincode-directory-till-last-month"
+  }
+},
+{
+  "type": "node",
+  "id": 7086579774,
+  "lat": 11.4525682,
+  "lon": 76.7852536,
+  "tags": {
+    "name:ta": "தெரிச்சுக்கேடி",
+    "place": "village"
+  }
+},
+{
+  "type": "node",
+  "id": 7086579810,
+  "lat": 11.4466405,
+  "lon": 76.7886712,
+  "tags": {
+    "name:ta": "தெரிச்சுக்கேடி",
+    "place": "village"
+  }
+},
+{
+  "type": "node",
+  "id": 7128818207,
+  "lat": 11.4261515,
+  "lon": 76.8014582,
+  "tags": {
+    "name": "Kovli Medu",
+    "place": "village"
+  }
+},
+{
+  "type": "node",
+  "id": 7128818208,
+  "lat": 11.4349785,
+  "lon": 76.8021816,
+  "tags": {
+    "name": "Billkombai",
+    "name:ml": "ബില്ലികോമ്പൈ",
+    "name:ta": "பில்லிகோம்பை",
+    "place": "village"
+  }
+},
+{
+  "type": "node",
+  "id": 7128818229,
+  "lat": 11.4515765,
+  "lon": 76.8039019,
+  "tags": {
+    "name": "Kagguchi",
+    "name:ml": "കഗ്ഗുച്ചി",
+    "name:ta": "கக்குச்சி",
+    "place": "village",
+    "postal_code": "643214",
+    "source": "https://www.data.gov.in/resource/all-india-pincode-directory-till-last-month"
+  }
+},
+{
+  "type": "node",
+  "id": 7128818403,
+  "lat": 11.4487891,
+  "lon": 76.8197760,
+  "tags": {
+    "name": "Byangi",
+    "name:ml": "ബയങ്കി",
+    "name:ta": "பயங்கி",
+    "place": "village"
+  }
+},
+{
+  "type": "node",
+  "id": 7128818404,
+  "lat": 11.4364484,
+  "lon": 76.8204810,
+  "tags": {
+    "name": "Kallatti",
+    "name:ta": "கல்லட்டி",
+    "place": "village"
+  }
+},
+{
+  "type": "node",
+  "id": 7128818405,
+  "lat": 11.4323778,
+  "lon": 76.8229707,
+  "tags": {
+    "name": "Pedathalla",
+    "name:ta": "பெதத்தால",
+    "place": "village"
+  }
+},
+{
+  "type": "node",
+  "id": 7131120495,
+  "lat": 11.3875116,
+  "lon": 76.7297894,
+  "tags": {
+    "name": "Pudu Line",
+    "name:ta": "புது லைன்",
+    "place": "village"
+  }
+},
+{
+  "type": "node",
+  "id": 7131137935,
+  "lat": 11.3755468,
+  "lon": 76.7150906,
+  "tags": {
+    "name": "Ketti Kerada",
+    "name:ta": "கேத்தி கேரட",
+    "place": "village",
+    "postal_code": "643215",
+    "source": "https://www.data.gov.in/resource/all-india-pincode-directory-till-last-month"
+  }
+},
+{
+  "type": "node",
+  "id": 7131137936,
+  "lat": 11.3784124,
+  "lon": 76.7223009,
+  "tags": {
+    "name": "Thorajada",
+    "name:ta": "தோராஜாடா",
+    "place": "village"
+  }
+},
+{
+  "type": "node",
+  "id": 7131137937,
+  "lat": 11.3766704,
+  "lon": 76.7256781,
+  "tags": {
+    "name": "Santhoor",
+    "name:ta": "சந்தூர்",
+    "place": "village"
+  }
+},
+{
+  "type": "node",
+  "id": 7131137938,
+  "lat": 11.3701849,
+  "lon": 76.7202098,
+  "tags": {
+    "name": "Kammandu",
+    "name:ta": "கம்மன்து",
+    "place": "village"
+  }
+},
+{
+  "type": "node",
+  "id": 7131138096,
+  "lat": 11.3455686,
+  "lon": 76.7186211,
+  "tags": {
+    "name": "Oranalli",
+    "name:ta": "ஒரேநல்லி",
+    "place": "village",
+    "postal_code": "643215",
+    "source": "https://www.data.gov.in/resource/all-india-pincode-directory-till-last-month"
+  }
+},
+{
+  "type": "node",
+  "id": 7131138097,
+  "lat": 11.3538860,
+  "lon": 76.7131871,
+  "tags": {
+    "name": "Kolimalai",
+    "name:ta": "கொல்லிமலை",
+    "place": "village"
+  }
+},
+{
+  "type": "node",
+  "id": 7131138098,
+  "lat": 11.3435400,
+  "lon": 76.7216023,
+  "tags": {
+    "name": "Kollanimattam",
+    "name:ta": "கொல்லனிமாட்டம்",
+    "place": "village"
+  }
+},
+{
+  "type": "node",
+  "id": 7131138099,
+  "lat": 11.3416869,
+  "lon": 76.7279150,
+  "tags": {
+    "name": "Kattery Hatty",
+    "name:ta": "காட்டேரி ஹாட்டி",
+    "place": "village"
+  }
+},
+{
+  "type": "node",
+  "id": 7131138479,
+  "lat": 11.3419834,
+  "lon": 76.7052012,
+  "tags": {
+    "name": "Muttinadu",
+    "name:ta": "முட்டிநாடு",
+    "place": "village"
+  }
+},
+{
+  "type": "node",
+  "id": 7131138480,
+  "lat": 11.3352016,
+  "lon": 76.6970588,
+  "tags": {
+    "name": "Athigaratty",
+    "name:ta": "அதிகாரட்டி",
+    "place": "village",
+    "postal_code": "643003",
+    "source": "https://www.data.gov.in/resource/all-india-pincode-directory-till-last-month"
+  }
+},
+{
+  "type": "node",
+  "id": 7131138537,
+  "lat": 11.3423137,
+  "lon": 76.7339618,
+  "tags": {
+    "name": "Thooratty",
+    "name:ta": "தூரட்டி",
+    "place": "village"
+  }
+},
+{
+  "type": "node",
+  "id": 7131138538,
+  "lat": 11.3535143,
+  "lon": 76.7331313,
+  "tags": {
+    "name": "Dhodani",
+    "name:ta": "தோடணி",
+    "place": "village"
+  }
+},
+{
+  "type": "node",
+  "id": 7131138556,
+  "lat": 11.3546950,
+  "lon": 76.7314214,
+  "tags": {
+    "name": "Ketti Palada",
+    "name:ta": "கேத்தி பாலடா",
+    "place": "village",
+    "postal_code": "643215",
+    "source": "https://www.data.gov.in/resource/all-india-pincode-directory-till-last-month"
+  }
+},
+{
+  "type": "node",
+  "id": 7131138585,
+  "lat": 11.3421996,
+  "lon": 76.7317528,
+  "tags": {
+    "name": "Naduhatty",
+    "name:ta": "நடுஹாட்டி",
+    "place": "village"
+  }
+},
+{
+  "type": "node",
+  "id": 7131138673,
+  "lat": 11.3502008,
+  "lon": 76.7398238,
+  "tags": {
+    "name": "Dhenallai",
+    "name:ta": "தேனலை",
+    "place": "village"
+  }
+},
+{
+  "type": "node",
+  "id": 7131556147,
+  "lat": 11.3186845,
+  "lon": 76.7408355,
+  "tags": {
+    "name": "Kakkachi",
+    "place": "village"
+  }
+},
+{
+  "type": "node",
+  "id": 7131556148,
+  "lat": 11.2872223,
+  "lon": 76.7320186,
+  "tags": {
+    "name": "Thuthrumattam",
+    "name:ta": "தூதூர்மட்டம்",
+    "place": "village"
+  }
+},
+{
+  "type": "node",
+  "id": 7131556158,
+  "lat": 11.2929879,
+  "lon": 76.7175584,
+  "tags": {
+    "name": "Araihatty",
+    "name:ta": "அரைஹாட்டி",
+    "place": "village",
+    "postal_code": "643221",
+    "source": "https://www.data.gov.in/resource/all-india-pincode-directory-till-last-month"
+  }
+},
+{
+  "type": "node",
+  "id": 7131556198,
+  "lat": 11.2988621,
+  "lon": 76.7107977,
+  "tags": {
+    "name": "Meenamalai",
+    "place": "village"
+  }
+},
+{
+  "type": "node",
+  "id": 7131556233,
+  "lat": 11.2993605,
+  "lon": 76.6968629,
+  "tags": {
+    "name": "Mellur hatty",
+    "name:ta": "மேலுர் ஹாட்டி",
+    "place": "village"
+  }
+},
+{
+  "type": "node",
+  "id": 7131556234,
+  "lat": 11.2963719,
+  "lon": 76.7043023,
+  "tags": {
+    "name": "Mellur Hosatty",
+    "name:ta": "மேலுர்ஒசட்டி",
+    "place": "village"
+  }
+},
+{
+  "type": "node",
+  "id": 7131556235,
+  "lat": 11.3032459,
+  "lon": 76.7036995,
+  "tags": {
+    "name": "Bellada",
+    "name:ta": "பெல்லடா",
+    "place": "village"
+  }
+},
+{
+  "type": "node",
+  "id": 7131556236,
+  "lat": 11.2888201,
+  "lon": 76.6963525,
+  "tags": {
+    "name": "Balacola",
+    "name:ta": "பாலகோலா",
+    "place": "village"
+  }
+},
+{
+  "type": "node",
+  "id": 7131556237,
+  "lat": 11.2819631,
+  "lon": 76.6905267,
+  "tags": {
+    "name": "Manjacombai",
+    "name:ml": "മഞ്ഞക്കോമ്പ",
+    "name:ta": "மஞ்சக்கோம்பை",
+    "place": "village",
+    "postal_code": "643221",
+    "source": "https://www.data.gov.in/resource/all-india-pincode-directory-till-last-month"
+  }
+},
+{
+  "type": "node",
+  "id": 7131556478,
+  "lat": 11.2888527,
+  "lon": 76.6779969,
+  "tags": {
+    "name": "Bengal hatty",
+    "name:ta": "பேன்கள் ஹாட்டி",
+    "place": "village"
+  }
+},
+{
+  "type": "node",
+  "id": 7131556495,
+  "lat": 11.2847353,
+  "lon": 76.6777076,
+  "tags": {
+    "name": "Mynala Hatty",
+    "name:ml": "മൈനാല ഹാട്ടി",
+    "name:ta": "மைனால ஹாட்டி",
+    "place": "village"
+  }
+},
+{
+  "type": "node",
+  "id": 7131556496,
+  "lat": 11.2868609,
+  "lon": 76.6802265,
+  "tags": {
+    "name": "Maasikandi hatty",
+    "name:ta": "மாசிகண்டி ஹாட்டி",
+    "place": "village"
+  }
+},
+{
+  "type": "node",
+  "id": 7131556508,
+  "lat": 11.2850239,
+  "lon": 76.6719855,
+  "tags": {
+    "name": "Denadu hatty",
+    "name:ta": "தேனாடு ஹாட்டி",
+    "place": "village"
+  }
+},
+{
+  "type": "node",
+  "id": 7131556548,
+  "lat": 11.2228060,
+  "lon": 76.6648794,
+  "tags": {
+    "name": "Kinnakorai",
+    "name:en": "Kinnakorai",
+    "name:ml": "കിണ്ണക്കൊര",
+    "name:ta": "கிண்ணக்கொரை ஹாட்டி",
+    "place": "village",
+    "postal_code": "643219",
+    "source": "https://www.data.gov.in/resource/all-india-pincode-directory-till-last-month"
+  }
+},
+{
+  "type": "node",
+  "id": 7131556549,
+  "lat": 11.2307159,
+  "lon": 76.6810048,
+  "tags": {
+    "name": "Hiriyaseegai",
+    "name:en": "Hiriyaseegai",
+    "name:ml": "ഹിരിയസീക",
+    "name:ta": "ஹிரியசீகை ஹாட்டி",
+    "place": "village"
+  }
+},
+{
+  "type": "node",
+  "id": 7131556550,
+  "lat": 11.2266824,
+  "lon": 76.6139658,
+  "tags": {
+    "name": "Melkundah",
+    "name:ml": "മേൽകുന്ദ",
+    "name:ta": "மேல்குந்தா",
+    "place": "village"
+  }
+},
+{
+  "type": "node",
+  "id": 7131556551,
+  "lat": 11.2338707,
+  "lon": 76.6225033,
+  "tags": {
+    "name": "ThaiSholai",
+    "place": "village"
+  }
+},
+{
+  "type": "node",
+  "id": 7131556552,
+  "lat": 11.2497722,
+  "lon": 76.6314317,
+  "tags": {
+    "name": "Bikketti",
+    "name:en": "Bikketti",
+    "name:ml": "ബിക്കെട്ടി",
+    "name:ta": "பிக்கெட்டி ஹாட்டி",
+    "place": "village"
+  }
+},
+{
+  "type": "node",
+  "id": 7131556553,
+  "lat": 11.2556104,
+  "lon": 76.6243687,
+  "tags": {
+    "name": "Doddakombai",
+    "name:ta": "தோடடகொம்பை",
+    "place": "village",
+    "postal_code": "643219",
+    "source": "https://www.data.gov.in/resource/all-india-pincode-directory-till-last-month"
+  }
+},
+{
+  "type": "node",
+  "id": 7131556554,
+  "lat": 11.2656830,
+  "lon": 76.6244916,
+  "tags": {
+    "name": "Kerapadu",
+    "name:ml": "കേരപ്പാട്",
+    "name:ta": "கேரப்பாடு",
+    "place": "village"
+  }
+},
+{
+  "type": "node",
+  "id": 7131556555,
+  "lat": 11.2631928,
+  "lon": 76.6332857,
+  "tags": {
+    "name": "Kechigatty",
+    "name:ta": "கேச்சிக்கட்டி",
+    "place": "village"
+  }
+},
+{
+  "type": "node",
+  "id": 7131556556,
+  "lat": 11.2622800,
+  "lon": 76.6423828,
+  "tags": {
+    "name": "Kil Kundah",
+    "name:ml": "കീഴ്കുന്ദ",
+    "name:ta": "கீழ் குந்தயை",
+    "place": "village",
+    "postal_code": "643219",
+    "source": "https://www.data.gov.in/resource/all-india-pincode-directory-till-last-month"
+  }
+},
+{
+  "type": "node",
+  "id": 7131556557,
+  "lat": 11.2647415,
+  "lon": 76.6437743,
+  "tags": {
+    "name": "Kariyamalai",
+    "name:ta": "காரியமலை",
+    "place": "village"
+  }
+},
+{
+  "type": "node",
+  "id": 7131556627,
+  "lat": 11.2710355,
+  "lon": 76.6531675,
+  "tags": {
+    "name": "Kundah Thuneri",
+    "name:ta": "குந்தா துனேரி",
+    "place": "village"
+  }
+},
+{
+  "type": "node",
+  "id": 7342851063,
+  "lat": 11.6834216,
+  "lon": 76.3357329,
+  "tags": {
+    "name": "Kallumukku",
+    "place": "village"
+  }
+},
+{
+  "type": "node",
+  "id": 7509597973,
+  "lat": 11.1982666,
+  "lon": 76.2570968,
+  "tags": {
+    "name": "Vaniyambalam Para",
+    "natural": "peak",
+    "tourism": "attraction"
+  }
+},
+{
+  "type": "node",
+  "id": 7509778207,
+  "lat": 11.6359693,
+  "lon": 76.3069043,
+  "tags": {
+    "addr:street": "Gudalur-Sultan Bathery Rd",
+    "name": "Nambikolly",
+    "name:ml": "നമ്പിക്കൊല്ലി",
+    "place": "village"
+  }
+},
+{
+  "type": "node",
+  "id": 7516987310,
+  "lat": 11.1899897,
+  "lon": 76.2601144,
+  "tags": {
+    "name": "Vaniyambalam",
+    "name:ml": "വാണിയമ്പലം",
+    "place": "village",
+    "postal_code": "679339",
+    "source": "https://www.data.gov.in/resource/all-india-pincode-directory-till-last-month",
+    "wikidata": "Q7915040"
+  }
+},
+{
+  "type": "node",
+  "id": 7516987507,
+  "lat": 11.2092365,
+  "lon": 76.2598252,
+  "tags": {
+    "name": "Santhi Nagar",
+    "name:ml": "ശാന്തിനഗർ",
+    "place": "village"
+  }
+},
+{
+  "type": "node",
+  "id": 7761823143,
+  "lat": 11.6285300,
+  "lon": 76.2653732,
+  "tags": {
+    "natural": "peak"
+  }
+},
+{
+  "type": "node",
+  "id": 7761823144,
+  "lat": 11.6370629,
+  "lon": 76.2280368,
+  "tags": {
+    "natural": "peak"
+  }
+},
+{
+  "type": "node",
+  "id": 7801566233,
+  "lat": 11.2038930,
+  "lon": 76.4299536,
+  "tags": {
+    "ele": "2206",
+    "name": "Sispara",
+    "natural": "peak"
+  }
+},
+{
+  "type": "node",
+  "id": 7814714445,
+  "lat": 11.4552904,
+  "lon": 76.6928151,
+  "tags": {
+    "name": "Kavaratty",
+    "name:ta": "கவரட்டி",
+    "place": "village"
+  }
+},
+{
+  "type": "node",
+  "id": 7814714458,
+  "lat": 11.4547207,
+  "lon": 76.6947148,
+  "tags": {
+    "name": "Jakkalorai hatty",
+    "place": "village"
+  }
+},
+{
+  "type": "node",
+  "id": 7814714480,
+  "lat": 11.4506288,
+  "lon": 76.6940738,
+  "tags": {
+    "name": "Odakoadhu",
+    "place": "village"
+  }
+},
+{
+  "type": "node",
+  "id": 7814714481,
+  "lat": 11.4608446,
+  "lon": 76.7004675,
+  "tags": {
+    "name": "MelMalikorai",
+    "place": "village"
+  }
+},
+{
+  "type": "node",
+  "id": 7814714482,
+  "lat": 11.4609514,
+  "lon": 76.7033669,
+  "tags": {
+    "name": "Kilmalikorai",
+    "place": "village"
+  }
+},
+{
+  "type": "node",
+  "id": 7814714483,
+  "lat": 11.4718198,
+  "lon": 76.6975390,
+  "tags": {
+    "name": "Hullathi Mellur",
+    "place": "village",
+    "postal_code": "643007",
+    "source": "https://www.data.gov.in/resource/all-india-pincode-directory-till-last-month"
+  }
+},
+{
+  "type": "node",
+  "id": 7814714484,
+  "lat": 11.4772108,
+  "lon": 76.6959024,
+  "tags": {
+    "name": "Hullathi",
+    "place": "village",
+    "postal_code": "643007",
+    "source": "https://www.data.gov.in/resource/all-india-pincode-directory-till-last-month",
+    "wikidata": "Q132561308",
+    "wikimedia_commons": "Category:Hullathy"
+  }
+},
+{
+  "type": "node",
+  "id": 7814754385,
+  "lat": 11.4709536,
+  "lon": 76.6929663,
+  "tags": {
+    "name": "Karabillu",
+    "name:ta": "காரபீள்ளூ",
+    "place": "village"
+  }
+},
+{
+  "type": "node",
+  "id": 7814754393,
+  "lat": 11.4681404,
+  "lon": 76.6862515,
+  "tags": {
+    "alt_name": "Econy",
+    "name": "Yekuni",
+    "place": "village"
+  }
+},
+{
+  "type": "node",
+  "id": 7814754394,
+  "lat": 11.4653318,
+  "lon": 76.6849527,
+  "tags": {
+    "name": "Bickatty",
+    "name:ta": "பிக்கட்டி",
+    "place": "village",
+    "postal_code": "643209",
+    "source": "https://www.data.gov.in/resource/all-india-pincode-directory-till-last-month"
+  }
+},
+{
+  "type": "node",
+  "id": 7814754424,
+  "lat": 11.4663344,
+  "lon": 76.7127649,
+  "tags": {
+    "name": "Kavilorai",
+    "name:ml": "കാവിലോര",
+    "name:ta": "காவிலோரை",
+    "place": "village"
+  }
+},
+{
+  "type": "node",
+  "id": 7814754425,
+  "lat": 11.4630691,
+  "lon": 76.7127226,
+  "tags": {
+    "name": "Mavukallu",
+    "name:ml": "മാവുക്കല്ല്",
+    "name:ta": "மாவுக்கல்லு",
+    "place": "village"
+  }
+},
+{
+  "type": "node",
+  "id": 7814754426,
+  "lat": 11.4774206,
+  "lon": 76.7168748,
+  "tags": {
+    "name": "Odayaratty",
+    "place": "village"
+  }
+},
+{
+  "type": "node",
+  "id": 7814785665,
+  "lat": 11.4607188,
+  "lon": 76.7183163,
+  "tags": {
+    "alt_name": "ThodhaNadu",
+    "name": "Kadanad",
+    "name:ml": "കടനാട്",
+    "name:ta": "கடநாடு",
+    "place": "village",
+    "postal_code": "643206",
+    "source": "https://www.data.gov.in/resource/all-india-pincode-directory-till-last-month"
+  }
+},
+{
+  "type": "node",
+  "id": 7814785666,
+  "lat": 11.4586481,
+  "lon": 76.7324603,
+  "tags": {
+    "name": "Anikorai",
+    "name:ml": "അണിക്കോര",
+    "name:ta": "அணிக்கோரை",
+    "place": "village",
+    "postal_code": "643206",
+    "source": "https://www.data.gov.in/resource/all-india-pincode-directory-till-last-month"
+  }
+},
+{
+  "type": "node",
+  "id": 7814785677,
+  "lat": 11.4524087,
+  "lon": 76.7127533,
+  "tags": {
+    "name": "Kombarikkai",
+    "place": "village"
+  }
+},
+{
+  "type": "node",
+  "id": 7814785678,
+  "lat": 11.4448147,
+  "lon": 76.7131755,
+  "tags": {
+    "name": "Kovilmedu",
+    "place": "village"
+  }
+},
+{
+  "type": "node",
+  "id": 7814786629,
+  "lat": 11.4535658,
+  "lon": 76.6999916,
+  "tags": {
+    "name": "Dhavani",
+    "name:ml": "ദാവണി",
+    "name:ta": "தாவணி",
+    "place": "village",
+    "postal_code": "643007",
+    "source": "https://www.data.gov.in/resource/all-india-pincode-directory-till-last-month"
+  }
+},
+{
+  "type": "node",
+  "id": 7814794126,
+  "lat": 11.4400658,
+  "lon": 76.7181520,
+  "tags": {
+    "name": "Adasolai",
+    "name:ml": "ആടശോല",
+    "name:ta": "ஆடாசோலை",
+    "place": "village"
+  }
+},
+{
+  "type": "node",
+  "id": 7814859959,
+  "lat": 11.4611005,
+  "lon": 76.7354489,
+  "tags": {
+    "name": "Marakal",
+    "name:ml": "മരകൽ",
+    "name:ta": "மரகல்",
+    "place": "village"
+  }
+},
+{
+  "type": "node",
+  "id": 7814859960,
+  "lat": 11.4793575,
+  "lon": 76.7396002,
+  "tags": {
+    "name": "Chinnacoonoor",
+    "name:ml": "ചിന്നക്കുന്നൂർ",
+    "name:ta": "சின்னக்குன்னூர்",
+    "place": "village"
+  }
+},
+{
+  "type": "node",
+  "id": 7814874546,
+  "lat": 11.4840413,
+  "lon": 76.7306872,
+  "tags": {
+    "name": "Benthatty",
+    "name:ml": "ബെന്തട്ടി",
+    "name:ta": "பெந்தட்டி",
+    "place": "village"
+  }
+},
+{
+  "type": "node",
+  "id": 7814884493,
+  "lat": 11.4613097,
+  "lon": 76.7516874,
+  "tags": {
+    "name": "Thuneri",
+    "name:ml": "തൂണേരി",
+    "name:ta": "தூணேரி",
+    "place": "village",
+    "postal_code": "643002",
+    "source": "https://www.data.gov.in/resource/all-india-pincode-directory-till-last-month"
+  }
+},
+{
+  "type": "node",
+  "id": 7816910482,
+  "lat": 11.3824790,
+  "lon": 76.7343294,
+  "tags": {
+    "name": "Rajkumar Nagar",
+    "place": "village"
+  }
+},
+{
+  "type": "node",
+  "id": 7816910483,
+  "lat": 11.3824841,
+  "lon": 76.7386198,
+  "tags": {
+    "name": "Ketti Shortcut",
+    "place": "village",
+    "postal_code": "643215",
+    "source": "https://www.data.gov.in/resource/all-india-pincode-directory-till-last-month"
+  }
+},
+{
+  "type": "node",
+  "id": 7845573299,
+  "lat": 11.4571224,
+  "lon": 76.7141076,
+  "tags": {
+    "name": "Hallati Mathalaatti",
+    "place": "village"
+  }
+},
+{
+  "type": "node",
+  "id": 7845573300,
+  "lat": 11.4549348,
+  "lon": 76.7143947,
+  "tags": {
+    "name": "Naduhaaty",
+    "place": "village"
+  }
+},
+{
+  "type": "node",
+  "id": 7845573301,
+  "lat": 11.4539497,
+  "lon": 76.7140423,
+  "tags": {
+    "name": "Kadai Hatty",
+    "place": "village"
+  }
+},
+{
+  "type": "node",
+  "id": 8292685636,
+  "lat": 11.3706296,
+  "lon": 76.6662039,
+  "tags": {
+    "name": "Mutorai Palada",
+    "place": "village"
+  }
+},
+{
+  "type": "node",
+  "id": 9238500761,
+  "lat": 11.3309279,
+  "lon": 77.0199586,
+  "tags": {
+    "name": "Illuppanatham",
+    "name:ml": "ഇലുപ്പനത്തം",
+    "name:ta": "இலுப்பநத்தம்",
+    "place": "village",
+    "population": "9255",
+    "postal_code": "641302"
+  }
+},
+{
+  "type": "node",
+  "id": 9238536259,
+  "lat": 11.2979413,
+  "lon": 77.0178631,
+  "tags": {
+    "name": "Bellapalayam",
+    "name:en": "Bellapalayam",
+    "name:ml": "ബെള്ളേപാളയം",
+    "name:ta": "பெள்ளேபாளையம்",
+    "place": "village",
+    "population": "9255",
+    "postal_code": "641302"
+  }
+},
+{
+  "type": "node",
+  "id": 9238604910,
+  "lat": 11.3139100,
+  "lon": 76.9292207,
+  "tags": {
+    "name": "Odanthurai",
+    "name:ml": "ഓടന്തുറ",
+    "name:ta": "ஓடந்துறை",
+    "place": "village",
+    "population": "5399",
+    "postal_code": "641305",
+    "wikidata": "Q96397134",
+    "wikipedia": "en:Odanthurai, Tamil Nadu"
+  }
+},
+{
+  "type": "node",
+  "id": 9238620162,
+  "lat": 11.2855250,
+  "lon": 76.8858111,
+  "tags": {
+    "name": "Nellithurai",
+    "name:ml": "നെല്ലിതുറ",
+    "name:ta": "நெல்லிதுறை",
+    "place": "village",
+    "population": "2368",
+    "postal_code": "641305"
+  }
+},
+{
+  "type": "node",
+  "id": 9389817360,
+  "lat": 11.5658556,
+  "lon": 76.2339013,
+  "tags": {
+    "name": "Kottoor",
+    "name:ml": "കോട്ടൂർ",
+    "place": "village"
+  }
+},
+{
+  "type": "node",
+  "id": 9473465148,
+  "lat": 11.2606559,
+  "lon": 76.9964039,
+  "tags": {
+    "name": "mongampalayam",
+    "name:ta": "மொங்கம்பாளையம்",
+    "place": "village"
+  }
+},
+{
+  "type": "node",
+  "id": 9473469321,
+  "lat": 11.2496599,
+  "lon": 77.0072508,
+  "tags": {
+    "name": "vadavalli",
+    "name:ta": "வடவள்ளி",
+    "place": "village",
+    "postal_code": "641697",
+    "source": "https://www.data.gov.in/resource/all-india-pincode-directory-till-last-month"
+  }
+},
+{
+  "type": "node",
+  "id": 9852371644,
+  "lat": 11.5687910,
+  "lon": 76.2588715,
+  "tags": {
+    "name": "Erumad",
+    "name:ml": "എരുമാട്",
+    "name:ta": "எருமாடு",
+    "place": "village"
+  }
+},
+{
+  "type": "node",
+  "id": 10096754994,
+  "lat": 11.3750463,
+  "lon": 76.2856707,
+  "tags": {
+    "name": "vadakkumthodi SC Colony",
+    "place": "village"
+  }
+},
+{
+  "type": "node",
+  "id": 10096795523,
+  "lat": 11.3562727,
+  "lon": 76.2981135,
+  "tags": {
+    "name": "Kakkapparutha SC Colony",
+    "place": "village"
+  }
+},
+{
+  "type": "node",
+  "id": 10096795551,
+  "lat": 11.3626137,
+  "lon": 76.3037183,
+  "tags": {
+    "name": "koolimunda SC Colony",
+    "place": "village",
+    "postal_code": "679331",
+    "source": "https://www.data.gov.in/resource/all-india-pincode-directory-till-last-month"
+  }
+},
+{
+  "type": "node",
+  "id": 10096911161,
+  "lat": 11.3621983,
+  "lon": 76.3032957,
+  "tags": {
+    "name": "Odiyanchola SC Colony",
+    "place": "village"
+  }
+},
+{
+  "type": "node",
+  "id": 10099548056,
+  "lat": 11.3335177,
+  "lon": 76.3546053,
+  "tags": {
+    "name": "Thekkodi ST Colony",
+    "place": "village"
+  }
+},
+{
+  "type": "node",
+  "id": 10099548069,
+  "lat": 11.3124443,
+  "lon": 76.2990834,
+  "tags": {
+    "name": "Vadakkekai ST Colony",
+    "place": "village"
+  }
+},
+{
+  "type": "node",
+  "id": 10106164050,
+  "lat": 11.3344552,
+  "lon": 76.3341692,
+  "tags": {
+    "name": "Erathangi Colony",
+    "place": "village"
+  }
+},
+{
+  "type": "node",
+  "id": 10106177359,
+  "lat": 11.3519538,
+  "lon": 76.3556494,
+  "tags": {
+    "name": "Nellikuth ST Colony",
+    "place": "village"
+  }
+},
+{
+  "type": "node",
+  "id": 10106220048,
+  "lat": 11.3569993,
+  "lon": 76.3355304,
+  "tags": {
+    "name": "Nalamkuttykunnu Colony",
+    "place": "village"
+  }
+},
+{
+  "type": "node",
+  "id": 10695632926,
+  "lat": 11.2928780,
+  "lon": 76.3375305,
+  "tags": {
+    "name": "Nedunkayam Colony",
+    "name:ml": "നെടുങ്കയം",
+    "place": "village"
+  }
+},
+{
+  "type": "node",
+  "id": 10742013147,
+  "lat": 11.5335341,
+  "lon": 76.5245593,
+  "tags": {
+    "name": "Thorapalli",
+    "name:kn": "ತೋರಪಲ್ಲಿ",
+    "name:ml": "തൊരപ്പള്ളി",
+    "name:ta": "தொரப்பள்ளி",
+    "place": "village",
+    "postal_code": "643211",
+    "source": "https://www.data.gov.in/resource/all-india-pincode-directory-till-last-month"
+  }
+},
+{
+  "type": "node",
+  "id": 10742013172,
+  "lat": 11.5734122,
+  "lon": 76.5572820,
+  "tags": {
+    "name": "Kargudi",
+    "name:ml": "കാർഗുഡി",
+    "name:ta": "கார்குடி",
+    "place": "village",
+    "postal_code": "643211",
+    "source": "https://www.data.gov.in/resource/all-india-pincode-directory-till-last-month"
+  }
+},
+{
+  "type": "node",
+  "id": 11105045602,
+  "lat": 11.3369458,
+  "lon": 76.8347517,
+  "tags": {
+    "name": "Kurumbadi",
+    "name:ml": "കുരുമ്പാടി",
+    "name:ta": "குரும்பாடி",
+    "place": "village"
+  }
+},
+{
+  "type": "node",
+  "id": 11105055889,
+  "lat": 11.3918338,
+  "lon": 76.8652828,
+  "tags": {
+    "name": "Banagudi",
+    "name:ml": "ബനഗുഡി",
+    "name:ta": "பனகுடி",
+    "place": "village"
+  }
+},
+{
+  "type": "node",
+  "id": 11105069506,
+  "lat": 11.4583104,
+  "lon": 76.9757472,
+  "tags": {
+    "name": "Paambarai",
+    "place": "village"
+  }
+},
+{
+  "type": "node",
+  "id": 11105071096,
+  "lat": 11.4336246,
+  "lon": 76.8874583,
+  "tags": {
+    "name": "Anil Kadu",
+    "place": "village"
+  }
+},
+{
+  "type": "node",
+  "id": 11358843344,
+  "lat": 11.2136100,
+  "lon": 76.7557829,
+  "tags": {
+    "name": "Athikadavu",
+    "name:ml": "അത്തിക്കടവ്",
+    "name:ta": "அத்திக்கடவு",
+    "place": "village",
+    "postal_code": "641104",
+    "source": "https://www.data.gov.in/resource/all-india-pincode-directory-till-last-month"
+  }
+},
+{
+  "type": "node",
+  "id": 11375760580,
+  "lat": 11.5510043,
+  "lon": 76.2475555,
+  "tags": {
+    "name": "Manalvayal",
+    "name:ml": "മണൽവയൽ",
+    "name:ta": "மணல்வயல்",
+    "place": "village"
+  }
+},
+{
+  "type": "node",
+  "id": 11375760581,
+  "lat": 11.5288874,
+  "lon": 76.2535162,
+  "tags": {
+    "name": "Mannathivayal",
+    "name:ml": "മണ്ണാത്തിവയൽ",
+    "name:ta": "மண்ணாத்திவயல்",
+    "place": "village"
+  }
+},
+{
+  "type": "node",
+  "id": 11375760582,
+  "lat": 11.5385338,
+  "lon": 76.2640924,
+  "tags": {
+    "name": "Kayyunni",
+    "name:ml": "കൈയ്യുണ്ണി",
+    "name:ta": "கையுன்னி",
+    "place": "village",
+    "postal_code": "643205",
+    "source": "https://www.data.gov.in/resource/all-india-pincode-directory-till-last-month"
+  }
+},
+{
+  "type": "node",
+  "id": 11375760583,
+  "lat": 11.5766514,
+  "lon": 76.3627875,
+  "tags": {
+    "name": "Pattavayal",
+    "name:ml": "പാട്ടവയൽ",
+    "name:ta": "பாட்டவயல்",
+    "place": "village",
+    "postal_code": "643240",
+    "source": "https://www.data.gov.in/resource/all-india-pincode-directory-till-last-month"
+  }
+},
+{
+  "type": "node",
+  "id": 11375760584,
+  "lat": 11.6080915,
+  "lon": 76.3136674,
+  "tags": {
+    "name": "Cheeral",
+    "name:ml": "ചീരാൽ",
+    "name:ta": "சீரால்",
+    "place": "village",
+    "postal_code": "673595",
+    "source": "https://www.data.gov.in/resource/all-india-pincode-directory-till-last-month",
+    "wikidata": "Q5089334",
+    "wikipedia": "en:Cheeral, Bathery"
+  }
+},
+{
+  "type": "node",
+  "id": 11375760585,
+  "lat": 11.5853253,
+  "lon": 76.3209865,
+  "tags": {
+    "name": "Nambiarkunnu",
+    "name:ml": "നമ്പ്യാർകുന്ന്",
+    "name:ta": "நம்பியார்குன்னு",
+    "place": "village"
+  }
+},
+{
+  "type": "node",
+  "id": 11375760586,
+  "lat": 11.5777156,
+  "lon": 76.3239546,
+  "tags": {
+    "name": "Ambalamoola",
+    "name:ml": "അമ്പലമൂല",
+    "name:ta": "அம்பலமூலா",
+    "place": "village",
+    "postal_code": "643240",
+    "source": "https://www.data.gov.in/resource/all-india-pincode-directory-till-last-month"
+  }
+},
+{
+  "type": "node",
+  "id": 11375760587,
+  "lat": 11.5564238,
+  "lon": 76.3104227,
+  "tags": {
+    "name": "Ayyankolly",
+    "name:ml": "അയ്യൻകൊല്ലി",
+    "name:ta": "அய்யன்கொல்லி",
+    "place": "village"
+  }
+},
+{
+  "type": "node",
+  "id": 11402383223,
+  "lat": 11.3567705,
+  "lon": 76.3050387,
+  "tags": {
+    "name": "Edakkara",
+    "name:ml": "എടക്കര",
+    "place": "village",
+    "postal_code": "679331",
+    "source": "https://www.data.gov.in/resource/all-india-pincode-directory-till-last-month"
+  }
+},
+{
+  "type": "node",
+  "id": 11473199023,
+  "lat": 11.4625512,
+  "lon": 76.6815112,
+  "tags": {
+    "image": "https://commons.wikimedia.org/wiki/File:North_View_Kalhatty_Nilgiris_Sep24_A7CR_02928.jpg",
+    "image_direction": "340",
+    "name": "Kalhatty",
+    "name:ml": "കൽഹട്ടി",
+    "name:ta": "கல்ஹட்டி",
+    "place": "village",
+    "postal_code": "643005",
+    "source": "https://www.data.gov.in/resource/all-india-pincode-directory-till-last-month"
+  }
+},
+{
+  "type": "node",
+  "id": 11808991815,
+  "lat": 11.5139163,
+  "lon": 76.3553601,
+  "tags": {
+    "name": "Uppatti",
+    "name:ml": "ഉപ്പട്ടി",
+    "name:ta": "உப்பட்டி",
+    "place": "village"
+  }
+},
+{
+  "type": "node",
+  "id": 11808991816,
+  "lat": 11.5128291,
+  "lon": 76.3102428,
+  "tags": {
+    "name": "Cherangode",
+    "name:ml": "ചേരങ്കോട്",
+    "name:ta": "சேரங்கோடு",
+    "place": "village"
+  }
+},
+{
+  "type": "node",
+  "id": 11808991817,
+  "lat": 11.5256889,
+  "lon": 76.3287758,
+  "tags": {
+    "name": "Kolapalli",
+    "name:ml": "കൊളപ്പള്ളി",
+    "name:ta": "கொளப்பள்ளி",
+    "place": "village"
+  }
+},
+{
+  "type": "node",
+  "id": 11808991818,
+  "lat": 11.5449527,
+  "lon": 76.2941554,
+  "tags": {
+    "name": "Karakolly",
+    "name:ml": "കാരക്കൊല്ലി",
+    "name:ta": "காரக்கொல்லி",
+    "place": "village"
+  }
+},
+{
+  "type": "node",
+  "id": 11808991819,
+  "lat": 11.5387288,
+  "lon": 76.2687200,
+  "tags": {
+    "name": "Pothukolly",
+    "name:ml": "പൊതുകൊല്ലി",
+    "name:ta": "பொதுகொல்லி",
+    "place": "village"
+  }
+},
+{
+  "type": "node",
+  "id": 11808991820,
+  "lat": 11.6012586,
+  "lon": 76.2551187,
+  "tags": {
+    "name": "Chulliyode",
+    "name:ml": "ചുള്ളിയോട്",
+    "place": "village"
+  }
+},
+{
+  "type": "node",
+  "id": 11808991821,
+  "lat": 11.6193140,
+  "lon": 76.2749174,
+  "tags": {
+    "name": "Madakkara",
+    "name:ml": "മാടക്കര",
+    "place": "village"
+  }
+},
+{
+  "type": "node",
+  "id": 11808991822,
+  "lat": 11.6294935,
+  "lon": 76.3104519,
+  "tags": {
+    "name": "Pazhoor",
+    "name:ml": "പാഴൂർ",
+    "place": "village"
+  }
+},
+{
+  "type": "node",
+  "id": 11808991823,
+  "lat": 11.5656239,
+  "lon": 76.3779776,
+  "tags": {
+    "name": "Bitherkad",
+    "name:ml": "ബിത്തേർകാട്",
+    "name:ta": "பித்தேர்காடு",
+    "place": "village"
+  }
+},
+{
+  "type": "node",
+  "id": 11899334670,
+  "lat": 11.3859609,
+  "lon": 76.3080190,
+  "tags": {
+    "name": "Palemad",
+    "name:ml": "പാലെമാട്",
+    "place": "village",
+    "postal_code": "679331",
+    "source": "https://www.data.gov.in/resource/all-india-pincode-directory-till-last-month"
+  }
+},
+{
+  "type": "node",
+  "id": 11899334671,
+  "lat": 11.3255316,
+  "lon": 76.3330993,
+  "tags": {
+    "name": "Karappuram",
+    "name:ml": "കാരപ്പുറം",
+    "place": "village",
+    "postal_code": "679331",
+    "source": "https://www.data.gov.in/resource/all-india-pincode-directory-till-last-month"
+  }
+},
+{
+  "type": "node",
+  "id": 12964433346,
+  "lat": 11.4287228,
+  "lon": 76.7193993,
+  "tags": {
+    "ele": "2530",
+    "name": "Snowdon Peak",
+    "natural": "peak"
+  }
+},
+{
+  "type": "node",
+  "id": 13042817255,
+  "lat": 11.5331028,
+  "lon": 76.2270005,
+  "tags": {
+    "natural": "peak"
+  }
+},
+{
+  "type": "node",
+  "id": 13075347178,
+  "lat": 11.4217375,
+  "lon": 76.6977604,
+  "tags": {
+    "ele": "2448",
+    "latitude": "11.421781",
+    "longitude": "76.697670",
+    "name": "Club Hill",
+    "natural": "peak",
+    "wikipedia": "en:Nilgiri_Mountains#Peaks_in_the_Nilgiris"
+  }
+},
+{
+  "type": "node",
+  "id": 13098055826,
+  "lat": 11.5194900,
+  "lon": 76.4032899,
+  "tags": {
+    "ele": "1440",
+    "name": "Needle Rock",
+    "natural": "peak",
+    "wikidata": "Q135974139",
+    "wikimedia_commons": "Category:Needle Rock"
+  }
+},
+{
+  "type": "node",
+  "id": 13625070493,
+  "lat": 11.5736133,
+  "lon": 76.3507571,
+  "tags": {
+    "name": "Kottad",
+    "name:ml": "കൊട്ടാട്",
+    "name:ta": "கொட்டாடு",
+    "place": "village"
+  }
+},
+{
+  "type": "node",
+  "id": 13625070494,
+  "lat": 11.5776182,
+  "lon": 76.3371407,
+  "tags": {
+    "name": "Munnanad",
+    "name:ml": "മുന്നനാട്",
+    "name:ta": "முன்னநாடு",
+    "place": "village",
+    "postal_code": "643239",
+    "source": "https://www.data.gov.in/resource/all-india-pincode-directory-till-last-month"
+  }
+},
+{
+  "type": "node",
+  "id": 13625070495,
+  "lat": 11.5565441,
+  "lon": 76.3899688,
+  "tags": {
+    "name": "Choladi",
+    "name:ml": "ചോലാടി",
+    "name:ta": "சோலாடி",
+    "place": "village"
+  }
+},
+{
+  "type": "node",
+  "id": 13625070496,
+  "lat": 11.5527710,
+  "lon": 76.4169825,
+  "tags": {
+    "name": "Nellakotta",
+    "name:ml": "നെല്ലക്കോട്ട",
+    "name:ta": "நெல்லக்கோட்டை",
+    "place": "village"
+  }
+},
+{
+  "type": "node",
+  "id": 13625070497,
+  "lat": 11.5569892,
+  "lon": 76.4344598,
+  "tags": {
+    "name": "Mayfield",
+    "name:ml": "മെയ്ഫീൽഡ്",
+    "name:ta": "மேஃபீல்டு",
+    "place": "village",
+    "postal_code": "643207",
+    "source": "https://www.data.gov.in/resource/all-india-pincode-directory-till-last-month"
+  }
+},
+{
+  "type": "node",
+  "id": 13625070498,
+  "lat": 11.5289223,
+  "lon": 76.4622909,
+  "tags": {
+    "name": "Padanthorai",
+    "name:ml": "പാടന്തുറ",
+    "name:ta": "பாடந்துறை",
+    "place": "village",
+    "postal_code": "643211",
+    "source": "https://www.data.gov.in/resource/all-india-pincode-directory-till-last-month"
+  }
+},
+{
+  "type": "node",
+  "id": 13625070499,
+  "lat": 11.5240004,
+  "lon": 76.4887940,
+  "tags": {
+    "name": "Athipalli",
+    "name:ml": "അത്തിപ്പള്ളി",
+    "name:ta": "அத்திப்பள்ளி",
+    "place": "village"
+  }
+},
+{
+  "type": "node",
+  "id": 13625070500,
+  "lat": 11.5274778,
+  "lon": 76.5056553,
+  "tags": {
+    "name": "Puthurvayal",
+    "name:ml": "പുതൂർവയൽ",
+    "name:ta": "புதூர்வயல்",
+    "place": "village"
+  }
+},
+{
+  "type": "node",
+  "id": 13625087201,
+  "lat": 11.5295669,
+  "lon": 76.6972155,
+  "tags": {
+    "name": "Vazhaithottam",
+    "name:ml": "വാഴത്തോട്ടം",
+    "name:ta": "வாழைத்தோட்டம்",
+    "place": "village"
+  }
+},
+{
+  "type": "node",
+  "id": 13625087202,
+  "lat": 11.4773808,
+  "lon": 76.7569489,
+  "tags": {
+    "name": "Thoraihatty",
+    "name:ml": "തൊരഹട്ടി",
+    "name:ta": "தொரைஹட்டி",
+    "place": "village",
+    "postal_code": "643206",
+    "source": "https://www.data.gov.in/resource/all-india-pincode-directory-till-last-month"
+  }
+},
+{
+  "type": "node",
+  "id": 13625087203,
+  "lat": 11.3102089,
+  "lon": 76.9948001,
+  "tags": {
+    "name": "Alangombu",
+    "name:ml": "ആലങ്കോമ്പ്",
+    "name:ta": "ஆலாங்கொம்பு",
+    "place": "village",
+    "postal_code": "641302",
+    "source": "https://www.data.gov.in/resource/all-india-pincode-directory-till-last-month"
+  }
+},
+{
+  "type": "node",
+  "id": 13625087204,
+  "lat": 11.2850646,
+  "lon": 77.0142459,
+  "tags": {
+    "name": "Thenponmudi",
+    "name:ml": "തെൻപൊൻമുടി",
+    "name:ta": "தென்பொன்முடி",
+    "place": "village"
+  }
+},
+{
+  "type": "node",
+  "id": 13698285489,
+  "lat": 11.4461540,
+  "lon": 76.9324890,
+  "tags": {
+    "addr:country": "India",
+    "addr:postcode": "643216",
+    "loc_name": "Hosahatty",
+    "name": "Hosahatty",
+    "place": "village",
+    "population": "538",
+    "population:date": "2011-03-01",
+    "source:population": "pmgsy"
+  }
+},
+{
+  "type": "node",
+  "id": 14040130484,
+  "lat": 11.2734928,
+  "lon": 76.5342593,
+  "tags": {
+    "name": "Billi Betta",
+    "natural": "peak"
+  }
+},
+{
+  "type": "node",
+  "id": 14041072803,
+  "lat": 11.3878422,
+  "lon": 76.4623976,
+  "tags": {
+    "name": "Wapshare Peak",
+    "natural": "peak"
+  }
+},
+{
+  "type": "node",
+  "id": 14093666055,
+  "lat": 11.1877324,
+  "lon": 76.8073164,
+  "tags": {
+    "name": "Adhimadhayanur",
+    "name:ta": "ஆதிமாதையனூர்",
+    "place": "village"
+  }
+},
+{
+  "type": "node",
+  "id": 14093668058,
+  "lat": 11.2001754,
+  "lon": 76.8212422,
+  "tags": {
+    "name": "Sundakorai",
+    "name:ta": "சுண்டக்கொரை",
+    "place": "village"
+  }
+},
+{
+  "type": "node",
+  "id": 14221730480,
+  "lat": 11.4991994,
+  "lon": 76.5209748,
+  "tags": {
+    "ele": "1402",
+    "name": "Needle Rock",
+    "natural": "peak"
+  }
+},
+{
+  "type": "node",
+  "id": 14307195694,
+  "lat": 11.3553917,
+  "lon": 76.7848392,
+  "tags": {
+    "name": "Wellington",
+    "place": "village",
+    "postal_code": "643231",
+    "source": "https://www.data.gov.in/resource/all-india-pincode-directory-till-last-month"
+  }
+}
+
+  ]
+}

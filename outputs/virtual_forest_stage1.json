@@ -1,0 +1,97 @@
+{
+  "grid_shape": [
+    64,
+    64
+  ],
+  "total_cells": 4096,
+  "cell_resolution_m": 100,
+  "area_km": [
+    6.4,
+    6.4
+  ],
+  "area_km2": 40.96,
+  "depot": [
+    58,
+    8
+  ],
+  "flammable_cells": 3770,
+  "asset_cells": 27,
+  "vegetation_breakdown": {
+    "Non-flammable / Water / Rock": 326,
+    "Grassland": 172,
+    "Shrubland": 1194,
+    "Mixed Forest": 1649,
+    "Dense Forest": 728,
+    "Settlement / Asset": 27
+  },
+  "fire_state_counts": {
+    "unburned": 4096,
+    "burning": 0,
+    "burned": 0,
+    "firebreak": 0
+  },
+  "attributes": {
+    "elevation_m": {
+      "min": 703.9,
+      "mean": 893.89,
+      "max": 1120.49
+    },
+    "slope_deg": {
+      "min": 0.16,
+      "mean": 6.33,
+      "max": 15.59
+    },
+    "vegetation_density": {
+      "min": 0.3,
+      "mean": 0.7,
+      "max": 1.0
+    },
+    "fuel_availability": {
+      "min": 0.0,
+      "mean": 0.46,
+      "max": 0.99
+    },
+    "moisture_pct": {
+      "min": 6.0,
+      "mean": 19.05,
+      "max": 27.98
+    },
+    "temperature_c": {
+      "min": 29.53,
+      "mean": 31.0,
+      "max": 32.23
+    },
+    "wind_exposure": {
+      "min": 0.71,
+      "mean": 0.99,
+      "max": 1.31
+    },
+    "fire_intensity": {
+      "min": 0.0,
+      "mean": 0.0,
+      "max": 0.0
+    },
+    "dist_road_m": {
+      "min": 0.0,
+      "mean": 1376.25,
+      "max": 3453.98
+    }
+  },
+  "ambient_weather": {
+    "temp_c": 31.0,
+    "humidity_pct": 38.0,
+    "wind_speed_ms": 5.0,
+    "wind_to_deg": 45.0
+  },
+  "invalid_values": {
+    "elevation": 0,
+    "slope": 0,
+    "vegetation_density": 0,
+    "fuel_availability": 0,
+    "moisture": 0,
+    "temperature": 0,
+    "wind_exposure": 0,
+    "fire_state": 0,
+    "fire_intensity": 0
+  }
+}

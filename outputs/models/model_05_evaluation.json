@@ -1,0 +1,67 @@
+{
+  "model_id": "MODEL_05_RESOURCE_OPTIMISATION",
+  "evaluated_at_utc": "2026-12-19T16:51:52.081154+00:00",
+  "seeds": [
+    7,
+    11,
+    19
+  ],
+  "max_steps": 60,
+  "disclaimer": "Simulation-based decision-support evaluation; improvements are not fabricated.",
+  "scenarios": {
+    "nominal": {
+      "baseline": {
+        "mean_burned_ha": 3.0,
+        "mean_contain_steps": 10.3,
+        "mean_charges_used": 1.3,
+        "mean_travel_km": 17.83,
+        "mean_assets_burned": 0.0,
+        "mean_utilization_pct": 4.4
+      },
+      "optimised": {
+        "mean_burned_ha": 3.0,
+        "mean_contain_steps": 11.0,
+        "mean_charges_used": 1.3,
+        "mean_travel_km": 19.18,
+        "mean_assets_burned": 0.0,
+        "mean_utilization_pct": 4.4
+      }
+    },
+    "wind_shift": {
+      "baseline": {
+        "mean_burned_ha": 3.0,
+        "mean_contain_steps": 10.3,
+        "mean_charges_used": 1.3,
+        "mean_travel_km": 17.83,
+        "mean_assets_burned": 0.0,
+        "mean_utilization_pct": 4.4
+      },
+      "optimised": {
+        "mean_burned_ha": 3.0,
+        "mean_contain_steps": 11.0,
+        "mean_charges_used": 1.3,
+        "mean_travel_km": 19.18,
+        "mean_assets_burned": 0.0,
+        "mean_utilization_pct": 4.4
+      }
+    },
+    "heatwave": {
+      "baseline": {
+        "mean_burned_ha": 7.67,
+        "mean_contain_steps": 11.3,
+        "mean_charges_used": 1.7,
+        "mean_travel_km": 20.53,
+        "mean_assets_burned": 0.0,
+        "mean_utilization_pct": 5.6
+      },
+      "optimised": {
+        "mean_burned_ha": 7.33,
+        "mean_contain_steps": 10.7,
+        "mean_charges_used": 1.7,
+        "mean_travel_km": 19.06,
+        "mean_assets_burned": 0.0,
+        "mean_utilization_pct": 5.6
+      }
+    }
+  }
+}

@@ -1,0 +1,4009 @@
+{
+  "version": 0.6,
+  "generator": "Overpass API 0.7.62.11 87bfad18",
+  "osm3s": {
+    "timestamp_osm_base": "2026-12-19T10:20:04Z",
+    "copyright": "The data included in this document is from www.openstreetmap.org. The data is made available under ODbL."
+  },
+  "elements": [
+
+{
+  "type": "node",
+  "id": 278667870,
+  "lat": 11.4150602,
+  "lon": 76.6933561,
+  "tags": {
+    "created_by": "Potlatch 0.10f",
+    "name": "Savoy Hotel",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 278937352,
+  "lat": 11.4201130,
+  "lon": 76.6982983,
+  "tags": {
+    "created_by": "JOSM",
+    "name": "Kings Cliffe",
+    "tourism": "guest_house"
+  }
+},
+{
+  "type": "node",
+  "id": 279131899,
+  "lat": 11.3223620,
+  "lon": 76.6000125,
+  "tags": {
+    "created_by": "Potlatch 0.10f",
+    "name": "Destiny",
+    "tourism": "guest_house"
+  }
+},
+{
+  "type": "node",
+  "id": 279231337,
+  "lat": 11.4078935,
+  "lon": 76.7111190,
+  "tags": {
+    "created_by": "JOSM",
+    "name": "Sullivan Court",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 280187183,
+  "lat": 11.4082292,
+  "lon": 76.7130939,
+  "tags": {
+    "name": "Ooty Gate",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 280187185,
+  "lat": 11.4094569,
+  "lon": 76.7119900,
+  "tags": {
+    "name": "Preethi paradise",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 282437665,
+  "lat": 11.3452569,
+  "lon": 76.7992606,
+  "tags": {
+    "name": "Vivek Tourist Home",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 282674695,
+  "lat": 11.4117615,
+  "lon": 76.7067023,
+  "tags": {
+    "name": "Hotel TamilNadu _ ooty",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 283634741,
+  "lat": 11.3970023,
+  "lon": 76.7031209,
+  "tags": {
+    "created_by": "Potlatch 0.10f",
+    "name": "Sterling Resorts Elkhill",
+    "tourism": "guest_house"
+  }
+},
+{
+  "type": "node",
+  "id": 287835456,
+  "lat": 11.5365598,
+  "lon": 76.5235016,
+  "tags": {
+    "name": "Abayaranyam",
+    "tourism": "guest_house"
+  }
+},
+{
+  "type": "node",
+  "id": 321418345,
+  "lat": 11.4080347,
+  "lon": 76.7085499,
+  "tags": {
+    "name": "Hotel Nahar",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 371433210,
+  "lat": 11.4153165,
+  "lon": 76.6895797,
+  "tags": {
+    "name": "St. Margarets Holiday Home",
+    "tourism": "guest_house"
+  }
+},
+{
+  "type": "node",
+  "id": 378184919,
+  "lat": 11.4220446,
+  "lon": 76.7075685,
+  "tags": {
+    "name": "L&T Holiday home",
+    "tourism": "guest_house"
+  }
+},
+{
+  "type": "node",
+  "id": 393870792,
+  "lat": 11.4066918,
+  "lon": 76.6871862,
+  "tags": {
+    "check_date": "2025-04-26",
+    "name": "Darshan",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 398990449,
+  "lat": 11.5277627,
+  "lon": 76.6509068,
+  "tags": {
+    "name": "Jungle Retreat",
+    "tourism": "guest_house"
+  }
+},
+{
+  "type": "node",
+  "id": 638109667,
+  "lat": 11.4202025,
+  "lon": 76.6993189,
+  "tags": {
+    "name": "Monarch",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 660608312,
+  "lat": 11.4133521,
+  "lon": 76.7084252,
+  "tags": {
+    "name": "Charing Cross",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 1165014851,
+  "lat": 11.5015750,
+  "lon": 76.4920506,
+  "tags": {
+    "name": "Blue Hill Lodge",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 1311589321,
+  "lat": 11.3456103,
+  "lon": 76.8008578,
+  "tags": {
+    "name": "Taj Garden Retreat",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 1449396683,
+  "lat": 11.4141314,
+  "lon": 76.6944022,
+  "tags": {
+    "name": "Lymond House",
+    "tourism": "guest_house"
+  }
+},
+{
+  "type": "node",
+  "id": 1469093655,
+  "lat": 11.3001154,
+  "lon": 76.9381071,
+  "tags": {
+    "name": "EMS Mayura",
+    "source": "Self",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 1470787170,
+  "lat": 11.3039598,
+  "lon": 76.9370278,
+  "tags": {
+    "name": "Soorya International Hotel",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 1473263696,
+  "lat": 11.3006567,
+  "lon": 76.9414311,
+  "tags": {
+    "name": "GV International Lodge",
+    "tourism": "guest_house"
+  }
+},
+{
+  "type": "node",
+  "id": 1664334100,
+  "lat": 11.6974594,
+  "lon": 76.6371629,
+  "tags": {
+    "check_date": "2026-03-29",
+    "name": "New Moon's Mirror Resort",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 1664341063,
+  "lat": 11.5800493,
+  "lon": 76.5866084,
+  "tags": {
+    "name": "Sylvan Lodge",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 1664473029,
+  "lat": 11.4674156,
+  "lon": 76.5747770,
+  "tags": {
+    "name": "Brookdale Village Resort",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 1664493283,
+  "lat": 11.4106693,
+  "lon": 76.7090719,
+  "tags": {
+    "name": "Preethi Palace",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 1664495123,
+  "lat": 11.4102500,
+  "lon": 76.7111000,
+  "tags": {
+    "name": "Hotel Venus",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 1664501449,
+  "lat": 11.4043343,
+  "lon": 76.7149351,
+  "tags": {
+    "name": "Tiverton Bungalow",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 1683123643,
+  "lat": 11.4138832,
+  "lon": 76.6981837,
+  "tags": {
+    "name": "gangotri sunrise",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 1683123644,
+  "lat": 11.4137110,
+  "lon": 76.6975783,
+  "tags": {
+    "addr:street": "West bury road",
+    "name": "Hotel Jayasanthi",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 1683123670,
+  "lat": 11.4135638,
+  "lon": 76.6981698,
+  "tags": {
+    "name": "Welbeck Residency",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 1683131138,
+  "lat": 11.4136797,
+  "lon": 76.6973582,
+  "tags": {
+    "name": "comfort inn",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 1683131139,
+  "lat": 11.4134262,
+  "lon": 76.6974299,
+  "tags": {
+    "name": "hill breeze",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 1684281484,
+  "lat": 11.4125398,
+  "lon": 76.6936524,
+  "tags": {
+    "name": "Classic Residency",
+    "tourism": "guest_house"
+  }
+},
+{
+  "type": "node",
+  "id": 1684526914,
+  "lat": 11.4138881,
+  "lon": 76.7000128,
+  "tags": {
+    "name": "Rainbow Cottages",
+    "tourism": "guest_house"
+  }
+},
+{
+  "type": "node",
+  "id": 1684526916,
+  "lat": 11.4140695,
+  "lon": 76.6997528,
+  "tags": {
+    "name": "Rainbow Cottages",
+    "tourism": "guest_house"
+  }
+},
+{
+  "type": "node",
+  "id": 1684529738,
+  "lat": 11.4137207,
+  "lon": 76.6977982,
+  "tags": {
+    "name": "Gangothri",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 1842326937,
+  "lat": 11.6623195,
+  "lon": 76.2562114,
+  "tags": {
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 1842326955,
+  "lat": 11.6507669,
+  "lon": 76.2494616,
+  "tags": {
+    "name": "Pepper Grove",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 2153183695,
+  "lat": 11.4040741,
+  "lon": 76.6931157,
+  "tags": {
+    "name": "City Palace",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 2153184293,
+  "lat": 11.4041947,
+  "lon": 76.6923392,
+  "tags": {
+    "name": "Reflections Guest House",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 2153184294,
+  "lat": 11.4009230,
+  "lon": 76.6977571,
+  "tags": {
+    "addr:city": "Ooty",
+    "addr:housenumber": "236",
+    "addr:street": "Race View Road",
+    "internet_access": "no",
+    "name": "Sweekar",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 2195979819,
+  "lat": 11.3034713,
+  "lon": 76.9382438,
+  "tags": {
+    "name": "Amiritha Lodge",
+    "tourism": "guest_house"
+  }
+},
+{
+  "type": "node",
+  "id": 2195979820,
+  "lat": 11.3042136,
+  "lon": 76.9382127,
+  "tags": {
+    "name": "Ellamma Lodge",
+    "tourism": "guest_house"
+  }
+},
+{
+  "type": "node",
+  "id": 2195979822,
+  "lat": 11.3001621,
+  "lon": 76.9387056,
+  "tags": {
+    "name": "Hotel Mayura",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 2195979828,
+  "lat": 11.3009241,
+  "lon": 76.9386598,
+  "tags": {
+    "name": "Lakshmi Lodge",
+    "tourism": "guest_house"
+  }
+},
+{
+  "type": "node",
+  "id": 2195979829,
+  "lat": 11.3037700,
+  "lon": 76.9367082,
+  "tags": {
+    "addr:street": "Ooty-Coonoor Road",
+    "name": "Lauveri Lodge",
+    "tourism": "guest_house"
+  }
+},
+{
+  "type": "node",
+  "id": 2195979830,
+  "lat": 11.3032608,
+  "lon": 76.9382617,
+  "tags": {
+    "name": "Manees Lodge",
+    "tourism": "guest_house"
+  }
+},
+{
+  "type": "node",
+  "id": 2195979831,
+  "lat": 11.3031291,
+  "lon": 76.9379104,
+  "tags": {
+    "name": "Nanda Lodge",
+    "tourism": "guest_house"
+  }
+},
+{
+  "type": "node",
+  "id": 2195979833,
+  "lat": 11.3011755,
+  "lon": 76.9386078,
+  "tags": {
+    "name": "Soorya Lodge",
+    "tourism": "guest_house"
+  }
+},
+{
+  "type": "node",
+  "id": 2195979834,
+  "lat": 11.3037761,
+  "lon": 76.9382863,
+  "tags": {
+    "name": "VIP Lodge",
+    "tourism": "guest_house"
+  }
+},
+{
+  "type": "node",
+  "id": 2376659471,
+  "lat": 11.4032640,
+  "lon": 76.7145370,
+  "tags": {
+    "name": "Blue Bird",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 2376659472,
+  "lat": 11.4137263,
+  "lon": 76.7060063,
+  "tags": {
+    "name": "Cottage Lakshmi",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 2376659473,
+  "lat": 11.4063606,
+  "lon": 76.7056668,
+  "tags": {
+    "name": "Devi Tourist Inn",
+    "tourism": "hostel"
+  }
+},
+{
+  "type": "node",
+  "id": 2376659474,
+  "lat": 11.4107777,
+  "lon": 76.7107645,
+  "tags": {
+    "name": "Golden City",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 2376659475,
+  "lat": 11.4137291,
+  "lon": 76.7059421,
+  "tags": {
+    "name": "Good Times Cottage",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 2376659476,
+  "lat": 11.4089427,
+  "lon": 76.7077017,
+  "tags": {
+    "name": "Greens Lodge",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 2376659477,
+  "lat": 11.4073770,
+  "lon": 76.7064790,
+  "tags": {
+    "name": "Hotel Avani Lodge",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 2376659478,
+  "lat": 11.4113535,
+  "lon": 76.7078565,
+  "tags": {
+    "name": "Hotel Blur Hills",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 2376659479,
+  "lat": 11.4023182,
+  "lon": 76.7149840,
+  "tags": {
+    "name": "Hotel FMJ",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 2376659480,
+  "lat": 11.4102996,
+  "lon": 76.7110791,
+  "tags": {
+    "name": "Hotel Glanton Manor",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 2376659481,
+  "lat": 11.4079023,
+  "lon": 76.7072868,
+  "tags": {
+    "name": "Hotel Nilgiri Natraj",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 2376659482,
+  "lat": 11.4122174,
+  "lon": 76.7088138,
+  "tags": {
+    "name": "Hotel Sanjay",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 2376659483,
+  "lat": 11.4037433,
+  "lon": 76.7154134,
+  "tags": {
+    "name": "Hotel Sri",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 2376659484,
+  "lat": 11.4130941,
+  "lon": 76.7049373,
+  "tags": {
+    "name": "Maruthi Cottages",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 2376659485,
+  "lat": 11.4108747,
+  "lon": 76.7108111,
+  "tags": {
+    "name": "Meadows Residency",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 2376659486,
+  "lat": 11.4080188,
+  "lon": 76.7138491,
+  "tags": {
+    "name": "Ooty Nest",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 2376659487,
+  "lat": 11.4031127,
+  "lon": 76.7145981,
+  "tags": {
+    "name": "Orchid Inn",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 2376659488,
+  "lat": 11.4066656,
+  "lon": 76.7145246,
+  "tags": {
+    "name": "Pebrock Residency",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 2376659489,
+  "lat": 11.4066335,
+  "lon": 76.7062322,
+  "tags": {
+    "name": "Rathna Residency",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 2376659490,
+  "lat": 11.4036227,
+  "lon": 76.7147114,
+  "tags": {
+    "name": "Royal Sand",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 2376659491,
+  "lat": 11.4025609,
+  "lon": 76.7153989,
+  "tags": {
+    "name": "Sideway Cottage",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 2376659492,
+  "lat": 11.4039117,
+  "lon": 76.7146398,
+  "tags": {
+    "name": "Sri Lakshmi Cottage",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 2376659494,
+  "lat": 11.4151752,
+  "lon": 76.7053103,
+  "tags": {
+    "name": "Sun Park",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 2376659495,
+  "lat": 11.4062055,
+  "lon": 76.7153493,
+  "tags": {
+    "name": "Sunshine Inn",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 2376662702,
+  "lat": 11.4015450,
+  "lon": 76.7017629,
+  "tags": {
+    "name": "Diamond",
+    "tourism": "guest_house"
+  }
+},
+{
+  "type": "node",
+  "id": 2376662705,
+  "lat": 11.4132407,
+  "lon": 76.6896246,
+  "tags": {
+    "name": "Khrisna Cottages",
+    "tourism": "guest_house"
+  }
+},
+{
+  "type": "node",
+  "id": 2376662706,
+  "lat": 11.4129448,
+  "lon": 76.6919558,
+  "tags": {
+    "name": "Kings Residency",
+    "tourism": "guest_house"
+  }
+},
+{
+  "type": "node",
+  "id": 2376662708,
+  "lat": 11.4132507,
+  "lon": 76.6899793,
+  "tags": {
+    "name": "R.M. Cottages",
+    "tourism": "guest_house"
+  }
+},
+{
+  "type": "node",
+  "id": 2376662709,
+  "lat": 11.3991370,
+  "lon": 76.6985942,
+  "tags": {
+    "name": "Rbi Holiday Home",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 2376662710,
+  "lat": 11.4128371,
+  "lon": 76.6922973,
+  "tags": {
+    "name": "Royal Mist",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 2614104608,
+  "lat": 11.5352748,
+  "lon": 76.6925829,
+  "tags": {
+    "name": "Wild Haven",
+    "tourism": "guest_house"
+  }
+},
+{
+  "type": "node",
+  "id": 3901557891,
+  "lat": 11.4103826,
+  "lon": 76.7116718,
+  "tags": {
+    "internet_access": "wlan",
+    "name": "Grange",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 3901557893,
+  "lat": 11.3507256,
+  "lon": 76.8101850,
+  "tags": {
+    "amenity": "restaurant",
+    "name": "Orchid Boutique",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 3901557898,
+  "lat": 11.3444762,
+  "lon": 76.8205426,
+  "tags": {
+    "name": "Teanest Annexe",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 3990864293,
+  "lat": 11.2888733,
+  "lon": 76.2342772,
+  "tags": {
+    "addr:city": "NILAMBUR",
+    "addr:postcode": "679329",
+    "guest_house": "dormitory",
+    "name": "Chaliyar View Dormitery",
+    "operator": "Forest DEPARTMENT",
+    "tourism": "hostel"
+  }
+},
+{
+  "type": "node",
+  "id": 4171440392,
+  "lat": 11.3492492,
+  "lon": 76.8004707,
+  "tags": {
+    "name": "Sri Latchumi Mess",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 4171440393,
+  "lat": 11.3622643,
+  "lon": 76.7934998,
+  "tags": {
+    "name": "Mirchi Restaurant",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 4171665592,
+  "lat": 11.3537527,
+  "lon": 76.8002490,
+  "tags": {
+    "name": "Ragavi Guest House",
+    "tourism": "guest_house"
+  }
+},
+{
+  "type": "node",
+  "id": 4189170408,
+  "lat": 11.2779167,
+  "lon": 76.9822134,
+  "tags": {
+    "addr:street": "State Highway 80",
+    "level": "0",
+    "name": "Hotel Saravana Bhavan",
+    "name:ta": "சரவணபவன் உணவகம்",
+    "payment:cash": "yes",
+    "payment:google_pay": "yes",
+    "smoking": "no",
+    "toilets": "yes",
+    "toilets:access": "customers",
+    "toilets:disposal": "flush",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 4263833389,
+  "lat": 11.6667798,
+  "lon": 76.6294834,
+  "tags": {
+    "check_date": "2026-03-29",
+    "name": "Chital 1",
+    "tourism": "guest_house"
+  }
+},
+{
+  "type": "node",
+  "id": 4267589115,
+  "lat": 11.6666514,
+  "lon": 76.6298998,
+  "tags": {
+    "check_date": "2026-03-29",
+    "name": "Chital 2",
+    "tourism": "guest_house"
+  }
+},
+{
+  "type": "node",
+  "id": 4273587294,
+  "lat": 11.3294138,
+  "lon": 76.9102472,
+  "tags": {
+    "name": "Black Thunder Resorts Pvt Ltd",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 4303164749,
+  "lat": 11.6608005,
+  "lon": 76.2568084,
+  "tags": {
+    "addr:city": "Sulthan Bathery",
+    "addr:postcode": "673592",
+    "addr:street": "Chulliyode Road",
+    "name": "Pepper Trail",
+    "operator": "Pepper Trail",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 4405309294,
+  "lat": 11.3504554,
+  "lon": 76.7963225,
+  "tags": {
+    "addr:postcode": "643102",
+    "addr:street": "Mount Road",
+    "email": "bluehillscnr@yahoo.co.in",
+    "internet_access": "wlan",
+    "name:en": "Hotel Blue Hills",
+    "opening_hours": "24/7",
+    "phone": "04232230174",
+    "tourism": "hotel",
+    "website": "http://www.hotelbluehillscoonoor.com"
+  }
+},
+{
+  "type": "node",
+  "id": 4448763094,
+  "lat": 11.3451645,
+  "lon": 76.7978676,
+  "tags": {
+    "name:de": "YWCA Hotel Coonoor",
+    "name:en": "YWCA Hotel Coonoor",
+    "tourism": "hostel"
+  }
+},
+{
+  "type": "node",
+  "id": 4448865989,
+  "lat": 11.4024520,
+  "lon": 76.7040635,
+  "tags": {
+    "addr:housenumber": "800₹ 2 persons",
+    "name:de": "YWCA hotel Ooty",
+    "name:en": "YWCA hotel Ooty",
+    "tourism": "hostel"
+  }
+},
+{
+  "type": "node",
+  "id": 4509166089,
+  "lat": 11.5507360,
+  "lon": 76.6195916,
+  "tags": {
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 4551478447,
+  "lat": 11.2481040,
+  "lon": 76.3028346,
+  "tags": {
+    "name": "Anas Bin Hamza House",
+    "operator": "Hamza",
+    "smoking": "no",
+    "tourism": "guest_house"
+  }
+},
+{
+  "type": "node",
+  "id": 4598196797,
+  "lat": 11.4995282,
+  "lon": 76.4938480,
+  "tags": {
+    "name:en": "Karuna Hotel and Lodge",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 4598207793,
+  "lat": 11.4928010,
+  "lon": 76.5039262,
+  "tags": {
+    "name:en": "Grand View Hotel",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 4598277702,
+  "lat": 11.4053911,
+  "lon": 76.6967515,
+  "tags": {
+    "name:en": "Shiv Shanti Inn",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 4598279098,
+  "lat": 11.4981130,
+  "lon": 76.4941156,
+  "tags": {
+    "name:en": "Palace Lodge",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 4598288091,
+  "lat": 11.4936203,
+  "lon": 76.5003430,
+  "tags": {
+    "name:en": "Lodge",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 4598290791,
+  "lat": 11.4041098,
+  "lon": 76.6927172,
+  "tags": {
+    "name:en": "Green Valley Lodge",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 4598291192,
+  "lat": 11.5031617,
+  "lon": 76.4914882,
+  "tags": {
+    "name:en": "Hilltop In",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 4598429092,
+  "lat": 11.4048264,
+  "lon": 76.6955403,
+  "tags": {
+    "name:en": "Hotel Sapphire Garden View",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 4599974608,
+  "lat": 11.4038200,
+  "lon": 76.7036420,
+  "tags": {
+    "name:en": "Bank of India Holiday Home",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 4826292146,
+  "lat": 11.4181057,
+  "lon": 76.7316934,
+  "tags": {
+    "alt_name": "Highland Hotel",
+    "email": "info.ooty@theaccordhotels.com",
+    "fax": "+91 423 245 0026",
+    "name": "Accord Highland Hotel",
+    "operator": "Accord",
+    "phone": "+91 423 245 0021",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 4840971823,
+  "lat": 11.5306721,
+  "lon": 76.6474868,
+  "tags": {
+    "name:en": "Jungle Hut",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 4880408597,
+  "lat": 11.3975273,
+  "lon": 76.6982535,
+  "tags": {
+    "addr:city": "Ooty",
+    "addr:housenumber": "196/197 Patna House",
+    "addr:postcode": "643001",
+    "addr:street": "Mount Pleasant",
+    "name": "Kluney Manor",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 5100929837,
+  "lat": 11.4473418,
+  "lon": 76.9717533,
+  "tags": {
+    "name:en": "Vanamala Farms",
+    "tourism": "guest_house"
+  }
+},
+{
+  "type": "node",
+  "id": 5258856231,
+  "lat": 11.5672712,
+  "lon": 76.6386915,
+  "tags": {
+    "addr:city": "Masinagudi",
+    "addr:street": "Singara Road",
+    "contact:email": "contact@thenestinn.com",
+    "contact:mobile": "+91 9843577133",
+    "contact:phone": "+91  4232526786",
+    "contact:website": "http://thenestinn.com",
+    "name": "The Nest Inn",
+    "tourism": "hostel"
+  }
+},
+{
+  "type": "node",
+  "id": 5273064626,
+  "lat": 11.6626836,
+  "lon": 76.2604639,
+  "tags": {
+    "name": "PWD Rest House Sulthan Bathery",
+    "tourism": "guest_house"
+  }
+},
+{
+  "type": "node",
+  "id": 5273073776,
+  "lat": 11.6625196,
+  "lon": 76.2543720,
+  "tags": {
+    "name": "Jubilee",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 5273267722,
+  "lat": 11.6648424,
+  "lon": 76.2625132,
+  "tags": {
+    "name": "Hotel Mint Flower",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 5273267724,
+  "lat": 11.6656611,
+  "lon": 76.2627410,
+  "tags": {
+    "name": "Alfa Tourist Home",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 5277960530,
+  "lat": 11.6615494,
+  "lon": 76.2512365,
+  "tags": {
+    "name": "Dream Birds Rooms and Dormitory",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 5286934438,
+  "lat": 11.6627313,
+  "lon": 76.2571674,
+  "tags": {
+    "addr:city": "Sulthan Bathery",
+    "addr:postcode": "673592",
+    "addr:street": "Chulliyode Road",
+    "name": "Pepper Trail",
+    "operator": "Pepper Trail",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 5323647823,
+  "lat": 11.3627285,
+  "lon": 76.8087707,
+  "tags": {
+    "name:en": "Lemon Apple Resorts",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 5323842921,
+  "lat": 11.3622218,
+  "lon": 76.8070857,
+  "tags": {
+    "name:en": "Storyteller",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 5324895004,
+  "lat": 11.3061588,
+  "lon": 76.6088173,
+  "tags": {
+    "tourism": "guest_house"
+  }
+},
+{
+  "type": "node",
+  "id": 5915168886,
+  "lat": 11.2427838,
+  "lon": 76.9587236,
+  "tags": {
+    "addr:street": "Annur Naal Road to Karamadai",
+    "amenity": "food_court",
+    "changing_table": "no",
+    "internet_access": "no",
+    "level": "1",
+    "name": "Shoba hotel",
+    "name:ta": "ஷோபா ஹோட்டல்",
+    "opening_hours": "sunrise-sunset",
+    "smoking": "no",
+    "toilets": "no",
+    "toilets:wheelchair": "no",
+    "tourism": "hotel",
+    "wheelchair": "no"
+  }
+},
+{
+  "type": "node",
+  "id": 6114452767,
+  "lat": 11.2951775,
+  "lon": 76.9306892,
+  "tags": {
+    "name": "Subbian mess",
+    "name:ta": "சுப்பையன் மெஸ்",
+    "opening_hours": "Mo-Su 07:00-23:00",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 6241687585,
+  "lat": 11.5681581,
+  "lon": 76.6446646,
+  "tags": {
+    "name:en": "Maravakandi Resort",
+    "phone": "9443643775",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 6342721185,
+  "lat": 11.4206167,
+  "lon": 76.8696058,
+  "tags": {
+    "addr:housenumber": "27/107-B",
+    "addr:postcode": "643217",
+    "addr:street": "Kota Hall Road",
+    "email": "heavenlystay@gmail.com",
+    "name:en": "Heavenly Stay",
+    "phone": "+919842272716",
+    "tourism": "hotel",
+    "website": "http://www.heavenlystay.in/"
+  }
+},
+{
+  "type": "node",
+  "id": 6367812190,
+  "lat": 11.4983105,
+  "lon": 76.4939735,
+  "tags": {
+    "addr:city": "GUDALUR  THE NILGIRIS",
+    "addr:district": "The Nilgiris",
+    "addr:housenumber": "9/4 H-5,",
+    "addr:postcode": "643212",
+    "addr:street": "R.G Puram, Ooty Road",
+    "brand": "Sasthapuri",
+    "email": "sasthapurihotels6030@gmail.com",
+    "internet_access": "yes",
+    "internet_access:fee": "no",
+    "name": "Sasthapuri hotels",
+    "name:en": "SASTHAPURI HOTELS",
+    "phone": "+91 4262264985",
+    "rooms": "31",
+    "tourism": "hotel",
+    "website": "https://www.sasthapurihotels.com/"
+  }
+},
+{
+  "type": "node",
+  "id": 6367812192,
+  "lat": 11.5030083,
+  "lon": 76.4913944,
+  "tags": {
+    "name:en": "Indian coffe house",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 6367812193,
+  "lat": 11.5033531,
+  "lon": 76.4914121,
+  "tags": {
+    "name:en": "Dharsan Lodge",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 6367812194,
+  "lat": 11.5033034,
+  "lon": 76.4913616,
+  "tags": {
+    "name:en": "Darsan Lodge",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 6367812195,
+  "lat": 11.4999038,
+  "lon": 76.4931337,
+  "tags": {
+    "name:en": "Hotel Holiday Inn",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 6367890993,
+  "lat": 11.5034203,
+  "lon": 76.4915121,
+  "tags": {
+    "name:en": "T.K.N Lodge",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 6367890994,
+  "lat": 11.5672555,
+  "lon": 76.6387114,
+  "tags": {
+    "name:en": "The Nest Inn",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 6367892654,
+  "lat": 11.4136894,
+  "lon": 76.7073566,
+  "tags": {
+    "name:en": "Hotel Tamil Nadu",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 6367893431,
+  "lat": 11.4107571,
+  "lon": 76.7074798,
+  "tags": {
+    "name:en": "Adayar Ananda Bhavan",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 6577695197,
+  "lat": 11.3980316,
+  "lon": 76.6982231,
+  "tags": {
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 6812629187,
+  "lat": 11.4039469,
+  "lon": 76.7120338,
+  "tags": {
+    "name:en": "Srj’s Thaneesh Residency - a.k.a. OYO 24790",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 7123699234,
+  "lat": 11.5854728,
+  "lon": 76.2542442,
+  "tags": {
+    "name": "hotel milath",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 7123699235,
+  "lat": 11.5856860,
+  "lon": 76.2542849,
+  "tags": {
+    "name": "orchid hotel and bakkery",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 7202918785,
+  "lat": 11.6333762,
+  "lon": 76.2231554,
+  "tags": {
+    "email": "kashinathanresort@gmail.com",
+    "internet_access": "wlan",
+    "name": "Kashinathan Homestay",
+    "phone": "+919526345774",
+    "tourism": "guest_house",
+    "website": "http://www.kashinathanresort.com"
+  }
+},
+{
+  "type": "node",
+  "id": 7365863098,
+  "lat": 11.6739893,
+  "lon": 76.2882383,
+  "tags": {
+    "name": "Hill Blooms",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 7449685494,
+  "lat": 11.2855774,
+  "lon": 76.2387118,
+  "tags": {
+    "name": "Plaza",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 7452477497,
+  "lat": 11.2836106,
+  "lon": 76.2365476,
+  "tags": {
+    "name": "Elite",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 7452505651,
+  "lat": 11.2831292,
+  "lon": 76.2350441,
+  "tags": {
+    "name": "Raydan",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 7462651415,
+  "lat": 11.2777098,
+  "lon": 76.2272021,
+  "tags": {
+    "name": "Hotel Devi Palace",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 7467078448,
+  "lat": 11.2757184,
+  "lon": 76.2272539,
+  "tags": {
+    "name": "Vanitha Hotel",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 7467084956,
+  "lat": 11.2839749,
+  "lon": 76.2413376,
+  "tags": {
+    "name": "Pravasi Fast Food",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 7475810035,
+  "lat": 11.6822407,
+  "lon": 76.2661567,
+  "tags": {
+    "name": "St .Mary's College Boys Hostel",
+    "tourism": "hostel"
+  }
+},
+{
+  "type": "node",
+  "id": 7509601316,
+  "lat": 11.1943137,
+  "lon": 76.2424739,
+  "tags": {
+    "name": "Vanitha Hotel",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 7515369332,
+  "lat": 11.6078433,
+  "lon": 76.3144496,
+  "tags": {
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 7515391388,
+  "lat": 11.6079325,
+  "lon": 76.3123282,
+  "tags": {
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 7515391439,
+  "lat": 11.6077213,
+  "lon": 76.3117929,
+  "tags": {
+    "name": "kowat",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 7518219810,
+  "lat": 11.6445279,
+  "lon": 76.2983534,
+  "tags": {
+    "name": "Royal Bakes",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 7580349240,
+  "lat": 11.3341634,
+  "lon": 76.3099475,
+  "tags": {
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 7994210218,
+  "lat": 11.6608106,
+  "lon": 76.2506913,
+  "tags": {
+    "addr:street": "SULTHAN BATHERY",
+    "guest_house": "hostel",
+    "name": "Vimal Jyothi Women's Hostel",
+    "rooms": "0",
+    "tourism": "hostel"
+  }
+},
+{
+  "type": "node",
+  "id": 7994214381,
+  "lat": 11.6609241,
+  "lon": 76.2502680,
+  "tags": {
+    "addr:city": "SULTHAN BATHERY",
+    "addr:postcode": "673592",
+    "addr:street": "MANIKUNI",
+    "name": "Mojo Bakery",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 8321808717,
+  "lat": 11.1894539,
+  "lon": 76.2608349,
+  "tags": {
+    "name": "Hotel",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 8321882854,
+  "lat": 11.1899212,
+  "lon": 76.2636753,
+  "tags": {
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 8324608476,
+  "lat": 11.1914107,
+  "lon": 76.2527484,
+  "tags": {
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 8324661194,
+  "lat": 11.1942463,
+  "lon": 76.2438501,
+  "tags": {
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 8889652081,
+  "lat": 11.3586163,
+  "lon": 76.3066489,
+  "tags": {
+    "name": "Hotel Asoka Samrat",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 8921240632,
+  "lat": 11.2750666,
+  "lon": 76.2249432,
+  "tags": {
+    "addr:city": "Nilambur",
+    "addr:postcode": "679329",
+    "addr:street": "Mini Bye Pass Road",
+    "name": "Bapsys Biriyani Center",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 8922753561,
+  "lat": 11.2760231,
+  "lon": 76.2271754,
+  "tags": {
+    "addr:city": "Nilambur",
+    "addr:postcode": "679329",
+    "addr:street": "V.K. Road",
+    "phone": "+918156800881",
+    "tourism": "hotel",
+    "website": "https://www.parkresidencynilambur.com/"
+  }
+},
+{
+  "type": "node",
+  "id": 8922787471,
+  "lat": 11.2682089,
+  "lon": 76.2357832,
+  "tags": {
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 8949277818,
+  "lat": 11.1817597,
+  "lon": 76.2345932,
+  "tags": {
+    "name": "Chettiyarammel Hotel",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 9022877801,
+  "lat": 11.5979572,
+  "lon": 76.2495795,
+  "tags": {
+    "name": "Government Tribal Hostal,Anappara",
+    "operator": "Government",
+    "tourism": "hostel"
+  }
+},
+{
+  "type": "node",
+  "id": 9778896821,
+  "lat": 11.2223230,
+  "lon": 76.2572827,
+  "tags": {
+    "name": "Bismi Hotel",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 9779036112,
+  "lat": 11.1905236,
+  "lon": 76.2584697,
+  "tags": {
+    "name": "Hotel Komala Bhavan",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 9779129489,
+  "lat": 11.1942367,
+  "lon": 76.2444979,
+  "tags": {
+    "name": "Fast Food Hotel",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 10003507982,
+  "lat": 11.2876211,
+  "lon": 76.2345576,
+  "tags": {
+    "name": "Chaliyar View Dormitory",
+    "tourism": "hostel"
+  }
+},
+{
+  "type": "node",
+  "id": 10058071901,
+  "lat": 11.2789467,
+  "lon": 76.2361386,
+  "tags": {
+    "name": "Prematric Tribal Girls Hostel",
+    "tourism": "hostel"
+  }
+},
+{
+  "type": "node",
+  "id": 10727144455,
+  "lat": 11.3556380,
+  "lon": 76.8017668,
+  "tags": {
+    "name": "Park Corner Guest House",
+    "tourism": "guest_house"
+  }
+},
+{
+  "type": "node",
+  "id": 10790423284,
+  "lat": 11.4131519,
+  "lon": 76.6959238,
+  "tags": {
+    "addr:street": "West bury road",
+    "name": "Avalon Stays Ooty",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 11744862969,
+  "lat": 11.3216028,
+  "lon": 76.9169404,
+  "tags": {
+    "addr:street": "Coonoor-Mettupalayam Road",
+    "name:en": "Hotel PSY",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 12333533223,
+  "lat": 11.4173844,
+  "lon": 76.7295868,
+  "tags": {
+    "check_date": "2024-11-09",
+    "name": "Vista Suites Dodabetta",
+    "name:en": "Vista Suites Dodabetta",
+    "name:mr": "विस्टा सूट्स दोडाबेट्टा",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 12718852861,
+  "lat": 11.5809523,
+  "lon": 76.5851679,
+  "tags": {
+    "addr:city": "Theppakkadu",
+    "addr:district": "Nilgiris",
+    "addr:postcode": "643223",
+    "addr:street": "Thalaikundha - Kallatty - Theppakadu Road",
+    "brand": "Govt. of Tamilnadu - Mudumalai Tiger Reserve",
+    "email": "mtronlinebooking@gmail.com",
+    "name": "Theppakkadu Dormitory & Rooms",
+    "phone": "+91 908-046-6109",
+    "tourism": "hotel",
+    "website": "https://www.mudumalaitigerreserve.com/PlanYourVisit?category=6461f51e362e04365be5c3af&name=Accomodations"
+  }
+},
+{
+  "type": "node",
+  "id": 13200055001,
+  "lat": 11.4131684,
+  "lon": 76.6952431,
+  "tags": {
+    "addr:postcode": "643001",
+    "addr:street": "Westbury road",
+    "name": "West Berry vintage villa",
+    "tourism": "chalet"
+  }
+},
+{
+  "type": "node",
+  "id": 13446539539,
+  "lat": 11.4031478,
+  "lon": 76.7126337,
+  "tags": {
+    "addr:city": "Ooty",
+    "addr:district": "The Nilgiris",
+    "addr:housenumber": "415, Karpagam Residency",
+    "addr:postcode": "643001",
+    "addr:street": "Elkhill Road",
+    "email": "marmuthumuthu@gmail.com",
+    "internet_access": "wlan",
+    "internet_access:fee": "customers",
+    "name": "Karpagam Residency",
+    "phone": "+91 8610104472",
+    "rooms": "12",
+    "tourism": "hotel",
+    "website": "https://karpagamresidency.vercel.app/"
+  }
+},
+{
+  "type": "node",
+  "id": 13737442602,
+  "lat": 11.4332393,
+  "lon": 76.8707666,
+  "tags": {
+    "check_date": "2026-04-16",
+    "level": "0",
+    "name": "Solitude by Nature Resorts and Stays",
+    "self_service": "partially",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 13938017951,
+  "lat": 11.4034237,
+  "lon": 76.6832706,
+  "tags": {
+    "name": "Kalanjan Green Nilagiri Villa",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 13971650540,
+  "lat": 11.3674601,
+  "lon": 76.7352205,
+  "tags": {
+    "name": "Oldham Cottage",
+    "tourism": "chalet"
+  }
+},
+{
+  "type": "node",
+  "id": 13971650541,
+  "lat": 11.3659256,
+  "lon": 76.7342408,
+  "tags": {
+    "name": "Lewis Cottage",
+    "tourism": "chalet"
+  }
+},
+{
+  "type": "node",
+  "id": 13971650542,
+  "lat": 11.3654906,
+  "lon": 76.7343270,
+  "tags": {
+    "name": "Oakshott Cottage",
+    "tourism": "chalet"
+  }
+},
+{
+  "type": "node",
+  "id": 13971650555,
+  "lat": 11.3705504,
+  "lon": 76.7364626,
+  "tags": {
+    "name": "Hesketh Cottage",
+    "tourism": "chalet"
+  }
+},
+{
+  "type": "node",
+  "id": 13971650556,
+  "lat": 11.3702241,
+  "lon": 76.7373068,
+  "tags": {
+    "name": "Lancashire Cottage",
+    "tourism": "chalet"
+  }
+},
+{
+  "type": "node",
+  "id": 14119740301,
+  "lat": 11.3970517,
+  "lon": 76.6857175,
+  "tags": {
+    "addr:street": "Fernhill",
+    "name": "WelcomHeritage Fernhills Royal Palae",
+    "tourism": "hotel",
+    "website": "https://www.welcomheritagehotels.in/welcomheritage-fernhills-royal-palace/ooty-hotels"
+  }
+},
+{
+  "type": "node",
+  "id": 14307194688,
+  "lat": 11.3745100,
+  "lon": 76.7580429,
+  "tags": {
+    "name": "Chill @ Hill",
+    "tourism": "hostel"
+  }
+},
+{
+  "type": "node",
+  "id": 14307194697,
+  "lat": 11.1960870,
+  "lon": 76.9752445,
+  "tags": {
+    "name": "R. M. Garden",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 14307195406,
+  "lat": 11.4156175,
+  "lon": 76.7156238,
+  "tags": {
+    "name": "Goodluck Residency",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 14307195412,
+  "lat": 11.3294548,
+  "lon": 76.8066301,
+  "tags": {
+    "name": "Cherry Dale",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 14307195502,
+  "lat": 11.3954031,
+  "lon": 76.7180169,
+  "tags": {
+    "name": "Sriksha Inn",
+    "tourism": "guest_house"
+  }
+},
+{
+  "type": "node",
+  "id": 14307195504,
+  "lat": 11.2370353,
+  "lon": 76.9600472,
+  "tags": {
+    "name": "TDR Residency",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 14307195528,
+  "lat": 11.4112632,
+  "lon": 76.7079506,
+  "tags": {
+    "name": "Hotel Nahar",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 14307195607,
+  "lat": 11.4148422,
+  "lon": 76.7152854,
+  "tags": {
+    "name": "Sraaz Universe",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 14307195628,
+  "lat": 11.4112726,
+  "lon": 76.7082211,
+  "tags": {
+    "name": "Co-operators' Guest House",
+    "tourism": "guest_house"
+  }
+},
+{
+  "type": "node",
+  "id": 14307195643,
+  "lat": 11.3247846,
+  "lon": 76.9117891,
+  "tags": {
+    "bar": "yes",
+    "name": "Hotel Tamilnadu",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 14307195657,
+  "lat": 11.3318623,
+  "lon": 76.8969111,
+  "tags": {
+    "name": "Heaven Valley",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 14307195782,
+  "lat": 11.4107125,
+  "lon": 76.7112026,
+  "tags": {
+    "name": "Hotel Glanton Manor",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 14307195790,
+  "lat": 11.4149260,
+  "lon": 76.7114557,
+  "tags": {
+    "name": "Hotel Ponmari Residency",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 14307195801,
+  "lat": 11.4076615,
+  "lon": 76.7141305,
+  "tags": {
+    "name": "Greenery Holiday Inn",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 14307195804,
+  "lat": 11.3746221,
+  "lon": 76.7538347,
+  "tags": {
+    "name": "Kathy's Inn",
+    "tourism": "guest_house"
+  }
+},
+{
+  "type": "node",
+  "id": 14307195819,
+  "lat": 11.3311293,
+  "lon": 76.9003968,
+  "tags": {
+    "name": "Arecanut Grove",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 14307195846,
+  "lat": 11.4022604,
+  "lon": 76.7153409,
+  "tags": {
+    "name": "Hotel Eden Room",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 14307195849,
+  "lat": 11.3226956,
+  "lon": 76.9151997,
+  "tags": {
+    "name": "Hotel Sree Saravana Bhavan Lodge",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 14307195874,
+  "lat": 11.3034363,
+  "lon": 76.9373161,
+  "tags": {
+    "name": "Hotel Welcome Inn",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 14310408561,
+  "lat": 11.4124551,
+  "lon": 76.6971908,
+  "tags": {
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 14310408621,
+  "lat": 11.3998218,
+  "lon": 76.6940976,
+  "tags": {
+    "name": "ASV Cottage",
+    "tourism": "guest_house"
+  }
+},
+{
+  "type": "node",
+  "id": 14310408658,
+  "lat": 11.4129450,
+  "lon": 76.6981285,
+  "tags": {
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 14310408665,
+  "lat": 11.4062562,
+  "lon": 76.6807291,
+  "tags": {
+    "name": "Hotel Lakeview",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 14310408685,
+  "lat": 11.4125698,
+  "lon": 76.6976541,
+  "tags": {
+    "name": "Vinayaga Cottage Rooms",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 14310408736,
+  "lat": 11.4072073,
+  "lon": 76.6881662,
+  "tags": {
+    "name": "Lakefront Home Hotel",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 14310408774,
+  "lat": 11.4171672,
+  "lon": 76.7221459,
+  "tags": {
+    "name": "Sunset Valley Holiday Inn",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 14310408781,
+  "lat": 11.4012757,
+  "lon": 76.7012959,
+  "tags": {
+    "name": "Indian Oil Corporation Holiday Home (Staff)",
+    "tourism": "guest_house"
+  }
+},
+{
+  "type": "node",
+  "id": 14310408942,
+  "lat": 11.4132932,
+  "lon": 76.7096610,
+  "tags": {
+    "name": "Sarah Residency",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 14310409071,
+  "lat": 11.4087080,
+  "lon": 76.7076395,
+  "tags": {
+    "name": "Greensole Lodge",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 14310409080,
+  "lat": 11.4147951,
+  "lon": 76.7126646,
+  "tags": {
+    "name": "Hotel Vinayaga Inn",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 14310409097,
+  "lat": 11.4101456,
+  "lon": 76.6956602,
+  "tags": {
+    "name": "Kings View",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 14310409133,
+  "lat": 11.4147222,
+  "lon": 76.7126664,
+  "tags": {
+    "name": "Yloo Retreat",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 14315900884,
+  "lat": 11.4277041,
+  "lon": 76.6714890,
+  "tags": {
+    "name": "Daraga Home Stays",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 14315904020,
+  "lat": 11.4130371,
+  "lon": 76.6945231,
+  "tags": {
+    "name": "Rock Garden Villa",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 14315904085,
+  "lat": 11.4126326,
+  "lon": 76.7087957,
+  "tags": {
+    "name": "Hotel Sanjay",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 14315904103,
+  "lat": 11.4097478,
+  "lon": 76.6977746,
+  "tags": {
+    "name": "Tamilnadu Civil Supplies Corporation Guest House",
+    "tourism": "guest_house"
+  }
+},
+{
+  "type": "node",
+  "id": 14315904105,
+  "lat": 11.4132777,
+  "lon": 76.6979215,
+  "tags": {
+    "name": "Lakshmi Nivas Cottage",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 14315904168,
+  "lat": 11.4146767,
+  "lon": 76.7108068,
+  "tags": {
+    "name": "A. L. Residency",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 14315904213,
+  "lat": 11.3228448,
+  "lon": 76.9133880,
+  "tags": {
+    "name": "Royal Residency",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 14315904262,
+  "lat": 11.4065379,
+  "lon": 76.6955319,
+  "tags": {
+    "name": "Officer Rest House and Holiday Home",
+    "operator": "Southern Railways Salem Division",
+    "tourism": "guest_house"
+  }
+},
+{
+  "type": "node",
+  "id": 14315904272,
+  "lat": 11.4134329,
+  "lon": 76.6958001,
+  "tags": {
+    "name": "Avalon Stays",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 14315904287,
+  "lat": 11.4141115,
+  "lon": 76.6874197,
+  "tags": {
+    "name": "Ajay Residency",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 14315904299,
+  "lat": 11.4127841,
+  "lon": 76.6927394,
+  "tags": {
+    "name": "Snow Fall",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 14315904357,
+  "lat": 11.4221447,
+  "lon": 76.6720714,
+  "tags": {
+    "name": "SBA Cottage",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 14315904364,
+  "lat": 11.4133424,
+  "lon": 76.6979329,
+  "tags": {
+    "name": "SMS Resort",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 14315904394,
+  "lat": 11.4110009,
+  "lon": 76.6980635,
+  "tags": {
+    "name": "Cheery Blossom",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 14315904460,
+  "lat": 11.4051644,
+  "lon": 76.6967314,
+  "tags": {
+    "name": "Shiv Shanthi Inn",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 14315904507,
+  "lat": 11.4050964,
+  "lon": 76.6963268,
+  "tags": {
+    "contact:phone": "+91 78100 53449;+91 78100 63449",
+    "level": "1",
+    "name": "Hithas RR Rooms",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 14315904553,
+  "lat": 11.3232916,
+  "lon": 76.9130500,
+  "tags": {
+    "name": "Hotel Aarka",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 14315904566,
+  "lat": 11.4183896,
+  "lon": 76.6756435,
+  "tags": {
+    "name": "Daraga Rooms",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 14315904570,
+  "lat": 11.4250696,
+  "lon": 76.6732475,
+  "tags": {
+    "tourism": "hostel"
+  }
+},
+{
+  "type": "node",
+  "id": 14315904576,
+  "lat": 11.4131818,
+  "lon": 76.6897875,
+  "tags": {
+    "name": "Hotel Shiv Shakti Grand",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 14315904641,
+  "lat": 11.4177059,
+  "lon": 76.6769215,
+  "tags": {
+    "name": "Royal MM Abode",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 14315904644,
+  "lat": 11.4149398,
+  "lon": 76.7117526,
+  "tags": {
+    "name": "Three Oak",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 14315904678,
+  "lat": 11.4052182,
+  "lon": 76.6956928,
+  "tags": {
+    "name": "Hotel Gaylord",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 14315904693,
+  "lat": 11.4115911,
+  "lon": 76.6973023,
+  "tags": {
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 14315904714,
+  "lat": 11.4293484,
+  "lon": 76.6700878,
+  "tags": {
+    "name": "Nature's Retreat Rooms",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 14315904743,
+  "lat": 11.4129652,
+  "lon": 76.6918990,
+  "tags": {
+    "name": "The Majestic Crown",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 14407605446,
+  "lat": 11.6621941,
+  "lon": 76.2562241,
+  "tags": {
+    "name": "Issacs Hotel Regency",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "node",
+  "id": 14411312127,
+  "lat": 11.3840742,
+  "lon": 76.7498889,
+  "tags": {
+    "addr:place": "Arakadu",
+    "addr:postcode": "643002",
+    "addr:state": "Tamil Nadu",
+    "alt_name": "Logan Camp Ooty",
+    "description": "Private wooden cottages and a bungalow with lawns, above the Ketti valley near Doddabetta",
+    "ele": "2290",
+    "email": "reservations@logancamp.in",
+    "name": "Logan Camp",
+    "phone": "+91 75488 88247",
+    "tourism": "chalet",
+    "website": "https://logancamp.in/",
+    "wikidata": "Q142271058"
+  }
+},
+{
+  "type": "way",
+  "id": 24387426,
+  "center": {
+    "lat": 11.4148825,
+    "lon": 76.6929854
+  },
+  "nodes": [
+    264641064,
+    264641069,
+    264641078,
+    278723691,
+    278723721,
+    264641084,
+    1644136086,
+    264641090,
+    264641094,
+    264641099,
+    264641104,
+    1644136089,
+    1644136084,
+    1644136079,
+    264641113,
+    264641118,
+    264641136,
+    264641140,
+    1644136073,
+    264641064
+  ],
+  "tags": {
+    "name": "Savoy",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "way",
+  "id": 26513520,
+  "center": {
+    "lat": 11.4133027,
+    "lon": 76.7084136
+  },
+  "nodes": [
+    290585654,
+    1657142331,
+    1657142335,
+    290585659,
+    290585666,
+    290585672,
+    290585678,
+    290585685,
+    290585692,
+    1657142371,
+    290585698,
+    1657142344,
+    290585654
+  ],
+  "tags": {
+    "building": "yes",
+    "name": "Hotel Charing Cross",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "way",
+  "id": 28485079,
+  "center": {
+    "lat": 11.4039124,
+    "lon": 76.6784199
+  },
+  "nodes": [
+    312937400,
+    1675475623,
+    1675475625,
+    312937401,
+    1675475622,
+    1675475613,
+    312937402,
+    1675475556,
+    1675475523,
+    1675475473,
+    1675475461,
+    1675475463,
+    312937403,
+    1675475483,
+    1675475507,
+    1675475559,
+    1675475569,
+    1675475595,
+    312937404,
+    312937400
+  ],
+  "tags": {
+    "landuse": "commercial",
+    "name": "Lakeview",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "way",
+  "id": 28756974,
+  "center": {
+    "lat": 11.4113971,
+    "lon": 76.7033504
+  },
+  "nodes": [
+    316172482,
+    316172483,
+    316172484,
+    316172485,
+    316172486,
+    316172482
+  ],
+  "tags": {
+    "amenity": "restaurant",
+    "building": "yes",
+    "name": "Blue Hills International",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "way",
+  "id": 28756982,
+  "center": {
+    "lat": 11.4144773,
+    "lon": 76.7008233
+  },
+  "nodes": [
+    316172545,
+    1665334074,
+    1665334071,
+    316172546,
+    316172547,
+    316172548,
+    316172549,
+    1665334053,
+    1665334050,
+    316172555,
+    316172556,
+    1678204838,
+    1678204839,
+    316172545
+  ],
+  "tags": {
+    "landuse": "commercial",
+    "name": "hotel bemount",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "way",
+  "id": 29221586,
+  "center": {
+    "lat": 11.3903082,
+    "lon": 76.6986923
+  },
+  "nodes": [
+    321407644,
+    321407645,
+    321407646,
+    321407647,
+    321407644
+  ],
+  "tags": {
+    "created_by": "Potlatch 0.10f",
+    "name": "Sterling Fernhill",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "way",
+  "id": 29256292,
+  "center": {
+    "lat": 11.5615238,
+    "lon": 76.6391473
+  },
+  "nodes": [
+    321745531,
+    321745537,
+    321745538,
+    321745539,
+    321745548,
+    321745595,
+    321745646,
+    321745649,
+    321745650,
+    321745668,
+    321745531
+  ],
+  "tags": {
+    "name": "Bamboo Banks Farm Guest House",
+    "tourism": "guest_house"
+  }
+},
+{
+  "type": "way",
+  "id": 32790823,
+  "center": {
+    "lat": 11.4103850,
+    "lon": 76.6912865
+  },
+  "nodes": [
+    369478119,
+    369478148,
+    369478165,
+    369478176,
+    369478119
+  ],
+  "tags": {
+    "building": "yes",
+    "name": "Nalapad Residency",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "way",
+  "id": 133856029,
+  "center": {
+    "lat": 11.2926444,
+    "lon": 76.9405822
+  },
+  "nodes": [
+    1472978571,
+    1472978572,
+    1472978570,
+    1472978569,
+    1472978571
+  ],
+  "tags": {
+    "building": "yes",
+    "name": "Arabian's Restraunt",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "way",
+  "id": 133856049,
+  "center": {
+    "lat": 11.2922233,
+    "lon": 76.9404161
+  },
+  "nodes": [
+    1472978696,
+    1472978708,
+    1472978705,
+    1472978704,
+    1472978696
+  ],
+  "tags": {
+    "building": "yes",
+    "name": "Oasis",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "way",
+  "id": 152596397,
+  "center": {
+    "lat": 11.4128221,
+    "lon": 76.6940878
+  },
+  "nodes": [
+    1654046764,
+    1654046745,
+    1654046747,
+    1654046765,
+    1654046764
+  ],
+  "tags": {
+    "building": "yes",
+    "name": "Waves Inn",
+    "tourism": "guest_house"
+  }
+},
+{
+  "type": "way",
+  "id": 153919396,
+  "center": {
+    "lat": 11.4141104,
+    "lon": 76.7003044
+  },
+  "nodes": [
+    1665334052,
+    1665334049,
+    1665334051,
+    1665334055,
+    1665334052
+  ],
+  "tags": {
+    "building": "yes",
+    "name": "weston holiday inn",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "way",
+  "id": 281557983,
+  "center": {
+    "lat": 11.6348848,
+    "lon": 76.6667441
+  },
+  "nodes": [
+    2855259514,
+    2855259283,
+    2855259262,
+    2855259234,
+    2855259515,
+    2855259281,
+    2855259530,
+    2855259503,
+    2855259275,
+    2855259533,
+    2855259263,
+    2855253697,
+    2855253696,
+    2855259244,
+    2855259242,
+    2855259265,
+    660709504,
+    2855259514
+  ],
+  "tags": {
+    "hotel": "resort",
+    "name": "Serai Resort Bandipur",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "way",
+  "id": 477809193,
+  "center": {
+    "lat": 11.2745162,
+    "lon": 76.2268908
+  },
+  "nodes": [
+    4711114785,
+    4711114786,
+    4711114787,
+    4711114788,
+    4711114785
+  ],
+  "tags": {
+    "building": "yes",
+    "name": "Hotel G.D. International",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "way",
+  "id": 477812092,
+  "center": {
+    "lat": 11.2813286,
+    "lon": 76.2229321
+  },
+  "nodes": [
+    4711149026,
+    4711149027,
+    4711149028,
+    4711149029,
+    4711149026
+  ],
+  "tags": {
+    "landuse": "commercial",
+    "name": "Puthiya Kovilakam Heritage Homestay",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "way",
+  "id": 546102283,
+  "center": {
+    "lat": 11.6620264,
+    "lon": 76.2698511
+  },
+  "nodes": [
+    5277552430,
+    5277552431,
+    5277552432,
+    5277552433,
+    5277552430
+  ],
+  "tags": {
+    "building": "yes",
+    "tourism": "hostel"
+  }
+},
+{
+  "type": "way",
+  "id": 546102284,
+  "center": {
+    "lat": 11.6622687,
+    "lon": 76.2691444
+  },
+  "nodes": [
+    5277552434,
+    5277552435,
+    5277552436,
+    5277552437,
+    5277552434
+  ],
+  "tags": {
+    "building": "yes",
+    "name": "College Hostel",
+    "tourism": "hostel"
+  }
+},
+{
+  "type": "way",
+  "id": 689871433,
+  "center": {
+    "lat": 11.3038112,
+    "lon": 76.9364800
+  },
+  "nodes": [
+    6472046222,
+    6472046221,
+    6472046220,
+    6472046219,
+    6472046222
+  ],
+  "tags": {
+    "alt_name:ta": "காவேரி ஹோட்டல்",
+    "local_ref:ta": "காவேரி லாட்ஜ்",
+    "name": "Hotel Kaveri International",
+    "name:ta": "ஹோட்டல் காவேரி இன்டர்நேஷனல்",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "way",
+  "id": 756928560,
+  "center": {
+    "lat": 11.3765870,
+    "lon": 76.7296436
+  },
+  "nodes": [
+    7069631919,
+    7069631920,
+    7069631921,
+    7069631922,
+    7069631923,
+    7069631924,
+    7069631925,
+    7069631926,
+    7069631927,
+    7069631928,
+    7069631929,
+    7069631930,
+    7069631931,
+    7069631932,
+    7069631933,
+    7069631934,
+    7069631935,
+    7069631936,
+    7069631937,
+    7069631938,
+    7069631939,
+    7069631940,
+    7069631941,
+    7069631942,
+    7069631943,
+    7069631944,
+    7069631945,
+    7069631946,
+    7069631947,
+    7069631948,
+    7069631949,
+    7069631950,
+    7069631951,
+    7069631952,
+    7069631953,
+    7069631954,
+    7069631955,
+    7069631956,
+    7069631957,
+    7069631958,
+    7069631959,
+    7069631960,
+    7069631961,
+    7069631962,
+    7069631963,
+    7069631964,
+    7069631965,
+    7069631966,
+    7069631967,
+    7069631968,
+    7069631969,
+    7069631970,
+    7069631971,
+    7069631919
+  ],
+  "tags": {
+    "name": "CSI Collge Hostel",
+    "operator": "CSI",
+    "tourism": "hostel"
+  }
+},
+{
+  "type": "way",
+  "id": 758290711,
+  "center": {
+    "lat": 11.3072261,
+    "lon": 76.2545731
+  },
+  "nodes": [
+    7081722650,
+    7081722651,
+    7081722652,
+    7081722653,
+    7081722654,
+    7081722655,
+    7081722656,
+    7081722657,
+    7081722650
+  ],
+  "tags": {
+    "addr:city": "C N G Road",
+    "addr:street": "Kozhikode - Nilmbur - Gudallur Road",
+    "building": "yes",
+    "building:levels": "2",
+    "name": "Kerala Tourism Development Corporation Tamarind Hotel",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "way",
+  "id": 798625308,
+  "center": {
+    "lat": 11.1938826,
+    "lon": 76.2367655
+  },
+  "nodes": [
+    7469427708,
+    7469427717,
+    7469427706,
+    7469427734,
+    7469427689,
+    7469427708
+  ],
+  "tags": {
+    "name": "Maharaja Residensy",
+    "stars": "2",
+    "tourism": "hotel",
+    "wheelchair": "yes"
+  }
+},
+{
+  "type": "way",
+  "id": 798732613,
+  "center": {
+    "lat": 11.1924753,
+    "lon": 76.2446133
+  },
+  "nodes": [
+    7470123554,
+    7470123556,
+    7470123557,
+    7470123558,
+    7470123554
+  ],
+  "tags": {
+    "building": "yes",
+    "name": "Nims Hostel, Wandoor",
+    "tourism": "hostel"
+  }
+},
+{
+  "type": "way",
+  "id": 802803101,
+  "center": {
+    "lat": 11.1954942,
+    "lon": 76.2403192
+  },
+  "nodes": [
+    7509601358,
+    8875433412,
+    8875433411,
+    7509601359,
+    7509601360,
+    7509601362,
+    7509601358
+  ],
+  "tags": {
+    "building": "yes",
+    "name": "Public Works Department Tourist Bungalow",
+    "tourism": "guest_house"
+  }
+},
+{
+  "type": "way",
+  "id": 802823356,
+  "center": {
+    "lat": 11.6399850,
+    "lon": 76.3023087
+  },
+  "nodes": [
+    7509778605,
+    7509778512,
+    7509778291,
+    7509778716,
+    7509778154,
+    7509778035,
+    7509778320,
+    7509778373,
+    7509778721,
+    7509778091,
+    7509778051,
+    7509778377,
+    7509778605
+  ],
+  "tags": {
+    "name": "St Thomas Balabavan Nambikolly",
+    "tourism": "hostel"
+  }
+},
+{
+  "type": "way",
+  "id": 802823362,
+  "center": {
+    "lat": 11.6403216,
+    "lon": 76.3020801
+  },
+  "nodes": [
+    7509778168,
+    7509778264,
+    7509777885,
+    7509778235,
+    7509778083,
+    7509778010,
+    7509778096,
+    7509778289,
+    7509778392,
+    7509778329,
+    7509778452,
+    7509778192,
+    7509778267,
+    7509778122,
+    7509778375,
+    7509778508,
+    7509778330,
+    7509778686,
+    7509778004,
+    7509778519,
+    7509778525,
+    7509778338,
+    7509778606,
+    7509778015,
+    7509777920,
+    7509777978,
+    7509778470,
+    7509777680,
+    7509778666,
+    7509778160,
+    7509777913,
+    7509778652,
+    7509778168
+  ],
+  "tags": {
+    "name": "St'Thomas Balikabavan Nambikolly",
+    "tourism": "hostel"
+  }
+},
+{
+  "type": "way",
+  "id": 802889803,
+  "center": {
+    "lat": 11.6077513,
+    "lon": 76.3144628
+  },
+  "nodes": [
+    7510351438,
+    7510351445,
+    7510351446,
+    7837329726,
+    7510351454,
+    7510351438
+  ],
+  "tags": {
+    "name": "Mina hotel",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "way",
+  "id": 802999123,
+  "center": {
+    "lat": 11.6078670,
+    "lon": 76.3123773
+  },
+  "nodes": [
+    7511489299,
+    7515391388,
+    7511489289,
+    7511489296,
+    7511489293,
+    7511489299
+  ],
+  "tags": {
+    "name": "city plaza",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "way",
+  "id": 803722461,
+  "center": {
+    "lat": 11.6445771,
+    "lon": 76.2983347
+  },
+  "nodes": [
+    7518219817,
+    11555393199,
+    7518219801,
+    7518219810,
+    7518219829,
+    7518219817
+  ],
+  "tags": {
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "way",
+  "id": 803803710,
+  "center": {
+    "lat": 11.6619015,
+    "lon": 76.2714936
+  },
+  "nodes": [
+    7518906115,
+    9499777555,
+    7518906143,
+    7518906125,
+    7518901958,
+    7518906124,
+    7518906115
+  ],
+  "tags": {
+    "name": "Venappadath Guest House",
+    "tourism": "guest_house"
+  }
+},
+{
+  "type": "way",
+  "id": 804165369,
+  "center": {
+    "lat": 11.2444984,
+    "lon": 76.3044398
+  },
+  "nodes": [
+    7521793278,
+    7521808027,
+    7521807933,
+    7521793239,
+    7521793278
+  ],
+  "tags": {
+    "name": "Scheduled cast premetric hostel",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "way",
+  "id": 804812401,
+  "center": {
+    "lat": 11.6590690,
+    "lon": 76.2486382
+  },
+  "nodes": [
+    7528079195,
+    7528079101,
+    7528079158,
+    7528073165,
+    7528079121,
+    7528079195
+  ],
+  "tags": {
+    "name": "indraprastam",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "way",
+  "id": 804812404,
+  "center": {
+    "lat": 11.6620553,
+    "lon": 76.2544369
+  },
+  "nodes": [
+    7528079144,
+    7528079220,
+    7528079191,
+    9565530939,
+    7528073155,
+    7528073109,
+    7528079144
+  ],
+  "tags": {
+    "name": "great jubilee",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "way",
+  "id": 804812415,
+  "center": {
+    "lat": 11.6612218,
+    "lon": 76.2503799
+  },
+  "nodes": [
+    7528073175,
+    7994210213,
+    7528079164,
+    7528079137,
+    7528079090,
+    7994210212,
+    7528073141,
+    7528073175
+  ],
+  "tags": {
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "way",
+  "id": 804812418,
+  "center": {
+    "lat": 11.6592622,
+    "lon": 76.2487623
+  },
+  "nodes": [
+    7528073178,
+    7528079190,
+    7528079123,
+    7528079087,
+    7528073178
+  ],
+  "tags": {
+    "tourism": "hostel"
+  }
+},
+{
+  "type": "way",
+  "id": 826514181,
+  "center": {
+    "lat": 11.2776055,
+    "lon": 76.2848508
+  },
+  "nodes": [
+    7716947076,
+    7716947077,
+    7716947078,
+    7716947079,
+    7716947080,
+    7716947081,
+    7716947082,
+    7716947076
+  ],
+  "tags": {
+    "addr:postcode": "679330",
+    "building": "yes",
+    "name": "Karulai Orphanage",
+    "tourism": "hostel"
+  }
+},
+{
+  "type": "way",
+  "id": 840013025,
+  "center": {
+    "lat": 11.6821209,
+    "lon": 76.2662050
+  },
+  "nodes": [
+    7838573351,
+    7838573352,
+    7838573353,
+    7838573354,
+    7838573351
+  ],
+  "tags": {
+    "addr:block": "Sulthan Bathery",
+    "addr:district": "Wayanad",
+    "addr:postcode": "673592",
+    "addr:state": "Kerala",
+    "addr:village": "Kuppady",
+    "building": "yes",
+    "name": "St Mary's Boys Hostel",
+    "tourism": "hostel"
+  }
+},
+{
+  "type": "way",
+  "id": 858058979,
+  "center": {
+    "lat": 11.4939697,
+    "lon": 76.4903920
+  },
+  "nodes": [
+    7999410565,
+    7999410566,
+    7999410567,
+    7999410568,
+    7999410565
+  ],
+  "tags": {
+    "building": "yes",
+    "name": "Govt Students Hostel",
+    "tourism": "hostel"
+  }
+},
+{
+  "type": "way",
+  "id": 858065872,
+  "center": {
+    "lat": 11.6681993,
+    "lon": 76.2662873
+  },
+  "nodes": [
+    7999471353,
+    7999471354,
+    7999471355,
+    7999471356,
+    7999471357,
+    7999471358,
+    7999471353
+  ],
+  "tags": {
+    "building": "yes",
+    "name": "Hotel Le Spphire",
+    "rooms": "25",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "way",
+  "id": 877774768,
+  "center": {
+    "lat": 11.2873990,
+    "lon": 76.2401296
+  },
+  "nodes": [
+    8166926918,
+    8166926919,
+    8166926920,
+    8166926921,
+    8166926918
+  ],
+  "tags": {
+    "building": "yes",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "way",
+  "id": 892144306,
+  "center": {
+    "lat": 11.1799722,
+    "lon": 76.3034385
+  },
+  "nodes": [
+    8292230864,
+    8292230865,
+    8292230866,
+    8292230867,
+    8292230868,
+    8292230869,
+    8292230870,
+    8292230864
+  ],
+  "tags": {
+    "building": "yes",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "way",
+  "id": 892348491,
+  "center": {
+    "lat": 11.3300482,
+    "lon": 76.2797853
+  },
+  "nodes": [
+    8293823764,
+    8293823765,
+    8293823766,
+    8293823767,
+    8293823764
+  ],
+  "tags": {
+    "building": "yes",
+    "tourism": "chalet"
+  }
+},
+{
+  "type": "way",
+  "id": 895127085,
+  "center": {
+    "lat": 11.2081846,
+    "lon": 76.2815448
+  },
+  "nodes": [
+    8320398705,
+    8320398706,
+    8320398707,
+    8320398708,
+    8320398705
+  ],
+  "tags": {
+    "building": "yes",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "way",
+  "id": 895127413,
+  "center": {
+    "lat": 11.2071875,
+    "lon": 76.2794527
+  },
+  "nodes": [
+    8320404307,
+    8320404308,
+    8320404309,
+    8320404310,
+    8320404307
+  ],
+  "tags": {
+    "building": "yes",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "way",
+  "id": 905420903,
+  "center": {
+    "lat": 11.1878985,
+    "lon": 76.2728592
+  },
+  "nodes": [
+    8408237982,
+    8408237983,
+    8408237984,
+    8408237985,
+    8408237982
+  ],
+  "tags": {
+    "building": "yes",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "way",
+  "id": 943470176,
+  "center": {
+    "lat": 11.1957499,
+    "lon": 76.2359199
+  },
+  "nodes": [
+    8735736182,
+    8735736183,
+    8735736184,
+    8735736185,
+    8735736182
+  ],
+  "tags": {
+    "building": "yes",
+    "name": "Shajahan's Thattukada",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "way",
+  "id": 955805277,
+  "center": {
+    "lat": 11.1926248,
+    "lon": 76.2453741
+  },
+  "nodes": [
+    8846035428,
+    8846035429,
+    8846035430,
+    8846035431,
+    8846035432,
+    8846035433,
+    8846035434,
+    8846035435,
+    8846035428
+  ],
+  "tags": {
+    "addr:city": "Wandoor Kerala",
+    "addr:housenumber": "Wandoor Nims Hospital Docters Hostel",
+    "addr:postcode": "679328",
+    "addr:street": "Wandoor",
+    "building": "yes",
+    "guest_house": "hostel",
+    "name": "Docter's Hostel",
+    "tourism": "hostel"
+  }
+},
+{
+  "type": "way",
+  "id": 964475578,
+  "center": {
+    "lat": 11.2777500,
+    "lon": 76.2271943
+  },
+  "nodes": [
+    8921214426,
+    8921214427,
+    8921214428,
+    8921214429,
+    8921214426
+  ],
+  "tags": {
+    "building": "yes",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "way",
+  "id": 966003511,
+  "center": {
+    "lat": 11.1817530,
+    "lon": 76.2345966
+  },
+  "nodes": [
+    8936535202,
+    8936535203,
+    8936535204,
+    8936535205,
+    8936535202
+  ],
+  "tags": {
+    "addr:city": "wandoor",
+    "addr:postcode": "679328",
+    "addr:street": "Valanchery - Nilambur Road",
+    "building": "yes",
+    "internet_access": "no",
+    "name": "Chettiyarammel Hotel",
+    "rooms": "NO",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "way",
+  "id": 974999231,
+  "center": {
+    "lat": 11.5980491,
+    "lon": 76.2495746
+  },
+  "nodes": [
+    9022877802,
+    9022877803,
+    9022877804,
+    9022877805,
+    9022877806,
+    9022877807,
+    9022877808,
+    9022877809,
+    9022877810,
+    9022877811,
+    9022877802
+  ],
+  "tags": {
+    "addr:housenumber": "QW7M+H2Q, Edavaka, Kerala",
+    "addr:postcode": "670645",
+    "building": "yes",
+    "name": "Government Tribal Hostal",
+    "operator": "government",
+    "tourism": "hostel"
+  }
+},
+{
+  "type": "way",
+  "id": 1013662345,
+  "center": {
+    "lat": 11.4015529,
+    "lon": 76.2534809
+  },
+  "nodes": [
+    9352092849,
+    9352092850,
+    9352092851,
+    9352092852,
+    9352092849
+  ],
+  "tags": {
+    "addr:postcode": "679334",
+    "building": "yes",
+    "name": "Prematric Hostel ST, Nettikkulam",
+    "tourism": "hostel"
+  }
+},
+{
+  "type": "way",
+  "id": 1064750843,
+  "center": {
+    "lat": 11.1900257,
+    "lon": 76.2620806
+  },
+  "nodes": [
+    9778559867,
+    9778559868,
+    9778559869,
+    9778559870,
+    9778559871,
+    9778559872,
+    9778559873,
+    9778559874,
+    9778559875,
+    9778559867
+  ],
+  "tags": {
+    "building": "yes",
+    "name": "Mubarak Hotel",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "way",
+  "id": 1064792768,
+  "center": {
+    "lat": 11.1895535,
+    "lon": 76.2695148
+  },
+  "nodes": [
+    9778819768,
+    9778819769,
+    9778819770,
+    9778819771,
+    9778819768
+  ],
+  "tags": {
+    "building": "yes",
+    "name": "Thachagod Hotel",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "way",
+  "id": 1070558610,
+  "center": {
+    "lat": 11.4068955,
+    "lon": 76.6970989
+  },
+  "nodes": [
+    9824789277,
+    9824789276,
+    9824789275,
+    9824789274,
+    9824789277
+  ],
+  "tags": {
+    "building": "yes",
+    "guest_house": "guest_house",
+    "name": "Central Government Touring Officers Guest House",
+    "operator": "Central Public Works Department",
+    "tourism": "guest_house"
+  }
+},
+{
+  "type": "way",
+  "id": 1330809264,
+  "center": {
+    "lat": 11.3913017,
+    "lon": 76.3504197
+  },
+  "nodes": [
+    12313425782,
+    12313425783,
+    12313425784,
+    12313425785,
+    12313425782
+  ],
+  "tags": {
+    "building": "yes",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "way",
+  "id": 1452280842,
+  "center": {
+    "lat": 11.3571520,
+    "lon": 76.8372018
+  },
+  "nodes": [
+    13318705597,
+    13318705598,
+    13318705599,
+    13318705600,
+    13318705597
+  ],
+  "tags": {
+    "brand": "Ibex Resorts",
+    "building": "yes",
+    "email": "hos@ibexresorts.com",
+    "name": "Ibex Resorts, Coonoor (Tapas)",
+    "phone": "+917358157300",
+    "tourism": "hotel",
+    "website": "https://www.ibexresorts.com/"
+  }
+},
+{
+  "type": "way",
+  "id": 1456725042,
+  "center": {
+    "lat": 11.5847803,
+    "lon": 76.2611615
+  },
+  "nodes": [
+    13359847961,
+    13359847962,
+    13359847963,
+    13359847964,
+    13359847961
+  ],
+  "tags": {
+    "building": "yes",
+    "building:levels": "1",
+    "guest_house": "student_accommodation",
+    "name": "Hill Top Villa",
+    "operator": "Nilgiri College of Arts and Science",
+    "rooms": "9",
+    "tourism": "hostel"
+  }
+},
+{
+  "type": "way",
+  "id": 1536437765,
+  "center": {
+    "lat": 11.4006011,
+    "lon": 76.7497571
+  },
+  "nodes": [
+    13996916361,
+    13996916362,
+    13996916363,
+    13996916364,
+    13996916365,
+    13996916366,
+    13996916367,
+    13996916368,
+    13996916369,
+    13996916370,
+    13996916371,
+    13996916372,
+    13996916373,
+    13996916374,
+    13996916361
+  ],
+  "tags": {
+    "addr:city": "Ooty",
+    "addr:district": "Nilgiris",
+    "addr:postcode": "643002",
+    "building": "hotel",
+    "name": "Jai’s Retreat",
+    "phone": "+918248092360",
+    "tourism": "hotel"
+  }
+},
+{
+  "type": "way",
+  "id": 1554400911,
+  "center": {
+    "lat": 11.4136586,
+    "lon": 76.7190066
+  },
+  "nodes": [
+    14141528207,
+    14141528208,
+    14141528209,
+    14141528210,
+    14141528207
+  ],
+  "tags": {
+    "building": "hotel",
+    "name": "Haven Cottages",
+    "tourism": "hotel"
+  }
+}
+
+  ]
+}

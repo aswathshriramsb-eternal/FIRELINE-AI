@@ -1,0 +1,34 @@
+# Dependencies & Build Outputs
+node_modules/
+frontend/node_modules/
+frontend/dist/
+
+# Python & Tests
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.venv/
+venv/
+
+# Databases, Logs & Secrets
+*.db
+*.sqlite
+*.sqlite3
+*.log
+.env
+.env.*
+*.pem
+*.key
+
+# Android Studio / Gradle Caches & Builds
+FIRELINE-ALERT/android-app/.gradle/
+FIRELINE-ALERT/android-app/.idea/
+FIRELINE-ALERT/android-app/local.properties
+FIRELINE-ALERT/android-app/build/
+FIRELINE-ALERT/android-app/app/build/
+
+# Tooling / Scratch
+.taste-skill/
+.vscode/
+backups/

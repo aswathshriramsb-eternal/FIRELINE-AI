@@ -1,0 +1,66 @@
+{
+  "stage": "Step 8: Performance Optimisation & Quality Control",
+  "status": "PASS",
+  "tests": {
+    "geo_crs_roundtrip": "PASS",
+    "geo_district_overview_and_dem": "PASS",
+    "sim_state_timestep_and_area": "PASS",
+    "sim_deterministic_reproducibility": "PASS",
+    "agents_constraints_and_sync": "PASS",
+    "failure_recovery_validation": "PASS"
+  },
+  "before_baseline_measured": {
+    "GET /api/state?include_static=true": {
+      "min_ms": 11.12,
+      "avg_ms": 18.79,
+      "wire_bytes": 996776
+    },
+    "GET /api/district/overview": {
+      "min_ms": 49.89,
+      "avg_ms": 52.89,
+      "wire_bytes": 1725915
+    },
+    "POST /api/step (1 step)": {
+      "min_ms": 7.86,
+      "avg_ms": 15.08,
+      "wire_bytes": 338693
+    },
+    "GET /api/predict?horizon=12": {
+      "min_ms": 6.89,
+      "avg_ms": 18.57,
+      "wire_bytes": 233023
+    },
+    "GET /api/cell?y=32&x=32": {
+      "min_ms": 5.01,
+      "avg_ms": 6.43,
+      "wire_bytes": 739
+    }
+  },
+  "after_optimisation_measured": {
+    "GET /api/state?include_static=true": {
+      "min_ms": 12.02,
+      "avg_ms": 12.91,
+      "wire_bytes": 999341
+    },
+    "GET /api/district/overview": {
+      "min_ms": 4.11,
+      "avg_ms": 4.85,
+      "wire_bytes": 1915971
+    },
+    "POST /api/step (1 step)": {
+      "min_ms": 9.15,
+      "avg_ms": 43.06,
+      "wire_bytes": 341656
+    },
+    "GET /api/predict?horizon=12": {
+      "min_ms": 6.6,
+      "avg_ms": 23.75,
+      "wire_bytes": 232167
+    },
+    "GET /api/cell?y=32&x=32": {
+      "min_ms": 5.38,
+      "avg_ms": 6.62,
+      "wire_bytes": 739
+    }
+  }
+}

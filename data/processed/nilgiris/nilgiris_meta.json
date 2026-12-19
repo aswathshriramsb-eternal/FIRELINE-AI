@@ -1,0 +1,66 @@
+{
+  "dataset_id": "nilgiris_ooty_coonoor",
+  "title": "Nilgiris (Ooty\u2013Coonoor) Real-World Digital Twin",
+  "study_area": {
+    "name": "Ooty\u2013Coonoor Forest & Ghat Corridor",
+    "region": "Nilgiris District, Tamil Nadu, India",
+    "rationale": "Positioned along the Ooty\u2013Coonoor corridor in the Nilgiris, capturing steep ghat/ridge relief (Doddabetta/Ketti slopes), mixed shola/montane forest, grassland/shrubland, tea/cropland edges, and built-up settlements inside a single 6.4 km x 6.4 km (64x64, 100 m cell) metric grid.",
+    "crs_metric": "EPSG:32643",
+    "crs_geo": "EPSG:4326",
+    "grid_size": 64,
+    "cell_size_m": 100.0,
+    "total_cells": 4096,
+    "area_km": [
+      6.4,
+      6.4
+    ],
+    "area_km2": 40.96,
+    "center_latlon": [
+      11.382,
+      76.742
+    ],
+    "utm_bounds": {
+      "west": 686900.0,
+      "east": 693300.0,
+      "south": 1255600.0,
+      "north": 1262000.0
+    },
+    "wgs84_bounds": {
+      "west_lon": 76.712687,
+      "east_lon": 76.771673,
+      "south_lat": 11.353004,
+      "north_lat": 11.411204
+    }
+  },
+  "data_provenance": {
+    "elevation": "REAL \u2014 Copernicus DEM GLO-30 (ESA/Airbus, ~30 m)",
+    "slope_aspect_tpi": "DERIVED \u2014 from real Copernicus DEM over 100 m EPSG:32643 grid",
+    "land_cover_veg_density": "REAL \u2014 ESA WorldCover 2021 v200 (10 m, aggregated 100 sub-pixels/cell)",
+    "weather": "REAL \u2014 Open-Meteo hourly NWP interpolated to 10-min steps",
+    "fuel_load": "ASSUMED PROXY \u2014 normalized [0..1] from ESA WorldCover classes & cover fraction",
+    "moisture": "ESTIMATED PROXY \u2014 from real Open-Meteo RH, canopy density & elevation (not satellite live moisture)",
+    "ignition_history": "UNAVAILABLE (NASA FIRMS requires MAP_KEY) \u2014 using transparent heuristic risk scorer",
+    "roads": "Built-up settlement proximity used as proxy until OpenStreetMap road vectors are added"
+  },
+  "weather_meta": {
+    "source": "Open-Meteo (real operational NWP data for Ooty\u2013Coonoor)",
+    "start_time_ist": "2026-12-19 00:00:00",
+    "end_time_ist": "2026-12-20 00:00:00",
+    "steps": 145,
+    "mean_temp_c": 14.16,
+    "mean_hum_pct": 60.9,
+    "mean_wind_ms": 1.29
+  },
+  "land_cover_breakdown": {
+    "Tree cover": 2273,
+    "Grassland": 1367,
+    "Cropland": 201,
+    "Built-up": 253,
+    "Bare / sparse vegetation": 1,
+    "Permanent water bodies": 1
+  },
+  "elevation_range_m": [
+    1806.6,
+    2626.7
+  ]
+}

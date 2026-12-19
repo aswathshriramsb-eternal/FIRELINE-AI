@@ -1,0 +1,31 @@
+{
+  "cv": "GroupKFold(4) over 16x16-cell spatial blocks",
+  "positives": 499,
+  "cells": 3770,
+  "hgb": {
+    "roc_auc": 0.642,
+    "pr_auc": 0.246,
+    "brier": 0.1109
+  },
+  "logreg": {
+    "roc_auc": 0.645,
+    "pr_auc": 0.203,
+    "brier": 0.1123
+  },
+  "base_rate_pr_auc": 0.132,
+  "feature_importance": {
+    "dist_road": 0.0264,
+    "nbr_moisture": 0.0191,
+    "slope": 0.0138,
+    "tpi": 0.0075,
+    "veg_density": 0.0031,
+    "asp_cos": 0.003,
+    "asp_sin": 0.0022,
+    "moisture": 0.0018,
+    "nbr_fuel": 0.0007,
+    "veg_type": 0.0003,
+    "dryness": 0.0002,
+    "elevation": -0.0008,
+    "fuel_load": -0.0022
+  }
+}

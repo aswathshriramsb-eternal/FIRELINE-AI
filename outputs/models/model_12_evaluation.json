@@ -1,0 +1,50 @@
+{
+  "model_id": "MODEL_12_POSTFIRE_DAMAGE_RECOVERY",
+  "evaluated_at_utc": "2026-12-19T16:51:54.215500+00:00",
+  "data_quality": "simulation_fuel_loss_proxy (no pre/post Sentinel-2 pair)",
+  "summary": {
+    "affected_area_ha": 31.0,
+    "mean_dnbr_affected": 0.332,
+    "mean_delta_ndvi_affected": -0.183,
+    "severity_distribution": {
+      "UNBURNED": 4065,
+      "LOW_SEVERITY": 11,
+      "MODERATE_LOW": 15,
+      "MODERATE_HIGH": 5,
+      "HIGH_SEVERITY": 0,
+      "NO_DATA": 0
+    }
+  },
+  "ecological_zones": {
+    "grassland": {
+      "total_ha": 983.0,
+      "affected_ha": 5.0,
+      "mean_dnbr_affected": 0.445,
+      "mean_recovery_trend": 0.361
+    },
+    "shrubland": {
+      "total_ha": 0.0,
+      "affected_ha": 0.0,
+      "mean_dnbr_affected": 0.0,
+      "mean_recovery_trend": 1.0
+    },
+    "mixed_forest": {
+      "total_ha": 753.0,
+      "affected_ha": 4.0,
+      "mean_dnbr_affected": 0.242,
+      "mean_recovery_trend": 0.202
+    },
+    "dense_forest": {
+      "total_ha": 1922.0,
+      "affected_ha": 22.0,
+      "mean_dnbr_affected": 0.323,
+      "mean_recovery_trend": 0.126
+    },
+    "built_up_edge": {
+      "total_ha": 437.0,
+      "affected_ha": 0.0,
+      "mean_dnbr_affected": 0.0,
+      "mean_recovery_trend": 1.0
+    }
+  }
+}

@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Fireline — baseline vs optimised containment</title>
+<style>
+:root{--bg:#15181b;--panel:#1d2226;--line:#2c3338;--ink:#e9e4da;--dim:#9aa3a8;--fire:#ff7a1a;--amber:#ffb02e;--good:#6fcf97;--bad:#ff6b5b;--blue:#58a6ff}
+*{box-sizing:border-box}html,body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+header{padding:22px clamp(14px,4vw,40px) 10px;display:flex;flex-wrap:wrap;gap:12px 28px;align-items:end;justify-content:space-between}
+h1{margin:0;font:600 clamp(26px,4vw,38px)/1.05 "Iowan Old Style",Palatino,Georgia,serif;letter-spacing:-.01em}
+h1 small{display:block;font:400 14px system-ui,sans-serif;color:var(--dim);margin-top:6px;letter-spacing:0}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:8px;overflow:hidden}
+.seg button{background:transparent;color:var(--dim);border:0;padding:8px 14px;font:inherit;cursor:pointer}
+.seg button.on{background:var(--fire);color:#1a0d02;font-weight:600}
+button:focus-visible,select:focus-visible,input:focus-visible{outline:2px solid var(--amber);outline-offset:2px}
+main{padding:0 clamp(14px,4vw,40px) 40px;max-width:1280px;margin:auto}
+.bar{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;margin:8px 0 16px}
+.play{background:var(--amber);color:#1a1204;border:0;border-radius:8px;padding:9px 18px;font:600 15px system-ui;cursor:pointer;min-width:92px}
+input[type=range]{flex:1;min-width:180px;accent-color:var(--fire)}
+select{background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:8px}
+.clock{font:600 18px "Iowan Old Style",Georgia,serif;min-width:150px}
+.maps{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:820px){.maps{grid-template-columns:1fr}}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:12px}
+.card h2{margin:0 0 8px;font-size:16px;display:flex;justify-content:space-between;gap:8px}
+.tag{font-weight:600}.tag.b{color:var(--bad)}.tag.o{color:var(--good)}
+canvas{width:100%;height:auto;display:block;border-radius:6px;background:#000;image-rendering:pixelated}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:10px}
+.stats div{background:#161a1d;border-radius:6px;padding:6px 8px}.stats b{display:block;font:600 20px "Iowan Old Style",Georgia,serif}.stats span{font-size:12px;color:var(--dim)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;margin:14px 0;color:var(--dim);font-size:13px}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:6px;vertical-align:-2px}
+.lower{display:grid;grid-template-columns:1.1fr 1fr;gap:16px;margin-top:16px}
+@media(max-width:820px){.lower{grid-template-columns:1fr}}
+.tw{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:14px}
+th,td{padding:7px 8px;text-align:right;border-bottom:1px solid var(--line);white-space:nowrap}th:first-child,td:first-child{text-align:left}
+th{color:var(--dim);font-weight:500}.up{color:var(--good);font-weight:600}
+p.note{color:var(--dim);font-size:13px;margin:10px 0 0}
+</style></head><body>
+<header><h1>Fireline<small>Same ignitions, same weather, same six units. Only the plan differs.</small></h1>
+<div class="seg" id="scen" role="group" aria-label="Scenario"><button data-s="nominal" class="on">Dataset weather</button><button data-s="stress">Wind shift stress test</button></div></header>
+<main>
+<div class="bar"><button class="play" id="play">Play</button><input type="range" id="slider" min="0" max="1" value="0" aria-label="Time step">
+<span class="clock" id="clock"></span>
+<label>Speed <select id="speed"><option value="1">1×</option><option value="2" selected>2×</option><option value="4">4×</option><option value="8">8×</option></select></label>
+<div class="seg" id="layer" role="group" aria-label="Map layer"><button data-l="terrain" class="on">Terrain</button><button data-l="vuln">Vulnerability</button><button data-l="ign">Ignition risk</button></div></div>
+<div class="maps">
+<section class="card"><h2><span class="tag b">Baseline</span><span id="bsub" style="color:var(--dim);font-weight:400">every unit chases the nearest flame</span></h2><canvas id="cb" width="512" height="512"></canvas><div class="stats" id="sb"></div></section>
+<section class="card"><h2><span class="tag o">Optimised</span><span style="color:var(--dim);font-weight:400">forecast, assign, cut off the head</span></h2><canvas id="co" width="512" height="512"></canvas><div class="stats" id="so"></div></section></div>
+<div class="legend"><span><i style="background:#ff7a1a"></i>Burning</span><span><i style="background:#2a2623"></i>Burned</span><span><i style="background:#d2b06a"></i>Firebreak</span><span><i style="background:#e8e0c8"></i>Settlement</span>
+<span><i style="background:#58a6ff;border-radius:50%"></i>Engine</span><span><i style="background:#fff"></i>Crew</span><span><i style="background:#c792ea;transform:rotate(45deg)"></i>Helicopter</span><span><i style="background:#ffb02e;border-radius:50%"></i>Depot</span></div>
+<div class="lower"><section class="card"><h2>Burned area over time</h2><canvas id="ch" width="700" height="260" style="image-rendering:auto"></canvas></section>
+<section class="card"><h2>Results over <span id="nseed"></span> seeds</h2><div class="tw"><table id="tbl"></table></div><p class="note">Improvement = reduction vs baseline. Both strategies use identical random seeds, ignitions and weather per seed.</p></section></div>
+</main>
+<script src="outputs/viz_data.js"></script>
+<script>
+const F=window.FIRELINE,n=F.n;let sc='nominal',layer='terrain',t=0,playing=false,tm=null;
+const $=id=>document.getElementById(id);
+const VC={0:[59,79,92],1:[169,161,90],2:[127,143,74],3:[75,107,60],4:[47,77,51],5:[232,224,200]};
+const shade=new Float32Array(n*n);for(let y=0;y<n;y++)for(let x=0;x<n;x++){const e=(yy,xx)=>F.elev[Math.min(n-1,Math.max(0,yy))*n+Math.min(n-1,Math.max(0,xx))];shade[y*n+x]=Math.min(1.35,Math.max(.7,1+(e(y+1,x+1)-e(y-1,x-1))*.004))}
+function ramp(v){v/=255;const r=Math.round(30+225*Math.min(1,v*1.6)),g=Math.round(30+150*Math.max(0,Math.min(1,v*1.6)-(v>.55?(v-.55)*1.6:0))),b=Math.round(40*(1-v));return[r,g,b]}
+function base(i){if(layer==='terrain'){const c=VC[F.veg[i]],s=shade[i];return[c[0]*s,c[1]*s,c[2]*s]}return ramp((layer==='vuln'?F.vuln:F.ign)[i])}
+const BG=[];for(let i=0;i<n*n;i++)BG.push(null);let bgKey='';
+function draw(cv,key){const S=F.scen[sc][key],fi=Math.min(t,S.frames.length-1),fr=S.frames[fi],ctx=cv.getContext('2d'),k=cv.width/n;
+ for(let y=0;y<n;y++)for(let x=0;x<n;x++){const i=y*n+x,s=fr.charCodeAt(i)-48;let c=base(i);let col;
+  if(s===1){col=((x+y+fi)%3?'#ff7a1a':'#ffb02e')}else if(s===2){col=`rgb(${c[0]*.18+22|0},${c[1]*.18+20|0},${c[2]*.18+18|0})`}else if(s===3){col='#d2b06a'}else col=`rgb(${c[0]|0},${c[1]|0},${c[2]|0})`;
+  ctx.fillStyle=col;ctx.fillRect(x*k,y*k,k,k)}
+ ctx.fillStyle='#ffb02e';ctx.beginPath();ctx.arc((F.base[1]+.5)*k,(F.base[0]+.5)*k,k*.5,0,7);ctx.fill();
+ S.units[fi].forEach((u,j)=>{const cx=(u[1]+.5)*k,cy=(u[0]+.5)*k,kind=F.fleet[j];if(u[2]){ctx.strokeStyle='#fff';ctx.lineWidth=2;ctx.beginPath();ctx.arc(cx,cy,k*1.6,0,7);ctx.stroke()}
+  ctx.strokeStyle='#0b0d0e';ctx.lineWidth=1.5;if(kind==='engine'){ctx.fillStyle='#58a6ff';ctx.beginPath();ctx.arc(cx,cy,k*.75,0,7);ctx.fill();ctx.stroke()}
+  else if(kind==='crew'){ctx.fillStyle='#fff';ctx.fillRect(cx-k*.65,cy-k*.65,k*1.3,k*1.3);ctx.strokeRect(cx-k*.65,cy-k*.65,k*1.3,k*1.3)}
+  else{ctx.fillStyle='#c792ea';ctx.beginPath();ctx.moveTo(cx,cy-k*.95);ctx.lineTo(cx+k*.95,cy);ctx.lineTo(cx,cy+k*.95);ctx.lineTo(cx-k*.95,cy);ctx.closePath();ctx.fill();ctx.stroke()}});
+ const w=F.scen[sc].wind[Math.min(t,F.scen[sc].wind.length-1)],a=w[1]*Math.PI/180,ox=cv.width-46,oy=46,L=14+w[0]*2.2;
+ ctx.fillStyle='rgba(10,12,14,.6)';ctx.beginPath();ctx.arc(ox,oy,40,0,7);ctx.fill();ctx.strokeStyle='#fff';ctx.fillStyle='#fff';ctx.lineWidth=3;
+ const dx=Math.sin(a),dy=-Math.cos(a),x1=ox-dx*L/2,y1=oy-dy*L/2,x2=ox+dx*L/2,y2=oy+dy*L/2;ctx.beginPath();ctx.moveTo(x1,y1);ctx.lineTo(x2,y2);ctx.stroke();
+ ctx.beginPath();ctx.moveTo(x2,y2);ctx.lineTo(x2-dx*9+dy*6,y2-dy*9-dx*6);ctx.lineTo(x2-dx*9-dy*6,y2-dy*9+dx*6);ctx.fill();
+ const burning=[...fr].filter(c=>c==='1').length,u=S.units[fi],done=t>=S.frames.length-1&&S.metrics.contained;
+ return[[S.burned[fi],'burned (ha)'],[burning,'burning cells'],[u.reduce((a,b)=>a+b[3],0),'charges left'],[done?'out':'active',done?'at step '+S.frames.length:'fire status']]}
+function stats(id,v){$(id).innerHTML=v.map(a=>`<div><b>${a[0]}</b><span>${a[1]}</span></div>`).join('')}
+function chart(){const c=$('ch'),x=c.getContext('2d'),W=c.width,H=c.height,S=F.scen[sc],m=Math.max(...S.baseline.burned,...S.optimised.burned,10),T=Math.max(S.baseline.burned.length,S.optimised.burned.length);
+ x.clearRect(0,0,W,H);x.strokeStyle='#2c3338';x.fillStyle='#9aa3a8';x.font='13px system-ui';x.lineWidth=1;
+ for(let i=0;i<=4;i++){const yy=20+(H-45)*i/4;x.beginPath();x.moveTo(44,yy);x.lineTo(W-10,yy);x.stroke();x.fillText(Math.round(m*(1-i/4)),4,yy+4)}
+ x.fillText('time →  '+Math.round(T/6)+' h',W-110,H-6);
+ [['baseline','#ff6b5b'],['optimised','#6fcf97']].forEach(([k,col])=>{const d=S[k].burned;x.strokeStyle=col;x.lineWidth=2.5;x.beginPath();d.forEach((v,i)=>{const px=44+(W-54)*i/(T-1),py=20+(H-45)*(1-v/m);i?x.lineTo(px,py):x.moveTo(px,py)});x.stroke()});
+ const px=44+(W-54)*Math.min(t,T-1)/(T-1);x.strokeStyle='#e9e4da';x.lineWidth=1;x.beginPath();x.moveTo(px,14);x.lineTo(px,H-28);x.stroke()}
+function table(){const s=F.summary[sc],L=[['burned_ha','Burned area (ha)'],['contain_steps','Containment (steps of 10 min)'],['charges_used','Suppression charges used'],['travel_km','Unit travel (km)'],['assets_burned','Settlement cells burned']];
+ $('nseed').textContent=s.seeds;$('tbl').innerHTML='<tr><th>Metric</th><th>Baseline</th><th>Optimised</th><th>Change</th></tr>'+L.map(([k,l])=>`<tr><td>${l}</td><td>${s[k].baseline}</td><td>${s[k].optimised}</td><td class="up">−${s[k].improvement_pct}%</td></tr>`).join('')+`<tr><td>Fires fully contained</td><td>${Math.round(s.containment_rate.baseline*100)}%</td><td>${Math.round(s.containment_rate.optimised*100)}%</td><td></td></tr>`}
+function render(){const a=draw($('cb'),'baseline'),b=draw($('co'),'optimised');stats('sb',a);stats('so',b);chart();const m=t*10;$('clock').textContent='T+'+Math.floor(m/60)+'h '+String(m%60).padStart(2,'0')+'m';$('slider').value=t}
+function setMax(){const S=F.scen[sc];$('slider').max=Math.max(S.baseline.frames.length,S.optimised.frames.length)-1}
+function tick(){if(t>=+$('slider').max){stop();return}t++;render()}
+function stop(){playing=false;clearInterval(tm);$('play').textContent=t>=+$('slider').max?'Replay':'Play'}
+function go(){if(t>=+$('slider').max)t=0;playing=true;$('play').textContent='Pause';clearInterval(tm);tm=setInterval(tick,260/+$('speed').value)}
+$('play').onclick=()=>playing?stop():go();$('speed').onchange=()=>{if(playing)go()};
+$('slider').oninput=e=>{t=+e.target.value;render()};
+document.addEventListener('keydown',e=>{if(e.code==='Space'&&e.target.tagName!=='BUTTON'){e.preventDefault();$('play').click()}});
+$('scen').onclick=e=>{const s=e.target.dataset.s;if(!s)return;sc=s;t=0;stop();[...$('scen').children].forEach(b=>b.classList.toggle('on',b.dataset.s===s));setMax();table();render()};
+$('layer').onclick=e=>{const l=e.target.dataset.l;if(!l)return;layer=l;[...$('layer').children].forEach(b=>b.classList.toggle('on',b.dataset.l===l));render()};
+setMax();table();render();setTimeout(go,400);
+</script></body></html>

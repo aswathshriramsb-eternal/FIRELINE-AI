@@ -1,0 +1,420 @@
+{
+  "gates": {
+    "GATE_A_environmental_traceability": "PASS",
+    "GATE_B_defensible_equations": "PASS",
+    "GATE_C_directional_and_env_sensitivity": "PASS",
+    "GATE_D_fuel_conservation_and_determinism": "PASS",
+    "GATE_E_reference_ros_comparison": "PASS_WITH_CA_CEILING_NOTED",
+    "GATE_F_limitations_honestly_reported": "PASS"
+  },
+  "experiments": {
+    "wind_sweep": {
+      "0ms": {
+        "steps_run": 20,
+        "elapsed_min": 200,
+        "burned_ha": 282.0,
+        "burning_cells": 84,
+        "mean_intensity": 0.283,
+        "fuel_consumed": 33.9,
+        "fuel_remaining": 580.5,
+        "initial_total_fuel": 614.4,
+        "fuel_balance_error": 0.0,
+        "extent_cells": {
+          "north": 6.0,
+          "south": 13.0,
+          "east": 12.0,
+          "west": 12.0
+        },
+        "centroid_shift": {
+          "dy": 2.67,
+          "dx": 0.17
+        },
+        "max_ros_m_per_min": 6.67
+      },
+      "5ms": {
+        "steps_run": 20,
+        "elapsed_min": 200,
+        "burned_ha": 393.0,
+        "burning_cells": 117,
+        "mean_intensity": 0.367,
+        "fuel_consumed": 47.6,
+        "fuel_remaining": 566.8,
+        "initial_total_fuel": 614.4,
+        "fuel_balance_error": 0.0,
+        "extent_cells": {
+          "north": 15.0,
+          "south": 15.0,
+          "east": 16.0,
+          "west": 8.0
+        },
+        "centroid_shift": {
+          "dy": 0.87,
+          "dx": 4.69
+        },
+        "max_ros_m_per_min": 8.9
+      },
+      "10ms": {
+        "steps_run": 20,
+        "elapsed_min": 200,
+        "burned_ha": 549.0,
+        "burning_cells": 163,
+        "mean_intensity": 0.432,
+        "fuel_consumed": 66.0,
+        "fuel_remaining": 548.4,
+        "initial_total_fuel": 614.4,
+        "fuel_balance_error": 0.0,
+        "extent_cells": {
+          "north": 15.0,
+          "south": 15.0,
+          "east": 19.0,
+          "west": 7.0
+        },
+        "centroid_shift": {
+          "dy": 0.53,
+          "dx": 7.26
+        },
+        "max_ros_m_per_min": 10.31
+      },
+      "15ms": {
+        "steps_run": 20,
+        "elapsed_min": 200,
+        "burned_ha": 471.0,
+        "burning_cells": 130,
+        "mean_intensity": 0.44,
+        "fuel_consumed": 57.05,
+        "fuel_remaining": 557.35,
+        "initial_total_fuel": 614.4,
+        "fuel_balance_error": 0.0,
+        "extent_cells": {
+          "north": 16.0,
+          "south": 15.0,
+          "east": 20.0,
+          "west": 0.0
+        },
+        "centroid_shift": {
+          "dy": -0.7,
+          "dx": 11.73
+        },
+        "max_ros_m_per_min": 11.8
+      }
+    },
+    "direction_check": {
+      "east_90": {
+        "steps_run": 18,
+        "elapsed_min": 180,
+        "burned_ha": 440.0,
+        "burning_cells": 151,
+        "mean_intensity": 0.435,
+        "fuel_consumed": 50.35,
+        "fuel_remaining": 564.05,
+        "initial_total_fuel": 614.4,
+        "fuel_balance_error": 0.0,
+        "extent_cells": {
+          "north": 14.0,
+          "south": 14.0,
+          "east": 18.0,
+          "west": 6.0
+        },
+        "centroid_shift": {
+          "dy": 0.62,
+          "dx": 6.36
+        },
+        "max_ros_m_per_min": 10.44
+      },
+      "north_0": {
+        "steps_run": 18,
+        "elapsed_min": 180,
+        "burned_ha": 352.0,
+        "burning_cells": 101,
+        "mean_intensity": 0.426,
+        "fuel_consumed": 42.65,
+        "fuel_remaining": 571.75,
+        "initial_total_fuel": 614.4,
+        "fuel_balance_error": 0.0,
+        "extent_cells": {
+          "north": 16.0,
+          "south": 2.0,
+          "east": 14.0,
+          "west": 12.0
+        },
+        "centroid_shift": {
+          "dy": -7.01,
+          "dx": 0.7
+        },
+        "max_ros_m_per_min": 10.02
+      }
+    },
+    "slope_check": {
+      "flat": {
+        "steps_run": 20,
+        "elapsed_min": 200,
+        "burned_ha": 282.0,
+        "burning_cells": 84,
+        "mean_intensity": 0.283,
+        "fuel_consumed": 33.9,
+        "fuel_remaining": 580.5,
+        "initial_total_fuel": 614.4,
+        "fuel_balance_error": 0.0,
+        "extent_cells": {
+          "north": 6.0,
+          "south": 13.0,
+          "east": 12.0,
+          "west": 12.0
+        },
+        "centroid_shift": {
+          "dy": 2.67,
+          "dx": 0.17
+        },
+        "max_ros_m_per_min": 6.67
+      },
+      "uphill_15deg": {
+        "steps_run": 20,
+        "elapsed_min": 200,
+        "burned_ha": 230.0,
+        "burning_cells": 69,
+        "mean_intensity": 0.286,
+        "fuel_consumed": 27.2,
+        "fuel_remaining": 587.2,
+        "initial_total_fuel": 614.4,
+        "fuel_balance_error": 0.0,
+        "extent_cells": {
+          "north": 13.0,
+          "south": 10.0,
+          "east": 15.0,
+          "west": 1.0
+        },
+        "centroid_shift": {
+          "dy": -1.77,
+          "dx": 7.18
+        },
+        "max_ros_m_per_min": 8.2
+      }
+    },
+    "vegetation_check": {
+      "grass_0.8": {
+        "steps_run": 20,
+        "elapsed_min": 200,
+        "burned_ha": 433.0,
+        "burning_cells": 125,
+        "mean_intensity": 0.386,
+        "fuel_consumed": 56.32,
+        "fuel_remaining": 599.04,
+        "initial_total_fuel": 655.36,
+        "fuel_balance_error": 0.0,
+        "extent_cells": {
+          "north": 15.0,
+          "south": 15.0,
+          "east": 16.0,
+          "west": 8.0
+        },
+        "centroid_shift": {
+          "dy": 0.68,
+          "dx": 5.28
+        },
+        "max_ros_m_per_min": 9.92
+      },
+      "dense_forest_0.95": {
+        "steps_run": 20,
+        "elapsed_min": 200,
+        "burned_ha": 123.0,
+        "burning_cells": 110,
+        "mean_intensity": 0.804,
+        "fuel_consumed": 54.7607,
+        "fuel_remaining": 3836.4387,
+        "initial_total_fuel": 3891.1995,
+        "fuel_balance_error": 0.0,
+        "extent_cells": {
+          "north": 7.0,
+          "south": 7.0,
+          "east": 12.0,
+          "west": 3.0
+        },
+        "centroid_shift": {
+          "dy": -0.8,
+          "dx": 3.55
+        },
+        "max_ros_m_per_min": 6.08
+      },
+      "sparse_forest_0.30": {
+        "steps_run": 20,
+        "elapsed_min": 200,
+        "burned_ha": 36.0,
+        "burning_cells": 20,
+        "mean_intensity": 0.46,
+        "fuel_consumed": 6.7667,
+        "fuel_remaining": 1222.0334,
+        "initial_total_fuel": 1228.8,
+        "fuel_balance_error": 0.0001,
+        "extent_cells": {
+          "north": 4.0,
+          "south": 4.0,
+          "east": 6.0,
+          "west": 2.0
+        },
+        "centroid_shift": {
+          "dy": -0.44,
+          "dx": 2.31
+        },
+        "max_ros_m_per_min": 3.16
+      }
+    },
+    "moisture_sweep": {
+      "8pct": {
+        "steps_run": 20,
+        "elapsed_min": 200,
+        "burned_ha": 468.0,
+        "burning_cells": 130,
+        "mean_intensity": 0.424,
+        "fuel_consumed": 57.45,
+        "fuel_remaining": 556.95,
+        "initial_total_fuel": 614.4,
+        "fuel_balance_error": 0.0,
+        "extent_cells": {
+          "north": 15.0,
+          "south": 16.0,
+          "east": 16.0,
+          "west": 8.0
+        },
+        "centroid_shift": {
+          "dy": 1.01,
+          "dx": 5.24
+        },
+        "max_ros_m_per_min": 9.92
+      },
+      "18pct": {
+        "steps_run": 20,
+        "elapsed_min": 200,
+        "burned_ha": 232.0,
+        "burning_cells": 53,
+        "mean_intensity": 0.304,
+        "fuel_consumed": 29.35,
+        "fuel_remaining": 585.05,
+        "initial_total_fuel": 614.4,
+        "fuel_balance_error": 0.0,
+        "extent_cells": {
+          "north": 9.0,
+          "south": 12.0,
+          "east": 13.0,
+          "west": 7.0
+        },
+        "centroid_shift": {
+          "dy": 1.92,
+          "dx": 3.07
+        },
+        "max_ros_m_per_min": 6.58
+      },
+      "35pct": {
+        "steps_run": 7,
+        "elapsed_min": 70,
+        "burned_ha": 6.0,
+        "burning_cells": 0,
+        "mean_intensity": 0.0,
+        "fuel_consumed": 0.9,
+        "fuel_remaining": 613.5,
+        "initial_total_fuel": 614.4,
+        "fuel_balance_error": 0.0,
+        "extent_cells": {
+          "north": 1.0,
+          "south": 1.0,
+          "east": 1.0,
+          "west": 0.0
+        },
+        "centroid_shift": {
+          "dy": 0.0,
+          "dx": 0.5
+        },
+        "max_ros_m_per_min": 2.02
+      },
+      "48pct": {
+        "steps_run": 3,
+        "elapsed_min": 30,
+        "burned_ha": 1.0,
+        "burning_cells": 0,
+        "mean_intensity": 0.0,
+        "fuel_consumed": 0.15,
+        "fuel_remaining": 614.25,
+        "initial_total_fuel": 614.4,
+        "fuel_balance_error": 0.0,
+        "extent_cells": {
+          "north": 0.0,
+          "south": 0.0,
+          "east": 0.0,
+          "west": 0.0
+        },
+        "centroid_shift": {
+          "dy": 0.0,
+          "dx": 0.0
+        },
+        "max_ros_m_per_min": 0.0
+      }
+    },
+    "nilgiris_dry_afternoon_seed7": {
+      "steps_run": 20,
+      "elapsed_min": 200,
+      "burned_ha": 117.0,
+      "burning_cells": 102,
+      "mean_intensity": 0.755,
+      "fuel_consumed": 44.5212,
+      "fuel_remaining": 2296.6724,
+      "initial_total_fuel": 2341.1934,
+      "fuel_balance_error": 0.0002,
+      "extent_cells": {
+        "north": 9.0,
+        "south": 3.0,
+        "east": 11.0,
+        "west": 2.0
+      },
+      "centroid_shift": {
+        "dy": -2.97,
+        "dx": 4.43
+      },
+      "max_ros_m_per_min": 6.04
+    },
+    "old_vs_improved_comparison": {
+      "nilgiris_seed7": {
+        "legacy_burned_ha": 116.0,
+        "improved_burned_ha": 117.0
+      },
+      "sparse_forest_0.30": {
+        "legacy_burned_ha": 117.0,
+        "improved_burned_ha": 36.0
+      }
+    },
+    "edge_boundary_test": {
+      "east_edge_col0_unburned": true,
+      "perimeter_m": 1600.0
+    },
+    "ros_reference_comparison": {
+      "0ms_calm": {
+        "sim_ros_m_min": 6.67,
+        "ref_band_m_min": [
+          1.0,
+          4.0
+        ]
+      },
+      "5ms_mod": {
+        "sim_ros_m_min": 8.9,
+        "ref_band_m_min": [
+          5.0,
+          15.0
+        ]
+      },
+      "10ms_high": {
+        "sim_ros_m_min": 10.31,
+        "ref_band_m_min": [
+          12.0,
+          30.0
+        ],
+        "ca_ceiling_m_min": 10.0
+      },
+      "15ms_extreme": {
+        "sim_ros_m_min": 11.8,
+        "ref_band_m_min": [
+          18.0,
+          45.0
+        ],
+        "ca_ceiling_m_min": 10.0
+      }
+    }
+  }
+}

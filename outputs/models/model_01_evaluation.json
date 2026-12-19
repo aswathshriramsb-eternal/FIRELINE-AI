@@ -1,0 +1,210 @@
+{
+  "model_id": "MODEL_01_FIRE_IGNITION_RISK",
+  "trained_at_utc": "2026-12-19T15:14:02.510539+00:00",
+  "label_provenance": "synthetic-demo (data/clean/grid.npz & data/raw/history.csv)",
+  "real_world_accuracy_claimed": false,
+  "validation_scheme": "4-fold GroupKFold over 16x16 spatial blocks (prevents spatial leakage)",
+  "selection_criterion": "PR-AUC (average precision) with ROC-AUC tiebreak",
+  "selected_model": "random_forest",
+  "samples_flammable": 3770,
+  "positives": 499,
+  "base_rate": 0.1324,
+  "model_comparison": {
+    "logistic_regression": {
+      "roc_auc": 0.6249,
+      "pr_auc": 0.1815,
+      "brier_score": 0.1131,
+      "threshold_q75": 0.1724,
+      "precision": 0.1888,
+      "recall": 0.3567,
+      "f1": 0.2469,
+      "calibration_bins": [
+        {
+          "mean_pred": 0.0606,
+          "frac_pos": 0.0769
+        },
+        {
+          "mean_pred": 0.0848,
+          "frac_pos": 0.0822
+        },
+        {
+          "mean_pred": 0.1104,
+          "frac_pos": 0.1127
+        },
+        {
+          "mean_pred": 0.1558,
+          "frac_pos": 0.2135
+        },
+        {
+          "mean_pred": 0.2353,
+          "frac_pos": 0.1764
+        }
+      ]
+    },
+    "random_forest": {
+      "roc_auc": 0.6443,
+      "pr_auc": 0.2117,
+      "brier_score": 0.1113,
+      "threshold_q75": 0.1757,
+      "precision": 0.2174,
+      "recall": 0.4108,
+      "f1": 0.2843,
+      "calibration_bins": [
+        {
+          "mean_pred": 0.0683,
+          "frac_pos": 0.0676
+        },
+        {
+          "mean_pred": 0.0958,
+          "frac_pos": 0.0928
+        },
+        {
+          "mean_pred": 0.1276,
+          "frac_pos": 0.1034
+        },
+        {
+          "mean_pred": 0.1657,
+          "frac_pos": 0.1618
+        },
+        {
+          "mean_pred": 0.241,
+          "frac_pos": 0.2361
+        }
+      ]
+    },
+    "hist_gradient_boosting": {
+      "roc_auc": 0.6255,
+      "pr_auc": 0.2063,
+      "brier_score": 0.1128,
+      "threshold_q75": 0.1709,
+      "precision": 0.2131,
+      "recall": 0.4028,
+      "f1": 0.2788,
+      "calibration_bins": [
+        {
+          "mean_pred": 0.0541,
+          "frac_pos": 0.0808
+        },
+        {
+          "mean_pred": 0.0785,
+          "frac_pos": 0.0901
+        },
+        {
+          "mean_pred": 0.107,
+          "frac_pos": 0.1237
+        },
+        {
+          "mean_pred": 0.155,
+          "frac_pos": 0.1419
+        },
+        {
+          "mean_pred": 0.2692,
+          "frac_pos": 0.2255
+        }
+      ]
+    },
+    "heuristic_baseline": {
+      "roc_auc": 0.6078,
+      "pr_auc": 0.2018,
+      "brier_score": 0.1973,
+      "threshold_q75": 0.496,
+      "precision": 0.2057,
+      "recall": 0.3888,
+      "f1": 0.2691,
+      "calibration_bins": [
+        {
+          "mean_pred": 0.28,
+          "frac_pos": 0.0942
+        },
+        {
+          "mean_pred": 0.3541,
+          "frac_pos": 0.1074
+        },
+        {
+          "mean_pred": 0.3936,
+          "frac_pos": 0.0849
+        },
+        {
+          "mean_pred": 0.4691,
+          "frac_pos": 0.1645
+        },
+        {
+          "mean_pred": 0.5863,
+          "frac_pos": 0.2109
+        }
+      ]
+    }
+  },
+  "temporal_generalisation": {
+    "available": true,
+    "train_period": "<=2020",
+    "test_period": ">2020",
+    "test_positives": 199,
+    "metrics": {
+      "roc_auc": 0.6111,
+      "pr_auc": 0.0881,
+      "brier_score": 0.0515,
+      "threshold_q75": 0.105,
+      "precision": 0.0838,
+      "recall": 0.397,
+      "f1": 0.1384,
+      "calibration_bins": [
+        {
+          "mean_pred": 0.0349,
+          "frac_pos": 0.0345
+        },
+        {
+          "mean_pred": 0.0486,
+          "frac_pos": 0.0345
+        },
+        {
+          "mean_pred": 0.0681,
+          "frac_pos": 0.0504
+        },
+        {
+          "mean_pred": 0.0951,
+          "frac_pos": 0.057
+        },
+        {
+          "mean_pred": 0.1751,
+          "frac_pos": 0.0875
+        }
+      ]
+    }
+  },
+  "feature_importance": [
+    {
+      "feature": "dist_road_m",
+      "mean_pr_auc_drop": 0.0464
+    },
+    {
+      "feature": "moisture",
+      "mean_pr_auc_drop": 0.01486
+    },
+    {
+      "feature": "slope",
+      "mean_pr_auc_drop": 0.01247
+    },
+    {
+      "feature": "vegetation_density",
+      "mean_pr_auc_drop": 0.00672
+    },
+    {
+      "feature": "vegetation_type",
+      "mean_pr_auc_drop": 0.00055
+    },
+    {
+      "feature": "fuel_load",
+      "mean_pr_auc_drop": -1e-05
+    },
+    {
+      "feature": "elevation",
+      "mean_pr_auc_drop": -0.00465
+    }
+  ],
+  "limitations": [
+    "Training labels originate from synthetic history.csv rather than verified Nilgiris ignition records.",
+    "Rainfall and live Sentinel-2 NDVI/NDMI are unavailable in the offline bundle; fuel moisture & vegetation density act as proxies.",
+    "Risk scores represent relative ignition likelihood, not confirmed fires."
+  ]
+}

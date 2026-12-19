@@ -1,0 +1,35 @@
+[
+  {
+    "incident_id": "SAMPLE-INC-001",
+    "source": "SAMPLE_DATASET_DEMO",
+    "simulation_mode": true,
+    "severity": "HIGH",
+    "location_name": "Sample Ridge Sector A",
+    "latitude": 11.3845,
+    "longitude": 76.744,
+    "affected_zone": "Sample 6.4 km Study Grid",
+    "message": "[DEMO / SIMULATION] Sample high-intensity ignition alert for testing."
+  },
+  {
+    "incident_id": "SAMPLE-INC-002",
+    "source": "SAMPLE_DATASET_DEMO",
+    "simulation_mode": true,
+    "severity": "CRITICAL",
+    "location_name": "Sample Eastern Valley Edge",
+    "latitude": 11.3712,
+    "longitude": 76.7615,
+    "affected_zone": "Sample 6.4 km Study Grid",
+    "message": "[DEMO / SIMULATION] Sample wind-driven spread perimeter approaching settlement cells."
+  },
+  {
+    "incident_id": "SAMPLE-INC-003",
+    "source": "SAMPLE_DATASET_DEMO",
+    "simulation_mode": true,
+    "severity": "MODERATE",
+    "location_name": "Sample Northern Watchpoint",
+    "latitude": 11.4021,
+    "longitude": 76.729,
+    "affected_zone": "Sample 6.4 km Study Grid",
+    "message": "[DEMO / SIMULATION] Sample smoke plume exposure monitoring event."
+  }
+]

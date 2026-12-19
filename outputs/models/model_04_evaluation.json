@@ -1,0 +1,44 @@
+{
+  "model_id": "MODEL_04_FIRE_IMPACT_ASSESSMENT",
+  "crs_check": "PASS (EPSG:4326 -> EPSG:32643, out-of-bounds rejected)",
+  "summary": {
+    "current_affected_ha": 15.0,
+    "forecast_exposed_ha": 43.0,
+    "exposed_priority_assets_count": 19,
+    "exposed_road_cells": 0,
+    "exposed_settlement_cells": 0
+  },
+  "asset_coverage": {
+    "osm_places_in_study_area": 26,
+    "osm_accommodations_in_study_area": 25,
+    "grid_regions_discovered": 98,
+    "hospitals_and_schools": "unavailable_in_cached_osm_extract (not invented)"
+  },
+  "environmental_exposure_report": {
+    "grassland": {
+      "total_ha": 983.0,
+      "current_affected_ha": 1.0,
+      "forecast_exposed_ha": 7.0
+    },
+    "shrubland": {
+      "total_ha": 0.0,
+      "current_affected_ha": 0.0,
+      "forecast_exposed_ha": 0.0
+    },
+    "mixed_forest": {
+      "total_ha": 753.0,
+      "current_affected_ha": 0.0,
+      "forecast_exposed_ha": 10.0
+    },
+    "dense_forest": {
+      "total_ha": 1922.0,
+      "current_affected_ha": 14.0,
+      "forecast_exposed_ha": 26.0
+    },
+    "built_up_settlement": {
+      "total_ha": 437.0,
+      "current_affected_ha": 0.0,
+      "forecast_exposed_ha": 0.0
+    }
+  }
+}

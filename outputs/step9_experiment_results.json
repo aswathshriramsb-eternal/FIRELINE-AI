@@ -1,0 +1,283 @@
+{
+  "demo_scenario": {
+    "scenario_id": "ooty_coonoor_dry_afternoon_demo",
+    "title": "Ooty\u2013Coonoor Corridor \u2014 Dry Afternoon Wind-Shift Demonstration",
+    "disclaimer": "DEMONSTRATION SCENARIO ONLY \u2014 Uses real Copernicus DEM GLO-30 and ESA WorldCover 2021 for terrain/land cover, with user-configured dry afternoon weather overrides to demonstrate wildfire spread and autonomous containment. Not a real historical wildfire event.",
+    "geography": {
+      "dataset_id": "nilgiris",
+      "region": "Ooty\u2013Coonoor Forest & Ghat Corridor, Nilgiris District, Tamil Nadu, India",
+      "center_lat": 11.382,
+      "center_lon": 76.742,
+      "crs_metric": "EPSG:32643",
+      "crs_geo": "EPSG:4326",
+      "grid_size": 64,
+      "cell_size_m": 100,
+      "area_km2": 40.96
+    },
+    "simulation": {
+      "seed": 7,
+      "base_scenario_id": "wind_shift",
+      "step_minutes": 10,
+      "max_steps": 144,
+      "ignitions": [
+        [
+          18,
+          22
+        ],
+        [
+          34,
+          44
+        ],
+        [
+          48,
+          24
+        ]
+      ]
+    },
+    "weather_overrides": {
+      "wind_speed_ms": 9.5,
+      "wind_to_deg": 65.0,
+      "temp_c": 33.0,
+      "humidity_pct": 24.0,
+      "moisture_offset_pct": -6.0
+    },
+    "fleet": [
+      "engine",
+      "engine",
+      "engine",
+      "crew",
+      "crew",
+      "heli"
+    ]
+  },
+  "demo_single_seed": {
+    "seed": 7,
+    "ignitions": [
+      [
+        18,
+        22
+      ],
+      [
+        34,
+        44
+      ],
+      [
+        48,
+        24
+      ]
+    ],
+    "baseline": {
+      "strategy": "baseline",
+      "seed": 7,
+      "burned_ha": 1090.0,
+      "burned_km2": 10.9,
+      "contained": true,
+      "contain_steps": 99,
+      "contain_min": 990,
+      "charges_used": 76,
+      "remaining_capacity": 14,
+      "completed_assignments": 76,
+      "uncontained_active_cells": 0,
+      "travel_km": 189.57,
+      "assets_burned": 6,
+      "firebreak_cells": 30
+    },
+    "assign_only": {
+      "strategy": "assign_only",
+      "seed": 7,
+      "burned_ha": 2834.0,
+      "burned_km2": 28.34,
+      "contained": true,
+      "contain_steps": 116,
+      "contain_min": 1160,
+      "charges_used": 96,
+      "remaining_capacity": 2,
+      "completed_assignments": 96,
+      "uncontained_active_cells": 0,
+      "travel_km": 221.75,
+      "assets_burned": 157,
+      "firebreak_cells": 55
+    },
+    "optimised": {
+      "strategy": "optimised",
+      "seed": 7,
+      "burned_ha": 1419.0,
+      "burned_km2": 14.19,
+      "contained": true,
+      "contain_steps": 124,
+      "contain_min": 1240,
+      "charges_used": 91,
+      "remaining_capacity": 17,
+      "completed_assignments": 91,
+      "uncontained_active_cells": 0,
+      "travel_km": 247.94,
+      "assets_burned": 23,
+      "firebreak_cells": 69
+    },
+    "delta": {
+      "burned_km2_reduction_pct": -30.2,
+      "contain_time_reduction_pct": -25.3,
+      "charges_reduction_pct": -19.7,
+      "travel_reduction_pct": -30.8,
+      "assets_reduction_pct": -283.3
+    }
+  },
+  "batch_nominal_10seeds": {
+    "burned_km2": {
+      "baseline": 0.095,
+      "baseline_sd": 0.049,
+      "optimised": 0.088,
+      "optimised_sd": 0.038,
+      "improvement_pct": 7.4,
+      "diff_ci95": [
+        -0.007,
+        0.021
+      ],
+      "wilcoxon_p": 0.5
+    },
+    "burned_ha": {
+      "baseline": 9.5,
+      "baseline_sd": 4.905,
+      "optimised": 8.8,
+      "optimised_sd": 3.824,
+      "improvement_pct": 7.4,
+      "diff_ci95": [
+        -0.651,
+        2.051
+      ],
+      "wilcoxon_p": 0.5
+    },
+    "contain_steps": {
+      "baseline": 11.5,
+      "baseline_sd": 2.461,
+      "optimised": 12.1,
+      "optimised_sd": 3.143,
+      "improvement_pct": -5.2,
+      "diff_ci95": [
+        -1.44,
+        0.24
+      ],
+      "wilcoxon_p": 0.2344
+    },
+    "charges_used": {
+      "baseline": 2.2,
+      "baseline_sd": 0.632,
+      "optimised": 2.1,
+      "optimised_sd": 0.568,
+      "improvement_pct": 4.5,
+      "diff_ci95": [
+        -0.126,
+        0.326
+      ],
+      "wilcoxon_p": 1.0
+    },
+    "travel_km": {
+      "baseline": 21.074,
+      "baseline_sd": 6.526,
+      "optimised": 22.302,
+      "optimised_sd": 8.026,
+      "improvement_pct": -5.8,
+      "diff_ci95": [
+        -2.944,
+        0.488
+      ],
+      "wilcoxon_p": 0.1309
+    },
+    "assets_burned": {
+      "baseline": 0.2,
+      "baseline_sd": 0.422,
+      "optimised": 0.2,
+      "optimised_sd": 0.422,
+      "improvement_pct": 0.0,
+      "diff_ci95": [
+        0.0,
+        0.0
+      ],
+      "wilcoxon_p": 1.0
+    },
+    "containment_rate": {
+      "baseline": 1.0,
+      "optimised": 1.0
+    },
+    "win_rate_burned": 0.2
+  },
+  "batch_wind_shift_10seeds": {
+    "burned_km2": {
+      "baseline": 0.095,
+      "baseline_sd": 0.049,
+      "optimised": 0.088,
+      "optimised_sd": 0.038,
+      "improvement_pct": 7.4,
+      "diff_ci95": [
+        -0.007,
+        0.021
+      ],
+      "wilcoxon_p": 0.5
+    },
+    "burned_ha": {
+      "baseline": 9.5,
+      "baseline_sd": 4.905,
+      "optimised": 8.8,
+      "optimised_sd": 3.824,
+      "improvement_pct": 7.4,
+      "diff_ci95": [
+        -0.651,
+        2.051
+      ],
+      "wilcoxon_p": 0.5
+    },
+    "contain_steps": {
+      "baseline": 11.5,
+      "baseline_sd": 2.461,
+      "optimised": 12.1,
+      "optimised_sd": 3.143,
+      "improvement_pct": -5.2,
+      "diff_ci95": [
+        -1.44,
+        0.24
+      ],
+      "wilcoxon_p": 0.2344
+    },
+    "charges_used": {
+      "baseline": 2.2,
+      "baseline_sd": 0.632,
+      "optimised": 2.1,
+      "optimised_sd": 0.568,
+      "improvement_pct": 4.5,
+      "diff_ci95": [
+        -0.126,
+        0.326
+      ],
+      "wilcoxon_p": 1.0
+    },
+    "travel_km": {
+      "baseline": 21.074,
+      "baseline_sd": 6.526,
+      "optimised": 22.302,
+      "optimised_sd": 8.026,
+      "improvement_pct": -5.8,
+      "diff_ci95": [
+        -2.944,
+        0.488
+      ],
+      "wilcoxon_p": 0.1309
+    },
+    "assets_burned": {
+      "baseline": 0.2,
+      "baseline_sd": 0.422,
+      "optimised": 0.2,
+      "optimised_sd": 0.422,
+      "improvement_pct": 0.0,
+      "diff_ci95": [
+        0.0,
+        0.0
+      ],
+      "wilcoxon_p": 1.0
+    },
+    "containment_rate": {
+      "baseline": 1.0,
+      "optimised": 1.0
+    },
+    "win_rate_burned": 0.2
+  }
+}

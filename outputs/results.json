@@ -1,0 +1,912 @@
+{
+ "nominal": {
+  "burned_ha": {
+   "baseline": 1021.75,
+   "baseline_sd": 841.33,
+   "optimised": 308.3,
+   "optimised_sd": 423.0,
+   "improvement_pct": 69.8,
+   "diff_ci95": [
+    321.96,
+    1104.94
+   ],
+   "wilcoxon_p": 0.0005
+  },
+  "contain_steps": {
+   "baseline": 78.95,
+   "baseline_sd": 34.09,
+   "optimised": 38.35,
+   "optimised_sd": 24.32,
+   "improvement_pct": 51.4,
+   "diff_ci95": [
+    23.36,
+    57.84
+   ],
+   "wilcoxon_p": 0.0006
+  },
+  "charges_used": {
+   "baseline": 58.7,
+   "baseline_sd": 31.32,
+   "optimised": 27.8,
+   "optimised_sd": 22.26,
+   "improvement_pct": 52.6,
+   "diff_ci95": [
+    15.35,
+    46.45
+   ],
+   "wilcoxon_p": 0.001
+  },
+  "travel_km": {
+   "baseline": 147.38,
+   "baseline_sd": 61.09,
+   "optimised": 72.21,
+   "optimised_sd": 46.01,
+   "improvement_pct": 51.0,
+   "diff_ci95": [
+    43.14,
+    107.18
+   ],
+   "wilcoxon_p": 0.0002
+  },
+  "assets_burned": {
+   "baseline": 3.0,
+   "baseline_sd": 3.95,
+   "optimised": 0.85,
+   "optimised_sd": 2.72,
+   "improvement_pct": 71.7,
+   "diff_ci95": [
+    0.16,
+    4.14
+   ],
+   "wilcoxon_p": 0.023
+  },
+  "containment_rate": {
+   "baseline": 0.95,
+   "optimised": 1.0
+  },
+  "win_rate_burned": 0.95,
+  "ablation_assign_only": {
+   "burned_ha": 1445.3,
+   "contain_steps": 91.8,
+   "containment_rate": 0.85
+  },
+  "seeds": 20,
+  "per_seed": [
+   {
+    "seed": 0,
+    "baseline": {
+     "burned_ha": 1050,
+     "contained": true,
+     "contain_steps": 77,
+     "charges_used": 62,
+     "travel_km": 137.26,
+     "assets_burned": 0
+    },
+    "optimised": {
+     "burned_ha": 220,
+     "contained": true,
+     "contain_steps": 40,
+     "charges_used": 26,
+     "travel_km": 73.82,
+     "assets_burned": 0
+    }
+   },
+   {
+    "seed": 1,
+    "baseline": {
+     "burned_ha": 2257,
+     "contained": true,
+     "contain_steps": 129,
+     "charges_used": 106,
+     "travel_km": 246.6,
+     "assets_burned": 6
+    },
+    "optimised": {
+     "burned_ha": 271,
+     "contained": true,
+     "contain_steps": 44,
+     "charges_used": 28,
+     "travel_km": 87.91,
+     "assets_burned": 0
+    }
+   },
+   {
+    "seed": 2,
+    "baseline": {
+     "burned_ha": 699,
+     "contained": true,
+     "contain_steps": 74,
+     "charges_used": 47,
+     "travel_km": 139.25,
+     "assets_burned": 0
+    },
+    "optimised": {
+     "burned_ha": 294,
+     "contained": true,
+     "contain_steps": 33,
+     "charges_used": 20,
+     "travel_km": 63.67,
+     "assets_burned": 0
+    }
+   },
+   {
+    "seed": 3,
+    "baseline": {
+     "burned_ha": 368,
+     "contained": true,
+     "contain_steps": 46,
+     "charges_used": 34,
+     "travel_km": 92.51,
+     "assets_burned": 0
+    },
+    "optimised": {
+     "burned_ha": 175,
+     "contained": true,
+     "contain_steps": 29,
+     "charges_used": 24,
+     "travel_km": 58.41,
+     "assets_burned": 0
+    }
+   },
+   {
+    "seed": 4,
+    "baseline": {
+     "burned_ha": 2268,
+     "contained": false,
+     "contain_steps": 144,
+     "charges_used": 113,
+     "travel_km": 261.33,
+     "assets_burned": 13
+    },
+    "optimised": {
+     "burned_ha": 96,
+     "contained": true,
+     "contain_steps": 27,
+     "charges_used": 16,
+     "travel_km": 47.89,
+     "assets_burned": 0
+    }
+   },
+   {
+    "seed": 5,
+    "baseline": {
+     "burned_ha": 2808,
+     "contained": true,
+     "contain_steps": 119,
+     "charges_used": 117,
+     "travel_km": 203.2,
+     "assets_burned": 11
+    },
+    "optimised": {
+     "burned_ha": 579,
+     "contained": true,
+     "contain_steps": 65,
+     "charges_used": 48,
+     "travel_km": 129.23,
+     "assets_burned": 1
+    }
+   },
+   {
+    "seed": 6,
+    "baseline": {
+     "burned_ha": 475,
+     "contained": true,
+     "contain_steps": 64,
+     "charges_used": 40,
+     "travel_km": 136.21,
+     "assets_burned": 1
+    },
+    "optimised": {
+     "burned_ha": 246,
+     "contained": true,
+     "contain_steps": 29,
+     "charges_used": 24,
+     "travel_km": 54.56,
+     "assets_burned": 0
+    }
+   },
+   {
+    "seed": 7,
+    "baseline": {
+     "burned_ha": 1062,
+     "contained": true,
+     "contain_steps": 98,
+     "charges_used": 56,
+     "travel_km": 193.11,
+     "assets_burned": 4
+    },
+    "optimised": {
+     "burned_ha": 165,
+     "contained": true,
+     "contain_steps": 27,
+     "charges_used": 18,
+     "travel_km": 48.26,
+     "assets_burned": 0
+    }
+   },
+   {
+    "seed": 8,
+    "baseline": {
+     "burned_ha": 722,
+     "contained": true,
+     "contain_steps": 88,
+     "charges_used": 60,
+     "travel_km": 164.07,
+     "assets_burned": 0
+    },
+    "optimised": {
+     "burned_ha": 213,
+     "contained": true,
+     "contain_steps": 40,
+     "charges_used": 19,
+     "travel_km": 82.61,
+     "assets_burned": 0
+    }
+   },
+   {
+    "seed": 9,
+    "baseline": {
+     "burned_ha": 175,
+     "contained": true,
+     "contain_steps": 35,
+     "charges_used": 29,
+     "travel_km": 59.61,
+     "assets_burned": 0
+    },
+    "optimised": {
+     "burned_ha": 93,
+     "contained": true,
+     "contain_steps": 23,
+     "charges_used": 8,
+     "travel_km": 42.25,
+     "assets_burned": 0
+    }
+   },
+   {
+    "seed": 10,
+    "baseline": {
+     "burned_ha": 305,
+     "contained": true,
+     "contain_steps": 70,
+     "charges_used": 43,
+     "travel_km": 124.33,
+     "assets_burned": 0
+    },
+    "optimised": {
+     "burned_ha": 75,
+     "contained": true,
+     "contain_steps": 26,
+     "charges_used": 16,
+     "travel_km": 44.53,
+     "assets_burned": 0
+    }
+   },
+   {
+    "seed": 11,
+    "baseline": {
+     "burned_ha": 2206,
+     "contained": true,
+     "contain_steps": 122,
+     "charges_used": 102,
+     "travel_km": 213.34,
+     "assets_burned": 2
+    },
+    "optimised": {
+     "burned_ha": 587,
+     "contained": true,
+     "contain_steps": 66,
+     "charges_used": 56,
+     "travel_km": 118.88,
+     "assets_burned": 1
+    }
+   },
+   {
+    "seed": 12,
+    "baseline": {
+     "burned_ha": 532,
+     "contained": true,
+     "contain_steps": 83,
+     "charges_used": 51,
+     "travel_km": 162.43,
+     "assets_burned": 2
+    },
+    "optimised": {
+     "burned_ha": 121,
+     "contained": true,
+     "contain_steps": 28,
+     "charges_used": 18,
+     "travel_km": 56.02,
+     "assets_burned": 0
+    }
+   },
+   {
+    "seed": 13,
+    "baseline": {
+     "burned_ha": 103,
+     "contained": true,
+     "contain_steps": 31,
+     "charges_used": 15,
+     "travel_km": 62.44,
+     "assets_burned": 4
+    },
+    "optimised": {
+     "burned_ha": 76,
+     "contained": true,
+     "contain_steps": 24,
+     "charges_used": 10,
+     "travel_km": 51.16,
+     "assets_burned": 3
+    }
+   },
+   {
+    "seed": 14,
+    "baseline": {
+     "burned_ha": 242,
+     "contained": true,
+     "contain_steps": 32,
+     "charges_used": 17,
+     "travel_km": 66.14,
+     "assets_burned": 0
+    },
+    "optimised": {
+     "burned_ha": 215,
+     "contained": true,
+     "contain_steps": 24,
+     "charges_used": 18,
+     "travel_km": 46.66,
+     "assets_burned": 0
+    }
+   },
+   {
+    "seed": 15,
+    "baseline": {
+     "burned_ha": 2080,
+     "contained": true,
+     "contain_steps": 115,
+     "charges_used": 90,
+     "travel_km": 211.16,
+     "assets_burned": 8
+    },
+    "optimised": {
+     "burned_ha": 214,
+     "contained": true,
+     "contain_steps": 30,
+     "charges_used": 26,
+     "travel_km": 53.74,
+     "assets_burned": 0
+    }
+   },
+   {
+    "seed": 16,
+    "baseline": {
+     "burned_ha": 1194,
+     "contained": true,
+     "contain_steps": 68,
+     "charges_used": 51,
+     "travel_km": 126.88,
+     "assets_burned": 6
+    },
+    "optimised": {
+     "burned_ha": 1987,
+     "contained": true,
+     "contain_steps": 123,
+     "charges_used": 109,
+     "travel_km": 227.63,
+     "assets_burned": 12
+    }
+   },
+   {
+    "seed": 17,
+    "baseline": {
+     "burned_ha": 168,
+     "contained": true,
+     "contain_steps": 33,
+     "charges_used": 29,
+     "travel_km": 57.18,
+     "assets_burned": 0
+    },
+    "optimised": {
+     "burned_ha": 84,
+     "contained": true,
+     "contain_steps": 19,
+     "charges_used": 18,
+     "travel_km": 30.89,
+     "assets_burned": 0
+    }
+   },
+   {
+    "seed": 18,
+    "baseline": {
+     "burned_ha": 880,
+     "contained": true,
+     "contain_steps": 78,
+     "charges_used": 68,
+     "travel_km": 149.36,
+     "assets_burned": 3
+    },
+    "optimised": {
+     "burned_ha": 63,
+     "contained": true,
+     "contain_steps": 16,
+     "charges_used": 21,
+     "travel_km": 22.49,
+     "assets_burned": 0
+    }
+   },
+   {
+    "seed": 19,
+    "baseline": {
+     "burned_ha": 841,
+     "contained": true,
+     "contain_steps": 73,
+     "charges_used": 44,
+     "travel_km": 141.09,
+     "assets_burned": 0
+    },
+    "optimised": {
+     "burned_ha": 392,
+     "contained": true,
+     "contain_steps": 54,
+     "charges_used": 33,
+     "travel_km": 103.65,
+     "assets_burned": 0
+    }
+   }
+  ]
+ },
+ "stress": {
+  "burned_ha": {
+   "baseline": 1742.65,
+   "baseline_sd": 1038.35,
+   "optimised": 418.8,
+   "optimised_sd": 664.1,
+   "improvement_pct": 76.0,
+   "diff_ci95": [
+    809.86,
+    1837.84
+   ],
+   "wilcoxon_p": 0.0
+  },
+  "contain_steps": {
+   "baseline": 100.05,
+   "baseline_sd": 40.45,
+   "optimised": 40.9,
+   "optimised_sd": 29.86,
+   "improvement_pct": 59.1,
+   "diff_ci95": [
+    37.5,
+    80.8
+   ],
+   "wilcoxon_p": 0.0003
+  },
+  "charges_used": {
+   "baseline": 84.55,
+   "baseline_sd": 42.1,
+   "optimised": 31.0,
+   "optimised_sd": 28.45,
+   "improvement_pct": 63.3,
+   "diff_ci95": [
+    30.42,
+    76.68
+   ],
+   "wilcoxon_p": 0.0002
+  },
+  "travel_km": {
+   "baseline": 176.66,
+   "baseline_sd": 67.3,
+   "optimised": 76.78,
+   "optimised_sd": 56.57,
+   "improvement_pct": 56.5,
+   "diff_ci95": [
+    61.97,
+    137.79
+   ],
+   "wilcoxon_p": 0.0001
+  },
+  "assets_burned": {
+   "baseline": 9.25,
+   "baseline_sd": 6.22,
+   "optimised": 1.85,
+   "optimised_sd": 5.02,
+   "improvement_pct": 80.0,
+   "diff_ci95": [
+    4.16,
+    10.64
+   ],
+   "wilcoxon_p": 0.001
+  },
+  "containment_rate": {
+   "baseline": 0.9,
+   "optimised": 1.0
+  },
+  "win_rate_burned": 0.95,
+  "ablation_assign_only": {
+   "burned_ha": 1736.3,
+   "contain_steps": 86.5,
+   "containment_rate": 0.9
+  },
+  "seeds": 20,
+  "per_seed": [
+   {
+    "seed": 0,
+    "baseline": {
+     "burned_ha": 1261,
+     "contained": true,
+     "contain_steps": 73,
+     "charges_used": 50,
+     "travel_km": 127.68,
+     "assets_burned": 4
+    },
+    "optimised": {
+     "burned_ha": 232,
+     "contained": true,
+     "contain_steps": 39,
+     "charges_used": 25,
+     "travel_km": 71.21,
+     "assets_burned": 0
+    }
+   },
+   {
+    "seed": 1,
+    "baseline": {
+     "burned_ha": 3100,
+     "contained": true,
+     "contain_steps": 132,
+     "charges_used": 124,
+     "travel_km": 235.49,
+     "assets_burned": 16
+    },
+    "optimised": {
+     "burned_ha": 315,
+     "contained": true,
+     "contain_steps": 48,
+     "charges_used": 29,
+     "travel_km": 93.12,
+     "assets_burned": 0
+    }
+   },
+   {
+    "seed": 2,
+    "baseline": {
+     "burned_ha": 913,
+     "contained": true,
+     "contain_steps": 66,
+     "charges_used": 42,
+     "travel_km": 119.08,
+     "assets_burned": 1
+    },
+    "optimised": {
+     "burned_ha": 314,
+     "contained": true,
+     "contain_steps": 35,
+     "charges_used": 23,
+     "travel_km": 68.2,
+     "assets_burned": 0
+    }
+   },
+   {
+    "seed": 3,
+    "baseline": {
+     "burned_ha": 2540,
+     "contained": false,
+     "contain_steps": 144,
+     "charges_used": 135,
+     "travel_km": 267.07,
+     "assets_burned": 16
+    },
+    "optimised": {
+     "burned_ha": 174,
+     "contained": true,
+     "contain_steps": 29,
+     "charges_used": 24,
+     "travel_km": 58.75,
+     "assets_burned": 0
+    }
+   },
+   {
+    "seed": 4,
+    "baseline": {
+     "burned_ha": 3098,
+     "contained": true,
+     "contain_steps": 142,
+     "charges_used": 139,
+     "travel_km": 235.39,
+     "assets_burned": 10
+    },
+    "optimised": {
+     "burned_ha": 96,
+     "contained": true,
+     "contain_steps": 27,
+     "charges_used": 16,
+     "travel_km": 47.84,
+     "assets_burned": 0
+    }
+   },
+   {
+    "seed": 5,
+    "baseline": {
+     "burned_ha": 3190,
+     "contained": true,
+     "contain_steps": 128,
+     "charges_used": 112,
+     "travel_km": 216.01,
+     "assets_burned": 23
+    },
+    "optimised": {
+     "burned_ha": 2199,
+     "contained": true,
+     "contain_steps": 140,
+     "charges_used": 121,
+     "travel_km": 264.33,
+     "assets_burned": 9
+    }
+   },
+   {
+    "seed": 6,
+    "baseline": {
+     "burned_ha": 393,
+     "contained": true,
+     "contain_steps": 56,
+     "charges_used": 37,
+     "travel_km": 114.62,
+     "assets_burned": 2
+    },
+    "optimised": {
+     "burned_ha": 245,
+     "contained": true,
+     "contain_steps": 28,
+     "charges_used": 24,
+     "travel_km": 53.62,
+     "assets_burned": 0
+    }
+   },
+   {
+    "seed": 7,
+    "baseline": {
+     "burned_ha": 1988,
+     "contained": true,
+     "contain_steps": 123,
+     "charges_used": 94,
+     "travel_km": 229.1,
+     "assets_burned": 10
+    },
+    "optimised": {
+     "burned_ha": 165,
+     "contained": true,
+     "contain_steps": 27,
+     "charges_used": 18,
+     "travel_km": 48.26,
+     "assets_burned": 0
+    }
+   },
+   {
+    "seed": 8,
+    "baseline": {
+     "burned_ha": 2094,
+     "contained": true,
+     "contain_steps": 127,
+     "charges_used": 105,
+     "travel_km": 234.93,
+     "assets_burned": 10
+    },
+    "optimised": {
+     "burned_ha": 242,
+     "contained": true,
+     "contain_steps": 43,
+     "charges_used": 21,
+     "travel_km": 87.52,
+     "assets_burned": 0
+    }
+   },
+   {
+    "seed": 9,
+    "baseline": {
+     "burned_ha": 1165,
+     "contained": true,
+     "contain_steps": 135,
+     "charges_used": 133,
+     "travel_km": 219.1,
+     "assets_burned": 10
+    },
+    "optimised": {
+     "burned_ha": 93,
+     "contained": true,
+     "contain_steps": 23,
+     "charges_used": 8,
+     "travel_km": 42.25,
+     "assets_burned": 0
+    }
+   },
+   {
+    "seed": 10,
+    "baseline": {
+     "burned_ha": 2970,
+     "contained": false,
+     "contain_steps": 144,
+     "charges_used": 123,
+     "travel_km": 235.12,
+     "assets_burned": 17
+    },
+    "optimised": {
+     "burned_ha": 75,
+     "contained": true,
+     "contain_steps": 26,
+     "charges_used": 16,
+     "travel_km": 44.53,
+     "assets_burned": 0
+    }
+   },
+   {
+    "seed": 11,
+    "baseline": {
+     "burned_ha": 2440,
+     "contained": true,
+     "contain_steps": 105,
+     "charges_used": 81,
+     "travel_km": 183.51,
+     "assets_burned": 11
+    },
+    "optimised": {
+     "burned_ha": 668,
+     "contained": true,
+     "contain_steps": 64,
+     "charges_used": 55,
+     "travel_km": 116.33,
+     "assets_burned": 4
+    }
+   },
+   {
+    "seed": 12,
+    "baseline": {
+     "burned_ha": 1129,
+     "contained": true,
+     "contain_steps": 73,
+     "charges_used": 59,
+     "travel_km": 133.86,
+     "assets_burned": 10
+    },
+    "optimised": {
+     "burned_ha": 120,
+     "contained": true,
+     "contain_steps": 28,
+     "charges_used": 19,
+     "travel_km": 55.81,
+     "assets_burned": 0
+    }
+   },
+   {
+    "seed": 13,
+    "baseline": {
+     "burned_ha": 107,
+     "contained": true,
+     "contain_steps": 31,
+     "charges_used": 15,
+     "travel_km": 62.55,
+     "assets_burned": 4
+    },
+    "optimised": {
+     "burned_ha": 76,
+     "contained": true,
+     "contain_steps": 24,
+     "charges_used": 10,
+     "travel_km": 51.16,
+     "assets_burned": 3
+    }
+   },
+   {
+    "seed": 14,
+    "baseline": {
+     "burned_ha": 243,
+     "contained": true,
+     "contain_steps": 32,
+     "charges_used": 17,
+     "travel_km": 66.14,
+     "assets_burned": 0
+    },
+    "optimised": {
+     "burned_ha": 215,
+     "contained": true,
+     "contain_steps": 24,
+     "charges_used": 18,
+     "travel_km": 46.66,
+     "assets_burned": 0
+    }
+   },
+   {
+    "seed": 15,
+    "baseline": {
+     "burned_ha": 2624,
+     "contained": true,
+     "contain_steps": 111,
+     "charges_used": 104,
+     "travel_km": 191.02,
+     "assets_burned": 8
+    },
+    "optimised": {
+     "burned_ha": 216,
+     "contained": true,
+     "contain_steps": 35,
+     "charges_used": 29,
+     "travel_km": 63.22,
+     "assets_burned": 0
+    }
+   },
+   {
+    "seed": 16,
+    "baseline": {
+     "burned_ha": 1524,
+     "contained": true,
+     "contain_steps": 82,
+     "charges_used": 59,
+     "travel_km": 150.48,
+     "assets_burned": 11
+    },
+    "optimised": {
+     "burned_ha": 2430,
+     "contained": true,
+     "contain_steps": 99,
+     "charges_used": 96,
+     "travel_km": 184.11,
+     "assets_burned": 21
+    }
+   },
+   {
+    "seed": 17,
+    "baseline": {
+     "burned_ha": 168,
+     "contained": true,
+     "contain_steps": 32,
+     "charges_used": 29,
+     "travel_km": 54.41,
+     "assets_burned": 0
+    },
+    "optimised": {
+     "burned_ha": 84,
+     "contained": true,
+     "contain_steps": 19,
+     "charges_used": 18,
+     "travel_km": 30.89,
+     "assets_burned": 0
+    }
+   },
+   {
+    "seed": 18,
+    "baseline": {
+     "burned_ha": 1698,
+     "contained": true,
+     "contain_steps": 130,
+     "charges_used": 112,
+     "travel_km": 221.54,
+     "assets_burned": 7
+    },
+    "optimised": {
+     "burned_ha": 63,
+     "contained": true,
+     "contain_steps": 16,
+     "charges_used": 21,
+     "travel_km": 22.49,
+     "assets_burned": 0
+    }
+   },
+   {
+    "seed": 19,
+    "baseline": {
+     "burned_ha": 2208,
+     "contained": true,
+     "contain_steps": 135,
+     "charges_used": 121,
+     "travel_km": 236.12,
+     "assets_burned": 15
+    },
+    "optimised": {
+     "burned_ha": 354,
+     "contained": true,
+     "contain_steps": 44,
+     "charges_used": 29,
+     "travel_km": 85.32,
+     "assets_burned": 0
+    }
+   }
+  ]
+ }
+}

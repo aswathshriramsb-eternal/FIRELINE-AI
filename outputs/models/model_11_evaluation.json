@@ -1,0 +1,29 @@
+{
+  "model_id": "MODEL_11_EXPLAINABLE_AI_UNCERTAINTY",
+  "evaluated_at_utc": "2026-12-19T16:51:53.554165+00:00",
+  "calibration_summary": {
+    "logistic_regression": {
+      "brier_score": 0.1131,
+      "pr_auc": 0.1815,
+      "roc_auc": 0.6249
+    },
+    "random_forest": {
+      "brier_score": 0.1113,
+      "pr_auc": 0.2117,
+      "roc_auc": 0.6443
+    },
+    "hist_gradient_boosting": {
+      "brier_score": 0.1128,
+      "pr_auc": 0.2063,
+      "roc_auc": 0.6255
+    },
+    "heuristic_baseline": {
+      "brier_score": 0.1973,
+      "pr_auc": 0.2018,
+      "roc_auc": 0.6078
+    }
+  },
+  "local_cell_disagreement": 0.0051,
+  "missing_data_warning_count": 5,
+  "explanation_consistency": "PASS"
+}

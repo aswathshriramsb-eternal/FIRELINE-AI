@@ -1,0 +1,98 @@
+{
+  "stage": "Stage 3: Predictive AI & Wildfire Risk Intelligence",
+  "ignition_cv_report": {},
+  "spread_hindcast_report": {
+    "scenario_id": "nominal",
+    "initial_step": 4,
+    "ignitions": [
+      [
+        18,
+        22
+      ],
+      [
+        34,
+        44
+      ],
+      [
+        48,
+        24
+      ]
+    ],
+    "rollouts_per_horizon": 8,
+    "horizons": {
+      "3_steps_30min": {
+        "horizon_steps": 3,
+        "horizon_min": 30,
+        "num_rollouts": 8,
+        "actual_new_burned_cells": 1,
+        "predicted_new_burned_cells_p50": 0,
+        "tp": 0,
+        "fp": 0,
+        "fn": 1,
+        "brier_score": 0.0003,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1_score": 0.0,
+        "iou_csi": 0.0,
+        "arrival_mae_steps": null,
+        "arrival_mae_min": null,
+        "note": "Hindcast compares persistence-weather Monte Carlo forecast vs independent evolving-weather simulation."
+      },
+      "6_steps_60min": {
+        "horizon_steps": 6,
+        "horizon_min": 60,
+        "num_rollouts": 8,
+        "actual_new_burned_cells": 1,
+        "predicted_new_burned_cells_p50": 0,
+        "tp": 0,
+        "fp": 0,
+        "fn": 1,
+        "brier_score": 0.0003,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1_score": 0.0,
+        "iou_csi": 0.0,
+        "arrival_mae_steps": null,
+        "arrival_mae_min": null,
+        "note": "Hindcast compares persistence-weather Monte Carlo forecast vs independent evolving-weather simulation."
+      },
+      "12_steps_120min": {
+        "horizon_steps": 12,
+        "horizon_min": 120,
+        "num_rollouts": 8,
+        "actual_new_burned_cells": 1,
+        "predicted_new_burned_cells_p50": 0,
+        "tp": 0,
+        "fp": 0,
+        "fn": 1,
+        "brier_score": 0.0003,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1_score": 0.0,
+        "iou_csi": 0.0,
+        "arrival_mae_steps": null,
+        "arrival_mae_min": null,
+        "note": "Hindcast compares persistence-weather Monte Carlo forecast vs independent evolving-weather simulation."
+      },
+      "18_steps_180min": {
+        "horizon_steps": 18,
+        "horizon_min": 180,
+        "num_rollouts": 8,
+        "actual_new_burned_cells": 1,
+        "predicted_new_burned_cells_p50": 0,
+        "tp": 0,
+        "fp": 0,
+        "fn": 1,
+        "brier_score": 0.0003,
+        "precision": 0.0,
+        "recall": 0.0,
+        "f1_score": 0.0,
+        "iou_csi": 0.0,
+        "arrival_mae_steps": null,
+        "arrival_mae_min": null,
+        "note": "Hindcast compares persistence-weather Monte Carlo forecast vs independent evolving-weather simulation."
+      }
+    }
+  },
+  "vulnerable_assets_note": "Demonstration asset layers (settlements, depot, roads, dense protected forest)."
+}

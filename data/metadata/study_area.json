@@ -1,0 +1,31 @@
+{
+  "name": "Ooty\u2013Coonoor Forest & Ghat Corridor",
+  "region": "Nilgiris District, Tamil Nadu, India",
+  "rationale": "Positioned along the Ooty\u2013Coonoor corridor in the Nilgiris, capturing steep ghat/ridge relief (Doddabetta/Ketti slopes), mixed shola/montane forest, grassland/shrubland, tea/cropland edges, and built-up settlements inside a single 6.4 km x 6.4 km (64x64, 100 m cell) metric grid.",
+  "crs_metric": "EPSG:32643",
+  "crs_geo": "EPSG:4326",
+  "grid_size": 64,
+  "cell_size_m": 100.0,
+  "total_cells": 4096,
+  "area_km": [
+    6.4,
+    6.4
+  ],
+  "area_km2": 40.96,
+  "center_latlon": [
+    11.382,
+    76.742
+  ],
+  "utm_bounds": {
+    "west": 686900.0,
+    "east": 693300.0,
+    "south": 1255600.0,
+    "north": 1262000.0
+  },
+  "wgs84_bounds": {
+    "west_lon": 76.712687,
+    "east_lon": 76.771673,
+    "south_lat": 11.353004,
+    "north_lat": 11.411204
+  }
+}

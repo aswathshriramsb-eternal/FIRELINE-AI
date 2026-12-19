@@ -1,0 +1,40 @@
+{
+  "model_id": "MODEL_06_VEGETATION_FUEL_CONDITION",
+  "cool_humid_summary": {
+    "mean_vegetation_condition": 0.713,
+    "mean_fuel_availability": 0.572,
+    "mean_fuel_dryness": 0.359,
+    "high_dryness_cells_gt_0_6": 0,
+    "mean_uncertainty": 0.414,
+    "fuel_class_counts": {
+      "non_flammable": 1,
+      "light_grass_crop": 983,
+      "shrub_fuel": 0,
+      "mixed_forest_fuel": 753,
+      "dense_timber_litter": 1922,
+      "urban_interface_fuel": 437
+    }
+  },
+  "hot_dry_summary": {
+    "mean_vegetation_condition": 0.713,
+    "mean_fuel_availability": 0.572,
+    "mean_fuel_dryness": 0.558,
+    "high_dryness_cells_gt_0_6": 581,
+    "mean_uncertainty": 0.414,
+    "fuel_class_counts": {
+      "non_flammable": 1,
+      "light_grass_crop": 983,
+      "shrub_fuel": 0,
+      "mixed_forest_fuel": 753,
+      "dense_timber_litter": 1922,
+      "urban_interface_fuel": 437
+    }
+  },
+  "sentinel2_status": {
+    "local_scene_present": false,
+    "cloud_masked_pct": 100.0,
+    "mean_ndvi": null,
+    "mean_ndmi": null
+  },
+  "disclaimer": "NDVI/NDMI and VPD are relative dryness indicators, not direct measurements of combustible fuel moisture."
+}

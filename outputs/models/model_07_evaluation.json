@@ -1,0 +1,23 @@
+{
+  "model_id": "MODEL_07_SMOKE_DISPERSION",
+  "evaluated_at_utc": "2026-12-19T16:51:52.348809+00:00",
+  "east_30min": {
+    "exposed_area_ha": 408.0,
+    "advection_baseline_area_ha": 387.0,
+    "stability_proxy": "D_neutral_proxy"
+  },
+  "east_60min": {
+    "exposed_area_ha": 443.0,
+    "advection_baseline_area_ha": 387.0
+  },
+  "north_30min": {
+    "exposed_area_ha": 213.0,
+    "direction_deg": 0.0
+  },
+  "missing_atmospheric_inputs": [
+    "Planetary Boundary Layer Height (PBLH)",
+    "Upper-air vertical wind shear / radiosonde profiles",
+    "Pasquill-Gifford solar insolation & cloud cover",
+    "Species-specific PM2.5 emission factors & ground AQI monitoring stations"
+  ]
+}

@@ -1,0 +1,12 @@
+{
+  "model_id": "MODEL_08_DETECTION_VERIFICATION",
+  "evaluated_at_utc": "2026-12-19T16:51:52.455041+00:00",
+  "raw_ingested_after_dedup": 4,
+  "clustered_incidents": 3,
+  "statuses": {
+    "INC-11383_76743": "CORROBORATED_DETECTION",
+    "INC-11450_76620": "UNVERIFIED",
+    "INC-11353_76796": "POTENTIAL_DETECTION"
+  },
+  "auto_confirmed_count": 0
+}

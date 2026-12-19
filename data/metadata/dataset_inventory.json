@@ -1,0 +1,132 @@
+{
+  "generated_at_utc": "2026-12-19T16:36:27.858595+00:00",
+  "study_area": "Ooty\u2013Coonoor Forest & Ghat Corridor",
+  "region": "Nilgiris District, Tamil Nadu, India",
+  "datasets": [
+    {
+      "name": "Copernicus DEM GLO-30 (DSM)",
+      "source": "ESA / Airbus via AWS Open Data (Copernicus DEM mirror)",
+      "url": "https://copernicus-dem-30m.s3.amazonaws.com/Copernicus_DSM_COG_10_N11_00_E076_00_DEM/Copernicus_DSM_COG_10_N11_00_E076_00_DEM.tif",
+      "format": "Cloud-Optimized GeoTIFF (clipped locally)",
+      "resolution": "1 arc-second (~30 m)",
+      "observation_period": "2011\u20132015 (TanDEM-X / WorldDEM baseline, Release 2023)",
+      "crs": "EPSG:4326 (reprojected to EPSG:32643)",
+      "coverage": "N11\u00b0 E076\u00b0 tile clipped to Ooty\u2013Coonoor 6.4\u00d76.4 km + margin",
+      "license": "Copernicus DEM Licence (free, open, attribution required)",
+      "download_status": "cached_local",
+      "local_info": {
+        "status": "cached_local",
+        "path": "data/raw/nilgiris/copernicus_dem_glo30_ooty_coonoor.tif",
+        "size_bytes": 340484,
+        "shape": [
+          318,
+          320
+        ],
+        "crs": "EPSG:4326",
+        "res": [
+          0.000278,
+          0.000278
+        ]
+      },
+      "intended_use": "Real 3D terrain mesh, elevation, slope, aspect, TPI, wind exposure"
+    },
+    {
+      "name": "ESA WorldCover 2021 v200",
+      "source": "European Space Agency via AWS Open Data",
+      "url": "https://esa-worldcover.s3.eu-central-1.amazonaws.com/v200/2021/map/ESA_WorldCover_10m_2021_v200_N09E075_Map.tif",
+      "format": "Cloud-Optimized GeoTIFF (clipped locally)",
+      "resolution": "10 m",
+      "observation_period": "2021 annual composite",
+      "crs": "EPSG:4326 (aggregated to EPSG:32643 100 m cells)",
+      "coverage": "N09\u00b0 E075\u00b0 3\u00d73\u00b0 tile clipped to Ooty\u2013Coonoor 6.4\u00d76.4 km + margin",
+      "license": "CC BY 4.0",
+      "download_status": "cached_local",
+      "local_info": {
+        "status": "cached_local",
+        "path": "data/raw/nilgiris/esa_worldcover_10m_2021_ooty_coonoor.tif",
+        "size_bytes": 116950,
+        "shape": [
+          1058,
+          1068
+        ],
+        "crs": "EPSG:4326",
+        "res": [
+          8.3e-05,
+          8.3e-05
+        ]
+      },
+      "intended_use": "Land cover, fractional vegetation density, built-up assets, documented fuel-load proxy"
+    },
+    {
+      "name": "Open-Meteo Hourly Weather (Ooty\u2013Coonoor)",
+      "source": "Open-Meteo (ECMWF / GFS NWP blend)",
+      "url": "https://api.open-meteo.com/v1/forecast?latitude=11.3820&longitude=76.7420&hourly=temperature_2m,relative_humidity_2m,wind_speed_10m,wind_direction_10m&wind_speed_unit=ms&forecast_days=2&timezone=Asia%2FKolkata",
+      "format": "JSON (hourly, interpolated to 10-min simulation steps)",
+      "resolution": "Point forecast / NWP ~9\u201311 km grid at 11.382\u00b0N, 76.742\u00b0E",
+      "observation_period": "48-hour operational window from acquisition date",
+      "crs": "EPSG:4326",
+      "coverage": "Ooty\u2013Coonoor study area center",
+      "license": "CC BY 4.0 (Open-Meteo free non-commercial API)",
+      "download_status": "cached_local",
+      "local_info": {
+        "status": "cached_local",
+        "path": "data/raw/nilgiris/open_meteo_ooty_coonoor.json",
+        "size_bytes": 2135,
+        "url": "https://api.open-meteo.com/v1/forecast?latitude=11.3820&longitude=76.7420&hourly=temperature_2m,relative_humidity_2m,wind_speed_10m,wind_direction_10m&wind_speed_unit=ms&forecast_days=2&timezone=Asia%2FKolkata"
+      },
+      "intended_use": "Real ambient temperature, relative humidity, wind speed & wind direction"
+    },
+    {
+      "name": "USGS EarthExplorer (SRTM / Landsat)",
+      "source": "USGS",
+      "url": "https://earthexplorer.usgs.gov/",
+      "format": "GeoTIFF",
+      "resolution": "30 m",
+      "observation_period": "Archive / ongoing",
+      "crs": "EPSG:4326",
+      "coverage": "Global",
+      "download_status": "not_downloaded_auth_required",
+      "note": "Requires free USGS Earthdata account; Copernicus DEM GLO-30 (30 m) already provides equal/newer open coverage.",
+      "intended_use": "Alternative DEM / multispectral validation reference"
+    },
+    {
+      "name": "Copernicus Data Space Ecosystem (Sentinel-2)",
+      "source": "ESA CDSE",
+      "url": "https://dataspace.copernicus.eu/",
+      "format": "SAFE / GeoTIFF",
+      "resolution": "10\u201320 m",
+      "observation_period": "Ongoing",
+      "crs": "UTM 43N",
+      "coverage": "Global",
+      "download_status": "not_downloaded_auth_required",
+      "note": "Requires free CDSE registration & OAuth token for NDVI/NDMI live scenes.",
+      "intended_use": "Future live NDVI / NDMI vegetation moisture upgrade"
+    },
+    {
+      "name": "NASA FIRMS Active Fire / Historical Archive",
+      "source": "NASA EOSDIS",
+      "url": "https://firms.modaps.eosdis.nasa.gov/",
+      "format": "CSV / GeoJSON",
+      "resolution": "375 m (VIIRS) / 1 km (MODIS)",
+      "observation_period": "2000\u2013present",
+      "crs": "EPSG:4326",
+      "coverage": "Global",
+      "download_status": "not_downloaded_api_key_required",
+      "note": "Requires free FIRMS MAP_KEY registration to download historical fire detections for Nilgiris.",
+      "intended_use": "Real historical wildfire ignition labels for retraining ML ignition model"
+    },
+    {
+      "name": "Tamil Nadu Forest Fire Control Centre & TN Forest Dept",
+      "source": "Government of Tamil Nadu",
+      "url": "https://tnforestfire.com/",
+      "format": "Web portal / reports",
+      "resolution": "Beat / division / district level",
+      "observation_period": "Seasonal",
+      "crs": "N/A",
+      "coverage": "Tamil Nadu (incl. Nilgiris)",
+      "download_status": "reference_portal_manual_access",
+      "note": "No open unauthenticated bulk GeoJSON/CSV API; reference portal (also https://www.forests.tn.gov.in/).",
+      "intended_use": "Regional wildfire reference statistics & fire-season context"
+    }
+  ]
+}

@@ -1,0 +1,42 @@
+{
+  "scenario_id": "ooty_coonoor_dry_afternoon_demo",
+  "title": "Ooty–Coonoor Corridor — Dry Afternoon Wind-Shift Demonstration",
+  "disclaimer": "DEMONSTRATION SCENARIO ONLY — Uses real Copernicus DEM GLO-30 and ESA WorldCover 2021 for terrain/land cover, with user-configured dry afternoon weather overrides to demonstrate wildfire spread and autonomous containment. Not a real historical wildfire event.",
+  "geography": {
+    "dataset_id": "nilgiris",
+    "region": "Ooty–Coonoor Forest & Ghat Corridor, Nilgiris District, Tamil Nadu, India",
+    "center_lat": 11.3820,
+    "center_lon": 76.7420,
+    "crs_metric": "EPSG:32643",
+    "crs_geo": "EPSG:4326",
+    "grid_size": 64,
+    "cell_size_m": 100,
+    "area_km2": 40.96
+  },
+  "simulation": {
+    "seed": 7,
+    "base_scenario_id": "wind_shift",
+    "step_minutes": 10,
+    "max_steps": 144,
+    "ignitions": [
+      [18, 22],
+      [34, 44],
+      [48, 24]
+    ]
+  },
+  "weather_overrides": {
+    "wind_speed_ms": 9.5,
+    "wind_to_deg": 65.0,
+    "temp_c": 33.0,
+    "humidity_pct": 24.0,
+    "moisture_offset_pct": -6.0
+  },
+  "fleet": [
+    "engine",
+    "engine",
+    "engine",
+    "crew",
+    "crew",
+    "heli"
+  ]
+}

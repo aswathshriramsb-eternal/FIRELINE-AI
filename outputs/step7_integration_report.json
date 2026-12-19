@@ -1,0 +1,24 @@
+{
+  "stage": "Step 7: FIRELINE AI Integration with Nilgiris Digital Twin",
+  "status": "PASS",
+  "checks_passed": 13,
+  "nilgiris_step6_sample": {
+    "burned_ha": 5.0,
+    "burning_cells": 5,
+    "unburned_cells": 4091,
+    "charges_used": 0,
+    "completed_assignments": 0,
+    "unit_0": {
+      "name": "Engine-1",
+      "status": "travelling",
+      "lat": 11.364556312561035,
+      "lon": 76.72879028320312
+    }
+  },
+  "compare_seed7_nilgiris": {
+    "baseline_burned_ha": 5.0,
+    "baseline_contain_steps": 15,
+    "optimised_burned_ha": 5.0,
+    "optimised_contain_steps": 16
+  }
+}
