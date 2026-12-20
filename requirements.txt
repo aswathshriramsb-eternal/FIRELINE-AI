@@ -17,6 +17,7 @@ joblib>=1.4.0
 rasterio>=1.4.0
 pyproj>=3.6.0
 shapely>=2.0.0
+pillow>=10.0.0
 
 pytest>=8.0.0
 # Optional PostgreSQL driver if migrating SQLite alert history to Neon/Supabase:
