@@ -29,6 +29,7 @@ import {
   Server,
   ShieldAlert,
   Sliders,
+  Smartphone,
   StepForward,
   Thermometer,
   Trees,
@@ -42,6 +43,7 @@ import { GeographicControls } from './components/GeographicControls'
 import { OverviewView } from './components/OverviewView'
 import { SceneErrorBoundary } from './components/SceneErrorBoundary'
 import { NexusConfirmModal, NexusMetricStrip } from './components/ui/NexusUI'
+import { useVirtualPhone } from './context/VirtualPhoneContext'
 import type { SelectedAreaInfo } from './components/twin3d/DistrictExplorer3D'
 import type { AIIntelligenceSubView } from './components/AIIntelligenceHub'
 
@@ -51,6 +53,9 @@ const AIIntelligenceHub = lazy(() =>
 const AnalyticsPanel = lazy(() => import('./components/AnalyticsPanel').then((m) => ({ default: m.AnalyticsPanel })))
 const CompareView = lazy(() => import('./components/CompareView').then((m) => ({ default: m.CompareView })))
 const DataSourcesView = lazy(() => import('./components/DataSourcesView').then((m) => ({ default: m.DataSourcesView })))
+const FirelineAlertWorkspace = lazy(() =>
+  import('./components/FirelineAlertWorkspace').then((m) => ({ default: m.FirelineAlertWorkspace })),
+)
 const IncidentsView = lazy(() => import('./components/IncidentsView').then((m) => ({ default: m.IncidentsView })))
 const SystemHealthView = lazy(() => import('./components/SystemHealthView').then((m) => ({ default: m.SystemHealthView })))
 const DistrictExplorer3D = lazy(() =>
@@ -89,6 +94,7 @@ type ActiveTab =
   | 'district'
   | 'ai'
   | 'incidents'
+  | 'alert'
   | 'analytics'
   | 'compare'
   | 'system'
@@ -160,6 +166,7 @@ export default function App() {
   const [notificationsOpen, setNotificationsOpen] = useState(false)
   const [cmdPaletteOpen, setCmdPaletteOpen] = useState(false)
   const [confirmClearSnapshotsOpen, setConfirmClearSnapshotsOpen] = useState(false)
+  const virtualPhone = useVirtualPhone()
   const [mapExpanded, setMapExpanded] = useState(false)
   const [historyFrames, setHistoryFrames] = useState<SimulationState[]>([])
   const [replayStep, setReplayStep] = useState<number | null>(null)
@@ -275,15 +282,16 @@ export default function App() {
     return () => window.removeEventListener('keydown', onKey)
   }, [playing, stepOnce])
 
-  // Record simulation state frames for Time Machine scrubbing
+  // Record simulation state frames for Time Machine scrubbing & feed Virtual Smartphone notifications
   useEffect(() => {
     if (!simState) return
+    virtualPhone.syncWithSimulation(simState, staticData)
     setHistoryFrames((prev) => {
       if (simState.step === 0) return [simState]
       if (prev.some((f) => f.step === simState.step)) return prev
       return [...prev.slice(-144), simState]
     })
-  }, [simState])
+  }, [simState, staticData, virtualPhone.syncWithSimulation])
 
   const handleReset = async (opts?: {
     scenario_id?: string
@@ -534,6 +542,7 @@ export default function App() {
     { id: 'district', label: 'Nilgiris Twin', icon: Globe2 },
     { id: 'ai', label: 'AI Intelligence', icon: BrainCircuit },
     { id: 'incidents', label: 'Incidents', icon: ShieldAlert },
+    { id: 'alert', label: 'FIRELINE ALERT', icon: Smartphone },
     { id: 'analytics', label: 'Analytics', icon: Activity },
     { id: 'compare', label: 'Compare', icon: BarChart3 },
     { id: 'system', label: 'System & Models', icon: Server },
@@ -751,18 +760,32 @@ export default function App() {
             >
               <Bell className="w-4 h-4" />
               <span className="absolute -top-1 -right-1 w-4 h-4 rounded-full bg-fire text-[#120902] text-[9px] font-bold flex items-center justify-center tabular-nums">
-                {systemNotifications.length}
+                {virtualPhone.unreadCount > 0 ? virtualPhone.unreadCount : systemNotifications.length}
               </span>
             </button>
             {notificationsOpen && (
               <div className="absolute right-0 mt-2 w-72 bg-panel border border-line rounded-lg shadow-xl p-3 space-y-2 z-50">
                 <div className="flex items-center justify-between text-xs font-semibold text-ink border-b border-line pb-1.5">
-                  <span>System Activity & Telemetry</span>
+                  <span>System Activity & Mobile Feed</span>
                   <button onClick={() => setNotificationsOpen(false)} className="text-[11px] text-muted hover:text-ink cursor-pointer">
                     Close
                   </button>
                 </div>
-                <div className="space-y-1.5">
+                <div className="space-y-1.5 max-h-60 overflow-y-auto">
+                  {virtualPhone.notifications.slice(0, 2).map((vn) => (
+                    <button
+                      key={vn.id}
+                      onClick={() => {
+                        virtualPhone.openNotification(vn.id)
+                        setNotificationsOpen(false)
+                        setTab('alert')
+                      }}
+                      className="w-full text-left bg-charcoal hover:bg-elevated border border-electric/35 rounded p-2 text-[11px] cursor-pointer"
+                    >
+                      <div className="font-semibold text-fire truncate">{vn.title}</div>
+                      <div className="text-muted text-[10px] mt-0.5 truncate">{vn.locationName} · {vn.severity}</div>
+                    </button>
+                  ))}
                   {systemNotifications.map((n) => (
                     <div key={n.id} className="bg-charcoal border border-line/70 rounded p-2 text-[11px]">
                       <div className={`font-semibold ${n.tone}`}>{n.title}</div>
@@ -770,6 +793,15 @@ export default function App() {
                     </div>
                   ))}
                 </div>
+                <button
+                  onClick={() => {
+                    setNotificationsOpen(false)
+                    setTab('alert')
+                  }}
+                  className="w-full py-1.5 rounded bg-electric hover:bg-[#4386C9] text-ink text-[11px] font-medium cursor-pointer"
+                >
+                  Open FIRELINE ALERT Virtual Phone ({virtualPhone.unreadCount} unread)
+                </button>
               </div>
             )}
           </div>
@@ -834,7 +866,16 @@ export default function App() {
                   }`}
                 >
                   <Icon className={`w-4 h-4 shrink-0 ${active ? 'text-agent' : 'text-muted'}`} />
-                  {!sidebarCollapsed && <span className="truncate">{label}</span>}
+                  {!sidebarCollapsed && (
+                    <span className="truncate flex-1 text-left flex items-center justify-between gap-1">
+                      <span>{label}</span>
+                      {id === 'alert' && virtualPhone.unreadCount > 0 && (
+                        <span className="px-1.5 py-0.2 rounded bg-fire text-[#120902] text-[9px] font-mono font-bold">
+                          {virtualPhone.unreadCount}
+                        </span>
+                      )}
+                    </span>
+                  )}
                 </button>
               )
             })}
@@ -1901,6 +1942,15 @@ export default function App() {
         <main className="flex-1 min-h-0 flex flex-col max-w-7xl w-full mx-auto">
           <Suspense fallback={<div className="p-8 text-center text-xs text-muted">Loading Incident Management...</div>}>
             <IncidentsView />
+          </Suspense>
+        </main>
+      ) : tab === 'alert' ? (
+        <main className="flex-1 min-h-0 flex flex-col">
+          <Suspense fallback={<div className="p-8 text-center text-xs text-muted">Loading FIRELINE ALERT Virtual Phone...</div>}>
+            <FirelineAlertWorkspace
+              onOpenSimulationTwin={() => setTab('grid')}
+              onOpenIncidents={() => setTab('incidents')}
+            />
           </Suspense>
         </main>
       ) : tab === 'system' ? (

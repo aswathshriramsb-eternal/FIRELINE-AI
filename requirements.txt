@@ -1,0 +1,23 @@
+# FIRELINE AI — Production & Simulation Backend Dependencies
+# Pinned minimum compatible versions verified on Python 3.12
+
+fastapi>=0.115.0
+uvicorn[standard]>=0.30.0
+pydantic>=2.7.0
+httpx>=0.27.0
+websockets>=12.0
+cryptography>=42.0.0
+
+numpy>=2.0.0
+scipy>=1.13.0
+pandas>=2.2.0
+scikit-learn>=1.5.0
+joblib>=1.4.0
+
+rasterio>=1.4.0
+pyproj>=3.6.0
+shapely>=2.0.0
+
+pytest>=8.0.0
+# Optional PostgreSQL driver if migrating SQLite alert history to Neon/Supabase:
+# psycopg[binary]>=3.2.0

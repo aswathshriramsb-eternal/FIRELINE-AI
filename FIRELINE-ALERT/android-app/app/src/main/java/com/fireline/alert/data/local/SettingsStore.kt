@@ -22,10 +22,34 @@ data class AppSettings(
     val demoMode: Boolean = true,
     val darkTheme: Boolean = true
 ) {
-    val httpBaseUrl: String get() = "http://${serverHost.trim()}:$serverPort/"
+    private val normalizedHost: String
+        get() = serverHost.trim().removeSuffix("/")
+
+    private val isHttpsTarget: Boolean
+        get() = normalizedHost.startsWith("https://", ignoreCase = true) || serverPort == 443
+
+    val httpBaseUrl: String
+        get() {
+            val h = normalizedHost
+            return when {
+                h.startsWith("http://", ignoreCase = true) || h.startsWith("https://", ignoreCase = true) -> "$h/"
+                serverPort == 443 -> "https://$h/"
+                serverPort == 80 -> "http://$h/"
+                else -> "http://$h:$serverPort/"
+            }
+        }
+
     fun wsUrl(since: String?): String {
         val path = if (audienceMode == "COMMUNITY") "/ws/community" else "/ws/operations"
-        val base = "ws://${serverHost.trim()}:$serverPort$path"
+        val h = normalizedHost
+        val origin = when {
+            h.startsWith("https://", ignoreCase = true) -> "wss://${h.removePrefix("https://")}"
+            h.startsWith("http://", ignoreCase = true) -> "ws://${h.removePrefix("http://")}"
+            isHttpsTarget -> "wss://$h"
+            serverPort == 80 -> "ws://$h"
+            else -> "ws://$h:$serverPort"
+        }
+        val base = "$origin$path"
         return if (since.isNullOrBlank()) base else "$base?since=${java.net.URLEncoder.encode(since, "UTF-8")}"
     }
 }

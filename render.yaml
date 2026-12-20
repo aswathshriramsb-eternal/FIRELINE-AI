@@ -1,0 +1,56 @@
+# Render Blueprint for FIRELINE AI + FIRELINE ALERT (Free Tier Template)
+# Note: Render Free web services share 750 hours/month per workspace, have 512 MB RAM,
+# spin down after 15 min idle, and discard local disk on spin-down/redeploy.
+services:
+  - type: web
+    name: fireline-ai-backend
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn backend.api.main:app --host 0.0.0.0 --port $PORT --proxy-headers --forwarded-allow-ips='*'
+    healthCheckPath: /api/health
+    envVars:
+      - key: CORS_ORIGINS
+        sync: false
+      - key: FIRELINE_ALERT_URL
+        sync: false
+      - key: FIRELINE_ALERT_PUBLIC_URL
+        sync: false
+      - key: NASA_FIRMS_MAP_KEY
+        sync: false
+      - key: CDSE_CLIENT_ID
+        sync: false
+      - key: CDSE_CLIENT_SECRET
+        sync: false
+      - key: CDSE_TOKEN_URL
+        value: https://identity.dataspace.copernicus.eu/auth/realms/CDSE/protocol/openid-connect/token
+      - key: CDSE_PROCESS_URL
+        value: https://sh.dataspace.copernicus.eu/api/v1/process
+      - key: FIRELINE_ALERT_API_KEY
+        sync: false
+      - key: FIRELINE_OPERATIONS_TOKEN
+        sync: false
+
+  - type: web
+    name: fireline-alert-hub
+    runtime: python
+    rootDir: FIRELINE-ALERT/backend
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT --proxy-headers --forwarded-allow-ips='*'
+    healthCheckPath: /health
+    envVars:
+      - key: CORS_ORIGINS
+        sync: false
+      - key: FIRELINE_ALERT_API_KEY
+        sync: false
+      - key: FIRELINE_OPERATIONS_TOKEN
+        sync: false
+      - key: FIRELINE_APPROVER_TOKEN
+        sync: false
+      - key: FIRELINE_DEVICE_REG_TOKEN
+        sync: false
+      - key: FIREBASE_SERVICE_ACCOUNT_JSON
+        sync: false
+      - key: FIRELINE_PUBLIC_WARNING_AUTHORISED
+        value: "false"

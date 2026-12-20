@@ -29,9 +29,17 @@ from backend.predictive.service import PredictiveAIService
 
 app = FastAPI(title="FIRELINE AI – Autonomous Wildfire Digital Twin", version="2.0.0")
 
+
+def _parse_cors_origins() -> list[str]:
+    raw = os.environ.get("CORS_ORIGINS", "*").strip()
+    if not raw or raw == "*":
+        return ["*"]
+    return [o.strip().rstrip("/") for o in raw.split(",") if o.strip()]
+
+
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["*"],
+    allow_origins=_parse_cors_origins(),
     allow_methods=["*"],
     allow_headers=["*"],
 )
@@ -169,7 +177,13 @@ def _to_overrides(p: OverridesPayload | None) -> WeatherOverrides | None:
 
 @app.get("/api/health")
 def health() -> dict[str, Any]:
-    return {"status": "ok", "grid_size": 64, "step_min": 10, "active_dataset": ACTIVE_DATASET}
+    return {
+        "status": "ok",
+        "service": "fireline-ai-backend",
+        "grid_size": 64,
+        "step_min": 10,
+        "active_dataset": ACTIVE_DATASET,
+    }
 
 
 @app.get("/api/datasets")
@@ -926,8 +940,10 @@ def api_notifications_status() -> dict[str, Any]:
                 hub_reachable = True
     except Exception:
         hub_reachable = False
+    public_hub_url = os.environ.get("FIRELINE_ALERT_PUBLIC_URL", "").strip().rstrip("/") or hub_url
     return {
         "hub_url": hub_url,
+        "public_hub_url": public_hub_url,
         "hub_reachable": hub_reachable,
         "hub_health": hub_health,
         "simulation_summary": summary,

@@ -13,8 +13,10 @@ from fastapi.middleware.cors import CORSMiddleware
 from app.database import (
     acknowledge_alert,
     deactivate_community_subscription,
+    export_db_snapshot,
     get_alert,
     get_incident,
+    import_db_snapshot,
     init_db,
     insert_alert_if_new,
     list_alerts,
@@ -119,9 +121,16 @@ app = FastAPI(
     lifespan=lifespan,
 )
 
+def _parse_alert_cors() -> list[str]:
+    raw = os.environ.get("CORS_ORIGINS", "*").strip()
+    if not raw or raw == "*":
+        return ["*"]
+    return [o.strip().rstrip("/") for o in raw.split(",") if o.strip()]
+
+
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=["*"],
+    allow_origins=_parse_alert_cors(),
     allow_methods=["*"],
     allow_headers=["*"],
 )
@@ -497,3 +506,19 @@ async def ws_community(websocket: WebSocket) -> None:
         hub.community.disconnect(websocket)
     except Exception:
         hub.community.disconnect(websocket)
+
+
+@app.get("/api/admin/backup")
+def backup_database(actor_role: str = Depends(verify_operations_access)) -> dict[str, Any]:
+    _ = actor_role
+    return export_db_snapshot()
+
+
+@app.post("/api/admin/restore")
+def restore_database(
+    snapshot: dict[str, Any],
+    actor_role: str = Depends(verify_operations_access),
+) -> dict[str, Any]:
+    _ = actor_role
+    restored = import_db_snapshot(snapshot)
+    return {"restored": restored, "timestamp": utc_now_iso()}

@@ -1,0 +1,7 @@
+# FIRELINE AI — Deployment Limitations (`DEPLOYMENT_LIMITATIONS.md`)
+
+1. **No Local Docker or Android SDK Installed:** `docker`, `gradle`, and `adb` are not present on this Windows host. `Dockerfile`, `docker-compose.yml`, and `FIRELINE_ALERT_RELEASE.apk` signing configuration were prepared and verified structurally, while image builds and `.apk` compilation were not executed locally.
+2. **No Remote Cloud Deployment Published Yet:** Per deployment policy, Vercel Hobby, Render Free, and Neon PostgreSQL services have not been created or published automatically without user approval.
+3. **Physical FCM Push Requires Firebase Credentials:** `FIREBASE_SERVICE_ACCOUNT_JSON` (backend) and `google-services.json` (Android APK) are currently unconfigured (`fcm_configured=False`), so physical background Android push delivery could not be tested on hardware; live WebSocket + Virtual Mobile Preview were verified instead.
+4. **Render Free Ephemeral Disk & Cold Starts:** Render Free web services spin down after `15 min` idle (`~60 s` wake time), share `750` hours/month per workspace, and wipe local SQLite files unless backed up via `/api/admin/backup` or migrated to Neon Free PostgreSQL.
+5. **Models 01 & 02 Validation Scope:** Inference is verified across all 12 modules, while Models 01 and 02 remain trained on synthetic transfer/trajectory labels until multi-year Nilgiris ignition scars are imported.

@@ -1,0 +1,43 @@
+services:
+  fireline-alert:
+    build:
+      context: ./FIRELINE-ALERT/backend
+      dockerfile: Dockerfile
+    ports:
+      - "8010:8010"
+    environment:
+      - PORT=8010
+      - FIRELINE_ALERT_DB=/data/fireline_alerts.db
+      - CORS_ORIGINS=${CORS_ORIGINS:-*}
+      - FIRELINE_ALERT_API_KEY=${FIRELINE_ALERT_API_KEY:-}
+      - FIRELINE_OPERATIONS_TOKEN=${FIRELINE_OPERATIONS_TOKEN:-}
+      - FIRELINE_APPROVER_TOKEN=${FIRELINE_APPROVER_TOKEN:-}
+      - FIRELINE_DEVICE_REG_TOKEN=${FIRELINE_DEVICE_REG_TOKEN:-}
+      - FIREBASE_SERVICE_ACCOUNT_JSON=${FIREBASE_SERVICE_ACCOUNT_JSON:-}
+      - FIRELINE_PUBLIC_WARNING_AUTHORISED=false
+    volumes:
+      - alert_db_data:/data
+    restart: unless-stopped
+
+  fireline-backend:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - "8005:8005"
+    environment:
+      - PORT=8005
+      - CORS_ORIGINS=${CORS_ORIGINS:-*}
+      - FIRELINE_ALERT_URL=http://fireline-alert:8010
+      - FIRELINE_ALERT_PUBLIC_URL=${FIRELINE_ALERT_PUBLIC_URL:-http://127.0.0.1:8010}
+      - NASA_FIRMS_MAP_KEY=${NASA_FIRMS_MAP_KEY:-}
+      - CDSE_CLIENT_ID=${CDSE_CLIENT_ID:-}
+      - CDSE_CLIENT_SECRET=${CDSE_CLIENT_SECRET:-}
+      - FIRELINE_ALERT_API_KEY=${FIRELINE_ALERT_API_KEY:-}
+      - FIRELINE_OPERATIONS_TOKEN=${FIRELINE_OPERATIONS_TOKEN:-}
+    depends_on:
+      - fireline-alert
+    restart: unless-stopped
+
+volumes:
+  alert_db_data:

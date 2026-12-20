@@ -37,6 +37,9 @@ def _connect(db_path: Path | None = None) -> sqlite3.Connection:
     path.parent.mkdir(parents=True, exist_ok=True)
     conn = sqlite3.connect(str(path), check_same_thread=False)
     conn.row_factory = sqlite3.Row
+    conn.execute("PRAGMA busy_timeout=5000")
+    if str(path) != ":memory:":
+        conn.execute("PRAGMA journal_mode=WAL")
     return conn
 
 
@@ -1100,3 +1103,58 @@ def list_audit_logs(limit: int = 200, db_path: Path | None = None) -> list[Audit
             (max(1, min(int(limit), 500)),),
         ).fetchall()
         return [AuditLogEntry(**dict(r)) for r in rows]
+
+
+SNAPSHOT_TABLES = (
+    "alerts",
+    "incidents",
+    "operations_alerts",
+    "community_subscriptions",
+    "community_alerts",
+    "device_tokens",
+    "delivery_records",
+    "audit_logs",
+)
+
+
+def export_db_snapshot(db_path: Path | None = None) -> dict[str, Any]:
+    """Export all tables as a portable JSON snapshot for ephemeral PaaS backup/restore."""
+    init_db(db_path)
+    tables: dict[str, list[dict[str, Any]]] = {}
+    with _connect(db_path) as conn:
+        for tbl in SNAPSHOT_TABLES:
+            rows = conn.execute(f"SELECT * FROM {tbl}").fetchall()
+            tables[tbl] = [dict(r) for r in rows]
+    return {
+        "exported_at": utc_now_iso(),
+        "schema_version": 1,
+        "db_path": str(db_path or get_db_path()),
+        "counts": {k: len(v) for k, v in tables.items()},
+        "tables": tables,
+    }
+
+
+def import_db_snapshot(snapshot: dict[str, Any], db_path: Path | None = None) -> dict[str, int]:
+    """Idempotently restore records from export_db_snapshot() using INSERT OR IGNORE."""
+    init_db(db_path)
+    tables = snapshot.get("tables") or {}
+    restored: dict[str, int] = {}
+    with _connect(db_path) as conn:
+        for tbl in SNAPSHOT_TABLES:
+            rows = tables.get(tbl) or []
+            if not rows:
+                restored[tbl] = 0
+                continue
+            cols = list(rows[0].keys())
+            placeholders = ", ".join("?" for _ in cols)
+            col_sql = ", ".join(cols)
+            inserted = 0
+            for row in rows:
+                cur = conn.execute(
+                    f"INSERT OR IGNORE INTO {tbl} ({col_sql}) VALUES ({placeholders})",
+                    [row.get(c) for c in cols],
+                )
+                inserted += int(cur.rowcount or 0)
+            restored[tbl] = inserted
+        conn.commit()
+    return restored

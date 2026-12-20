@@ -13,8 +13,11 @@ import type {
   WeatherOverrides,
 } from './types'
 
+const API_BASE = (import.meta.env.VITE_API_BASE_URL ?? '').trim().replace(/\/+$/, '')
+
 async function request<T>(url: string, options?: RequestInit): Promise<T> {
-  const res = await fetch(url, {
+  const targetUrl = url.startsWith('/') ? `${API_BASE}${url}` : url
+  const res = await fetch(targetUrl, {
     headers: { 'Content-Type': 'application/json' },
     ...options,
   })

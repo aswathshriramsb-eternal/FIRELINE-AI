@@ -2,6 +2,7 @@ import { useCallback, useEffect, useRef, useState } from 'react'
 import { Bell, CheckCircle2, Globe2, MapPin, Radio, RefreshCw, Send, ShieldCheck, Smartphone, Users, XCircle } from 'lucide-react'
 import { api } from '../api'
 import { NexusBadge, NexusButton, NexusCard } from './ui/NexusUI'
+import { VirtualSmartphone } from './VirtualSmartphone'
 
 interface LocalityOption {
   name: string
@@ -156,9 +157,13 @@ export function DualNotificationConsole({ activeSubTab }: { activeSubTab: DualTa
 
   // Optional live browser notification listener on WS /ws/community (approved warnings only)
   useEffect(() => {
-    const hubUrl = String(hubStatus?.hub_url || 'http://127.0.0.1:8010')
     if (!hubStatus?.hub_reachable) return
-    const wsUrl = `${hubUrl.replace(/^http/, 'ws')}/ws/community`
+    const envWs = (import.meta.env.VITE_ALERT_WS_URL ?? '').trim()
+    const hubUrl = String(hubStatus?.public_hub_url || hubStatus?.hub_url || 'http://127.0.0.1:8010')
+    const wsUrl = envWs || `${hubUrl.replace(/^http/, 'ws').replace(/\/+$/, '')}/ws/community`
+    if (typeof window !== 'undefined' && window.location.protocol === 'https:' && wsUrl.startsWith('ws://')) {
+      return undefined
+    }
     let closed = false
     try {
       const ws = new WebSocket(wsUrl)
@@ -393,91 +398,26 @@ export function DualNotificationConsole({ activeSubTab }: { activeSubTab: DualTa
                 )}
               </div>
 
-              {/* Live FIRELINE ALERT Android Companion Preview */}
-              <NexusCard className="p-3.5 space-y-2.5">
-                <div className="flex items-center justify-between">
+              {/* Live FIRELINE ALERT Interactive Virtual Smartphone (Shared Persistent State) */}
+              <NexusCard className="p-3.5 space-y-2.5 flex flex-col items-center">
+                <div className="w-full flex items-center justify-between">
                   <span className="text-[11px] font-semibold uppercase tracking-wider text-muted flex items-center gap-1.5">
                     <Smartphone className="w-3.5 h-3.5 text-electric" />
-                    FIRELINE ALERT · Mobile Preview
+                    FIRELINE ALERT · Virtual Device
                   </span>
                   <NexusBadge tone={hubStatus?.hub_reachable ? 'blue' : 'amber'}>
-                    {hubStatus?.hub_reachable ? 'WS Live' : 'Offline'}
+                    {hubStatus?.hub_reachable ? 'WS Live' : 'Demo Mode'}
                   </NexusBadge>
                 </div>
-
-                {(() => {
-                  const preview = opsAlerts[0]
-                  return (
-                    <div className="mx-auto max-w-[270px] rounded-lg border-2 border-line bg-obsidian p-2.5 space-y-2.5 text-[11px]">
-                      {/* Android Status Bar */}
-                      <div className="flex items-center justify-between text-[10px] font-mono text-muted border-b border-line pb-1">
-                        <span>FIRELINE ALERT</span>
-                        <span>{hubStatus?.hub_reachable ? '8010 WS' : 'OFFLINE'}</span>
-                      </div>
-
-                      {preview ? (
-                        <>
-                          {/* System Notification Tray Card */}
-                          <div
-                            className={`rounded-md border p-2 space-y-1 ${
-                              preview.severity === 'CRITICAL'
-                                ? 'bg-critical/15 border-critical/50'
-                                : 'bg-fire/12 border-fire/45'
-                            }`}
-                          >
-                            <div className="flex items-center justify-between gap-1">
-                              <span
-                                className={`font-semibold text-[10px] uppercase ${
-                                  preview.severity === 'CRITICAL' ? 'text-critical' : 'text-fire'
-                                }`}
-                              >
-                                {preview.severity} · {preview.simulation_mode ? 'SIMULATION' : 'VERIFIED'}
-                              </span>
-                              <span className="font-mono text-[9px] text-muted">
-                                {preview.timestamp.slice(11, 19)} UTC
-                              </span>
-                            </div>
-                            <div className="font-medium text-ink leading-snug">{preview.title_en}</div>
-                            <div className="text-[10px] text-muted leading-snug">{preview.title_ta}</div>
-                          </div>
-
-                          {/* App Detail Card */}
-                          <div className="rounded-md bg-charcoal border border-line p-2.5 space-y-1.5">
-                            <div className="flex justify-between font-mono text-[10px] text-muted">
-                              <span>{preview.incident_id}</span>
-                              <span>{preview.latitude.toFixed(3)}°N, {preview.longitude.toFixed(3)}°E</span>
-                            </div>
-                            <p className="text-[11px] text-ink/90 leading-relaxed">{preview.message_en}</p>
-                            <div className="pt-1.5 border-t border-line flex items-center justify-between text-[10px] text-muted">
-                              <span>Source: {preview.source}</span>
-                              <span className="font-mono text-agent">{preview.status}</span>
-                            </div>
-                            {preview.status !== 'ACKNOWLEDGED' && (
-                              <NexusButton
-                                variant="primary"
-                                className="w-full mt-1"
-                                onClick={async () => {
-                                  await api.acknowledgeHubAlert(preview.alert_id, 'android-preview', 'CONTROL_ROOM_OPERATOR')
-                                  setBanner(`Acknowledged ${preview.alert_id} from mobile preview`)
-                                  await refreshAll()
-                                }}
-                              >
-                                <CheckCircle2 className="w-3 h-3" /> Acknowledge on Device
-                              </NexusButton>
-                            )}
-                          </div>
-                        </>
-                      ) : (
-                        <div className="rounded-md bg-charcoal border border-line p-4 text-center text-muted space-y-1">
-                          <div className="font-medium text-ink">Monitoring Armed</div>
-                          <p className="text-[10px]">
-                            Emit a simulation incident to test live Android alert delivery and acknowledgement.
-                          </p>
-                        </div>
-                      )}
-                    </div>
-                  )
-                })()}
+                <VirtualSmartphone compact />
+                {opsAlerts[0] && (
+                  <div className="w-full pt-1.5 border-t border-line flex justify-between text-[10px] font-mono text-muted">
+                    <span>UI: Virtual Preview</span>
+                    <span className="text-agent">
+                      Physical Devices: WS:{opsAlerts[0].ws_delivered_count} · FCM:{opsAlerts[0].fcm_sent_count}
+                    </span>
+                  </div>
+                )}
               </NexusCard>
             </div>
           )}

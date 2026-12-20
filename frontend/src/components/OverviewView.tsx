@@ -9,6 +9,7 @@ import {
   Play,
   Server,
   ShieldAlert,
+  Smartphone,
   Truck,
 } from 'lucide-react'
 import type { PredictionPayload, SimulationState, StaticForestData } from '../types'
@@ -21,6 +22,7 @@ export type OverviewNavTarget =
   | 'district'
   | 'ai'
   | 'incidents'
+  | 'alert'
   | 'analytics'
   | 'compare'
   | 'system'
@@ -58,6 +60,7 @@ export function OverviewView({
     { tab: 'district', title: 'Nilgiris District Twin', meta: '85.5 × 58 km DEM & OSM explorer', icon: Globe2 },
     { tab: 'ai', aiSub: 'risk', title: 'AI Intelligence Console', meta: 'Models 01–07, 09, 12', icon: BrainCircuit },
     { tab: 'incidents', title: 'Incident & Dual Alerts', meta: 'Model 08 + Ops & Community', icon: ShieldAlert },
+    { tab: 'alert', title: 'FIRELINE ALERT Phone', meta: 'Virtual Android alert demo', icon: Smartphone },
     { tab: 'analytics', title: 'Simulation Analytics', meta: 'Time series & CSV/JSON export', icon: Activity },
     { tab: 'compare', title: 'Strategy Comparison', meta: 'Baseline vs MILP benchmarks', icon: BarChart3 },
     { tab: 'system', title: 'System & Model Registry', meta: 'Live probes & validation status', icon: Server },

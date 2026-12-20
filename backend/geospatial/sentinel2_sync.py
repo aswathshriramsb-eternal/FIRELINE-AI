@@ -1,24 +1,25 @@
 """Zero-cost ESA Copernicus Data Space Ecosystem (CDSE) Sentinel-2 L2A OAuth fetcher.
 
-Authenticates via OAuth2 client_credentials using server-side environment variables
-(CDSE_CLIENT_ID, CDSE_CLIENT_SECRET) and fetches a 64x64 Sentinel-2 L2A band stack
-(B04 Red, B08 NIR, B11 SWIR, SCL Scene Classification Layer) aligned to the active
-Ooty-Coonoor / Nilgiris study area bounding box.
+Authenticates via OAuth2 client_credentials using server-side environment variables:
+- CDSE_CLIENT_ID
+- CDSE_CLIENT_SECRET
+- CDSE_TOKEN_URL (optional override)
+- CDSE_PROCESS_URL (optional override)
 
-Outputs:
-- data/raw/nilgiris/sentinel2_bands.npz (consumed directly by Model 06)
-- data/raw/nilgiris/sentinel2_status.json (non-secret sync diagnostics)
+Includes in-memory token caching, automatic refresh on expiry/401, and bounded retry
+backoff on HTTP 429 / transient 5xx failures.
 """
 from __future__ import annotations
 
 import json
 import os
+import threading
+import time
 from datetime import datetime, timedelta, timezone
 from typing import Any
 
 import httpx
 import numpy as np
-import rasterio
 from rasterio.io import MemoryFile
 
 from backend.core.config import GRID_SIZE, ROOT_DIR
@@ -28,10 +29,10 @@ from backend.predictive.model_06_vegetation import (
     compute_ndvi,
 )
 
-CDSE_TOKEN_URL = (
+DEFAULT_CDSE_TOKEN_URL = (
     "https://identity.dataspace.copernicus.eu/auth/realms/CDSE/protocol/openid-connect/token"
 )
-CDSE_PROCESS_URL = "https://sh.dataspace.copernicus.eu/api/v1/process"
+DEFAULT_CDSE_PROCESS_URL = "https://sh.dataspace.copernicus.eu/api/v1/process"
 
 NILGIRIS_RAW_DIR = ROOT_DIR / "data" / "raw" / "nilgiris"
 SENTINEL2_NPZ_PATH = NILGIRIS_RAW_DIR / "sentinel2_bands.npz"
@@ -55,6 +56,15 @@ function evaluatePixel(sample) {
 }
 """
 
+_TOKEN_LOCK = threading.Lock()
+_TOKEN_CACHE: dict[str, Any] = {"access_token": "", "expires_at": 0.0, "client_id": ""}
+
+
+def resolve_cdse_urls() -> tuple[str, str]:
+    token_url = (os.environ.get("CDSE_TOKEN_URL") or DEFAULT_CDSE_TOKEN_URL).strip()
+    process_url = (os.environ.get("CDSE_PROCESS_URL") or DEFAULT_CDSE_PROCESS_URL).strip()
+    return token_url, process_url
+
 
 def cdse_credentials_configured() -> bool:
     return bool(
@@ -63,9 +73,69 @@ def cdse_credentials_configured() -> bool:
     )
 
 
+def _clear_token_cache() -> None:
+    with _TOKEN_LOCK:
+        _TOKEN_CACHE["access_token"] = ""
+        _TOKEN_CACHE["expires_at"] = 0.0
+        _TOKEN_CACHE["client_id"] = ""
+
+
+def _has_valid_cached_token() -> bool:
+    cid = os.environ.get("CDSE_CLIENT_ID", "").strip()
+    with _TOKEN_LOCK:
+        return bool(
+            _TOKEN_CACHE["access_token"]
+            and _TOKEN_CACHE["client_id"] == cid
+            and time.monotonic() < float(_TOKEN_CACHE["expires_at"])
+        )
+
+
+def _get_cdse_access_token(
+    client: httpx.Client,
+    token_url: str,
+    client_id: str,
+    client_secret: str,
+    force_refresh: bool = False,
+) -> tuple[str | None, str | None]:
+    now = time.monotonic()
+    with _TOKEN_LOCK:
+        if (
+            not force_refresh
+            and _TOKEN_CACHE["access_token"]
+            and _TOKEN_CACHE["client_id"] == client_id
+            and now < float(_TOKEN_CACHE["expires_at"])
+        ):
+            return str(_TOKEN_CACHE["access_token"]), None
+
+    tok_resp = client.post(
+        token_url,
+        data={
+            "grant_type": "client_credentials",
+            "client_id": client_id,
+            "client_secret": client_secret,
+        },
+        headers={"Content-Type": "application/x-www-form-urlencoded"},
+    )
+    if tok_resp.status_code != 200:
+        return None, f"CDSE OAuth token request failed (HTTP {tok_resp.status_code}): {tok_resp.text[:220]}"
+
+    body = tok_resp.json()
+    access_token = str(body.get("access_token", "")).strip()
+    if not access_token:
+        return None, "CDSE OAuth token response missing access_token."
+
+    ttl = max(120, int(body.get("expires_in", 600)))
+    with _TOKEN_LOCK:
+        _TOKEN_CACHE["access_token"] = access_token
+        _TOKEN_CACHE["client_id"] = client_id
+        _TOKEN_CACHE["expires_at"] = time.monotonic() + max(60, ttl - 60)
+    return access_token, None
+
+
 def get_sentinel2_status() -> dict[str, Any]:
     configured = cdse_credentials_configured()
     present = SENTINEL2_NPZ_PATH.exists()
+    token_url, process_url = resolve_cdse_urls()
     meta: dict[str, Any] = {}
     if SENTINEL2_STATUS_PATH.exists():
         try:
@@ -91,6 +161,9 @@ def get_sentinel2_status() -> dict[str, Any]:
     return {
         "source": "ESA Copernicus Data Space (Sentinel-2 L2A)",
         "cdse_configured": configured,
+        "token_cached": _has_valid_cached_token(),
+        "token_url": token_url,
+        "process_url": process_url,
         "local_scene_present": present,
         **meta,
     }
@@ -103,6 +176,7 @@ def sync_sentinel2_bands(
     """Authenticate via CDSE OAuth2 client_credentials and cache 64x64 Sentinel-2 bands."""
     client_id = os.environ.get("CDSE_CLIENT_ID", "").strip()
     client_secret = os.environ.get("CDSE_CLIENT_SECRET", "").strip()
+    token_url, process_url = resolve_cdse_urls()
     if not client_id or not client_secret:
         return {
             "synced": False,
@@ -119,68 +193,63 @@ def sync_sentinel2_bands(
     def _redact(msg: str) -> str:
         return msg.replace(client_secret, "***").replace(client_id, "***")
 
-    try:
-        with httpx.Client(timeout=30.0) as client:
-            tok_resp = client.post(
-                CDSE_TOKEN_URL,
-                data={
-                    "grant_type": "client_credentials",
-                    "client_id": client_id,
-                    "client_secret": client_secret,
-                },
-                headers={"Content-Type": "application/x-www-form-urlencoded"},
-            )
-            if tok_resp.status_code != 200:
-                return {
-                    "synced": False,
-                    "cdse_configured": True,
-                    "error": _redact(
-                        f"CDSE OAuth token request failed (HTTP {tok_resp.status_code}): {tok_resp.text[:220]}"
-                    ),
-                }
-            access_token = str(tok_resp.json().get("access_token", "")).strip()
-            if not access_token:
-                return {
-                    "synced": False,
-                    "cdse_configured": True,
-                    "error": "CDSE OAuth token response missing access_token.",
-                }
-
-            payload = {
-                "input": {
-                    "bounds": {
-                        "bbox": [float(v) for v in use_bbox],
-                        "properties": {"crs": "http://www.opengis.net/def/crs/EPSG/0/4326"},
+    payload = {
+        "input": {
+            "bounds": {
+                "bbox": [float(v) for v in use_bbox],
+                "properties": {"crs": "http://www.opengis.net/def/crs/EPSG/0/4326"},
+            },
+            "data": [
+                {
+                    "type": "sentinel-2-l2a",
+                    "dataFilter": {
+                        "timeRange": {"from": time_from, "to": time_to},
+                        "mosaickingOrder": "leastCC",
+                        "maxCloudCoverage": 75,
                     },
-                    "data": [
-                        {
-                            "type": "sentinel-2-l2a",
-                            "dataFilter": {
-                                "timeRange": {"from": time_from, "to": time_to},
-                                "mosaickingOrder": "leastCC",
-                                "maxCloudCoverage": 75,
-                            },
-                        }
-                    ],
-                },
-                "output": {
-                    "width": GRID_SIZE,
-                    "height": GRID_SIZE,
-                    "responses": [{"identifier": "default", "format": {"type": "image/tiff"}}],
-                },
-                "evalscript": EVALSCRIPT_S2_L2A,
-            }
+                }
+            ],
+        },
+        "output": {
+            "width": GRID_SIZE,
+            "height": GRID_SIZE,
+            "responses": [{"identifier": "default", "format": {"type": "image/tiff"}}],
+        },
+        "evalscript": EVALSCRIPT_S2_L2A,
+    }
 
-            proc_resp = client.post(
-                CDSE_PROCESS_URL,
-                json=payload,
-                headers={
-                    "Authorization": f"Bearer {access_token}",
-                    "Content-Type": "application/json",
-                    "Accept": "image/tiff",
-                },
-            )
-            if proc_resp.status_code != 200:
+    try:
+        proc_resp: httpx.Response | None = None
+        with httpx.Client(timeout=30.0) as client:
+            for attempt in range(3):
+                force_refresh = attempt > 0 and proc_resp is not None and proc_resp.status_code == 401
+                access_token, tok_err = _get_cdse_access_token(
+                    client, token_url, client_id, client_secret, force_refresh=force_refresh
+                )
+                if tok_err or not access_token:
+                    return {
+                        "synced": False,
+                        "cdse_configured": True,
+                        "error": _redact(tok_err or "Failed to obtain CDSE access token."),
+                    }
+
+                proc_resp = client.post(
+                    process_url,
+                    json=payload,
+                    headers={
+                        "Authorization": f"Bearer {access_token}",
+                        "Content-Type": "application/json",
+                        "Accept": "image/tiff",
+                    },
+                )
+                if proc_resp.status_code == 200:
+                    break
+                if proc_resp.status_code == 401:
+                    _clear_token_cache()
+                    continue
+                if proc_resp.status_code in (429, 502, 503, 504) and attempt < 2:
+                    time.sleep(0.6 * (attempt + 1))
+                    continue
                 return {
                     "synced": False,
                     "cdse_configured": True,
@@ -188,6 +257,13 @@ def sync_sentinel2_bands(
                         f"CDSE Process API failed (HTTP {proc_resp.status_code}): {proc_resp.text[:220]}"
                     ),
                 }
+
+        if proc_resp is None or proc_resp.status_code != 200:
+            return {
+                "synced": False,
+                "cdse_configured": True,
+                "error": "CDSE Process API did not return HTTP 200 after retries.",
+            }
 
         with MemoryFile(proc_resp.content) as memfile:
             with memfile.open() as ds:
@@ -224,6 +300,7 @@ def sync_sentinel2_bands(
         return {
             "synced": True,
             "cdse_configured": True,
+            "token_cached": _has_valid_cached_token(),
             "local_scene_present": True,
             **status_meta,
         }

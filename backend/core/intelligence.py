@@ -110,23 +110,28 @@ def sync_firms_detections(
         }
     safe_days = max(1, min(int(days), 10))
     url = f"https://firms.modaps.eosdis.nasa.gov/api/area/csv/{key}/{sensor}/{bbox}/{safe_days}"
-    try:
-        req = urllib.request.Request(url, headers={"User-Agent": "FIRELINE-AI-Digital-Twin/2.0"})
-        with urllib.request.urlopen(req, timeout=15) as resp:
-            raw_csv = resp.read().decode("utf-8", errors="replace").strip()
-        if not raw_csv or "latitude" not in raw_csv.splitlines()[0]:
-            return {
-                "synced": False,
-                "api_key_configured": True,
-                "error": f"Unexpected NASA FIRMS response: {raw_csv[:160].replace(key, '***')}",
-            }
-        firms_csv.parent.mkdir(parents=True, exist_ok=True)
-        firms_csv.write_text(raw_csv + "\n", encoding="utf-8")
-        data = get_satellite_detections()
-        return {"synced": True, "sensor": sensor, "days": safe_days, "bbox": bbox, **data}
-    except Exception as exc:
-        safe_err = str(exc).replace(key, "***")
-        return {"synced": False, "api_key_configured": True, "error": safe_err}
+    last_err = "NASA FIRMS request failed"
+    for attempt in range(3):
+        try:
+            req = urllib.request.Request(url, headers={"User-Agent": "FIRELINE-AI-Digital-Twin/2.0"})
+            with urllib.request.urlopen(req, timeout=15) as resp:
+                raw_csv = resp.read().decode("utf-8", errors="replace").strip()
+            if not raw_csv or "latitude" not in raw_csv.splitlines()[0]:
+                return {
+                    "synced": False,
+                    "api_key_configured": True,
+                    "error": f"Unexpected NASA FIRMS response: {raw_csv[:160].replace(key, '***')}",
+                }
+            firms_csv.parent.mkdir(parents=True, exist_ok=True)
+            firms_csv.write_text(raw_csv + "\n", encoding="utf-8")
+            data = get_satellite_detections()
+            return {"synced": True, "sensor": sensor, "days": safe_days, "bbox": bbox, **data}
+        except Exception as exc:
+            last_err = str(exc).replace(key, "***")
+            if attempt < 2:
+                import time
+                time.sleep(0.5 * (attempt + 1))
+    return {"synced": False, "api_key_configured": True, "error": last_err}
 
 
 def get_satellite_detections(live: bool = False) -> dict[str, Any]:
