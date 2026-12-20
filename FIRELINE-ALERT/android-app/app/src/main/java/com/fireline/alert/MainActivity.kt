@@ -44,6 +44,7 @@ class MainActivity : ComponentActivity() {
                 val statusBanner by viewModel.statusBanner.collectAsState()
                 val hasPermission by viewModel.hasNotificationPermission.collectAsState()
                 val lastSyncAt by viewModel.lastSyncAt.collectAsState()
+                val localities by viewModel.localities.collectAsState()
                 val strings = remember(settings.language) { AppStrings.of(settings.language) }
 
                 var currentTab by remember { mutableIntStateOf(0) }
@@ -115,7 +116,9 @@ class MainActivity : ComponentActivity() {
                             4 -> SettingsScreen(
                                 strings = strings,
                                 settings = settings,
+                                localities = localities,
                                 onUpdateSettings = viewModel::updateSettings,
+                                onSubscribeCommunity = viewModel::subscribeCommunityArea,
                                 onTestConnection = viewModel::testConnection,
                                 onReconnect = viewModel::reconnect,
                                 onTestNotification = viewModel::sendTestNotification,

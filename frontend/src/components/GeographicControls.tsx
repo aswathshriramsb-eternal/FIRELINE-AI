@@ -60,10 +60,10 @@ export function GeographicControls({
       <div className="bg-panel border border-line rounded-lg p-3 space-y-2">
         <div className="flex items-center justify-between">
           <span className="text-[11px] font-semibold uppercase tracking-wider text-muted flex items-center gap-1.5">
-            <Compass className="w-3.5 h-3.5 text-emerald-400" />
+            <Compass className="w-3.5 h-3.5 text-electric" />
             Geographical Navigation
           </span>
-          <span className="text-[10px] px-1.5 py-0.5 rounded bg-sky-500/15 text-sky-300 font-semibold uppercase tabular-nums">
+          <span className="text-[10px] px-1.5 py-0.5 rounded bg-electric/15 border border-electric/35 text-agent font-mono font-medium uppercase tabular-nums">
             {zoomScale} ({camDistKm.toFixed(1)} km)
           </span>
         </div>
@@ -81,7 +81,7 @@ export function GeographicControls({
               onClick={() => onNavigateScale(id)}
               className={`py-1.5 rounded border text-center cursor-pointer transition-colors ${
                 zoomScale === id
-                  ? 'bg-emerald-600/25 border-emerald-500/60 text-emerald-200 font-semibold'
+                  ? 'bg-electric border-electric text-[#F2F4F5] font-medium'
                   : 'bg-charcoal border-line text-muted hover:text-ink'
               }`}
             >
@@ -102,7 +102,7 @@ export function GeographicControls({
       <div
         className={`rounded-lg p-3 space-y-2 border ${
           selectAreaMode
-            ? 'bg-orange-950/25 border-orange-500/60'
+            ? 'bg-charcoal border-fire'
             : 'bg-panel border-line'
         }`}
       >
@@ -116,10 +116,10 @@ export function GeographicControls({
 
         <button
           onClick={onToggleSelectArea}
-          className={`w-full inline-flex items-center justify-center gap-1.5 py-2 rounded font-semibold text-xs cursor-pointer transition-colors ${
+          className={`w-full inline-flex items-center justify-center gap-1.5 py-2 rounded-md font-medium text-xs cursor-pointer transition-colors ${
             selectAreaMode
-              ? 'bg-amber-500 text-[#140e02]'
-              : 'bg-fire hover:bg-orange-400 text-[#140902]'
+              ? 'bg-fire text-[#140902]'
+              : 'bg-electric hover:bg-[#4386C9] text-[#F2F4F5]'
           }`}
         >
           <Crosshair className="w-3.5 h-3.5" />
@@ -130,7 +130,7 @@ export function GeographicControls({
           <div className="bg-charcoal border border-line rounded p-2.5 space-y-1.5 text-[11px] tabular-nums">
             <div className="flex justify-between">
               <span className="text-muted">Center</span>
-              <span className="text-emerald-300 font-medium">
+              <span className="text-agent font-mono font-medium">
                 {selectedArea.centerLat.toFixed(4)}°N, {selectedArea.centerLon.toFixed(4)}°E
               </span>
             </div>
@@ -146,7 +146,7 @@ export function GeographicControls({
               <button
                 onClick={onConfirmArea}
                 disabled={confirmingArea}
-                className="inline-flex items-center justify-center gap-1 py-1.5 rounded bg-emerald-600 hover:bg-emerald-500 text-white font-semibold cursor-pointer disabled:opacity-50"
+                className="inline-flex items-center justify-center gap-1 py-1.5 rounded-md bg-electric hover:bg-[#4386C9] text-[#F2F4F5] font-medium cursor-pointer disabled:opacity-50"
               >
                 <Check className="w-3.5 h-3.5" />
                 {confirmingArea ? 'Loading...' : 'Confirm & Sim'}

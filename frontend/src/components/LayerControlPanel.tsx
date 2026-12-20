@@ -112,11 +112,11 @@ export function LayerControlPanel({
     <div className="bg-panel border border-line rounded-lg p-3 space-y-2.5">
       <div className="flex items-center justify-between gap-2">
         <span className="text-[11px] font-semibold uppercase tracking-wider text-muted flex items-center gap-1.5">
-          <Layers className="w-3.5 h-3.5 text-sky-400" />
+          <Layers className="w-3.5 h-3.5 text-electric" />
           Interactive Layers
         </span>
         {localLoading && (
-          <span className="text-[10px] text-amber-300 animate-pulse">Loading local...</span>
+          <span className="text-[10px] text-agent font-mono">Loading local...</span>
         )}
       </div>
 
@@ -159,7 +159,7 @@ export function LayerControlPanel({
           onClick={onShowAll}
           className="inline-flex items-center justify-center gap-1 py-1 rounded bg-charcoal hover:bg-line border border-line text-ink cursor-pointer"
         >
-          <Eye className="w-3 h-3 text-emerald-400" /> Show All
+          <Eye className="w-3 h-3 text-electric" /> Show All
         </button>
         <button
           onClick={onHideOptional}
@@ -197,7 +197,7 @@ export function LayerControlPanel({
                 <div className="flex items-center gap-1 text-[9px]">
                   <button
                     onClick={() => onToggleCategory(cat, true)}
-                    className="px-1 py-0.5 rounded text-emerald-300 hover:bg-emerald-500/15 cursor-pointer"
+                    className="px-1 py-0.5 rounded text-agent hover:bg-electric/20 cursor-pointer"
                   >
                     All
                   </button>
@@ -231,16 +231,16 @@ export function LayerControlPanel({
                           <span className="truncate">{def.name}</span>
                           {def.available ? (
                             <span
-                              className={`text-[9px] font-semibold px-1.5 py-0.2 rounded shrink-0 ${
+                              className={`text-[9px] font-mono font-semibold px-1.5 py-0.2 rounded shrink-0 ${
                                 st?.visible
-                                  ? 'bg-emerald-500/20 text-emerald-300'
+                                  ? 'bg-electric text-[#F2F4F5]'
                                   : 'bg-obsidian text-muted'
                               }`}
                             >
                               {st?.visible ? 'ON' : 'OFF'}
                             </span>
                           ) : (
-                            <span className="text-[9px] px-1 rounded bg-amber-500/10 text-amber-300/80 shrink-0">
+                            <span className="text-[9px] px-1 rounded bg-charcoal border border-line text-muted shrink-0">
                               N/A
                             </span>
                           )}
@@ -255,7 +255,7 @@ export function LayerControlPanel({
                               step={0.05}
                               value={st.opacity}
                               onChange={(e) => onChangeOpacity(def.id, Number(e.target.value))}
-                              className="flex-1 accent-purple-500 h-1"
+                              className="flex-1 accent-electric h-1"
                             />
                             <span>{Math.round(st.opacity * 100)}%</span>
                           </div>

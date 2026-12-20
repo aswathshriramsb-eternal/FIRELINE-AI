@@ -1,0 +1,15 @@
+{
+  "fetched_at_utc": "2026-12-20T02:16:54.880092+00:00",
+  "latitude": 11.42355,
+  "longitude": 76.684494,
+  "source": "Open-Meteo Air Quality & Forecast API (zero-key)",
+  "current": {
+    "time": "2026-12-20T07:30",
+    "interval": 3600,
+    "pm2_5": 41.4,
+    "pm10": 43.3,
+    "us_aqi": 90,
+    "european_aqi": 55
+  },
+  "boundary_layer_height_m": 15.0
+}

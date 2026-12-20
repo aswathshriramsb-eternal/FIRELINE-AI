@@ -2,11 +2,13 @@
 from __future__ import annotations
 
 import json
+import os
 from pathlib import Path
 from typing import Any
 
+import httpx
 import numpy as np
-from fastapi import FastAPI, HTTPException
+from fastapi import FastAPI, HTTPException, Request
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse, Response
 from fastapi.staticfiles import StaticFiles
@@ -69,7 +71,8 @@ def _load_dataset_bundle(dataset_id: str) -> None:
         BASE_FOREST = VirtualForest.from_clean_grid(grid_p)
         TIMELINE = EnvironmentTimeline(wx_p)
         RISK_MODEL = FireRiskModel(risk_path=risk_p, report_path=base_dir / "no_ml_report.json")
-        RISK_MODEL.model_label = "Transparent Heuristic (Copernicus DEM + ESA WorldCover; FIRMS MAP_KEY pending)"
+        firms_state = "FIRMS MAP_KEY configured" if os.environ.get("NASA_FIRMS_MAP_KEY", "").strip() else "FIRMS MAP_KEY pending"
+        RISK_MODEL.model_label = f"Transparent Heuristic (Copernicus DEM + ESA WorldCover; {firms_state})"
         RISK_MODEL.is_heuristic = True
         SESSION = TwinSession(BASE_FOREST, TIMELINE, RISK_MODEL)
         PREDICTIVE_AI = PredictiveAIService(BASE_FOREST, TIMELINE)
@@ -446,6 +449,7 @@ from backend.core.intelligence import (
     get_satellite_detections,
     run_monte_carlo_ensemble,
     simulate_firebreak_effectiveness,
+    sync_firms_detections,
 )
 
 
@@ -471,8 +475,8 @@ class AlertEmitRequest(BaseModel):
 
 
 @app.get("/api/intelligence/satellite")
-def api_satellite_detections() -> dict[str, Any]:
-    return get_satellite_detections()
+def api_satellite_detections(live: bool = False) -> dict[str, Any]:
+    return get_satellite_detections(live=live)
 
 
 @app.get("/api/intelligence/smoke")
@@ -685,6 +689,34 @@ def api_model_06_fuel_condition() -> dict[str, Any]:
     return _MODEL_06_PRED.estimate(SESSION.engine.forest, wx)
 
 
+@app.get("/api/model06/sentinel2/status")
+def api_model_06_sentinel2_status() -> dict[str, Any]:
+    from backend.geospatial.sentinel2_sync import get_sentinel2_status
+
+    return get_sentinel2_status()
+
+
+@app.post("/api/model06/sync-sentinel2")
+def api_model_06_sync_sentinel2(lookback_days: int = 45) -> dict[str, Any]:
+    from backend.geospatial.sentinel2_sync import sync_sentinel2_bands
+
+    bounds = GEO_EXTRA.get("wgs84_bounds") if isinstance(GEO_EXTRA, dict) else None
+    bbox = (
+        [
+            float(bounds["west_lon"]),
+            float(bounds["south_lat"]),
+            float(bounds["east_lon"]),
+            float(bounds["north_lat"]),
+        ]
+        if isinstance(bounds, dict) and {"west_lon", "south_lat", "east_lon", "north_lat"}.issubset(bounds.keys())
+        else None
+    )
+    res = sync_sentinel2_bands(bbox=bbox, lookback_days=lookback_days)
+    wx = SESSION.current_weather()
+    m06 = _MODEL_06_PRED.estimate(SESSION.engine.forest, wx)
+    return {**res, "model06_summary": m06.get("summary"), "sentinel2_status": m06.get("sentinel2_status")}
+
+
 @app.get("/api/model06/evaluation")
 def api_model_06_evaluation() -> dict[str, Any]:
     if not MODEL_06_EVAL_PATH.exists():
@@ -772,6 +804,14 @@ def api_model_08_verify(incident_id: str, req: IncidentVerifyRequest) -> dict[st
     return _MODEL_08_VERIFIER.snapshot()
 
 
+@app.post("/api/model08/sync-firms")
+def api_model_08_sync_firms(days: int = 5, sensor: str = "VIIRS_SNPP_NRT") -> dict[str, Any]:
+    res = sync_firms_detections(days=days, sensor=sensor)
+    if res.get("synced"):
+        _MODEL_08_VERIFIER.load_local_firms_csv()
+    return {**res, **_MODEL_08_VERIFIER.snapshot()}
+
+
 @app.get("/api/model08/evaluation")
 def api_model_08_evaluation() -> dict[str, Any]:
     if not MODEL_08_EVAL_PATH.exists():
@@ -853,6 +893,127 @@ def api_model_11_evaluation() -> dict[str, Any]:
 
 
 from backend.predictive.status_registry import build_models_status_registry
+from backend.core.dual_alerts_bridge import (
+    dispatch_simulation_to_alert_hub,
+    extract_simulation_impact_summary,
+    resolve_alert_hub_url,
+)
+
+
+class SimulationNotificationRequest(BaseModel):
+    event_type: str = "FIRE_IGNITION"
+    location_name: str | None = None
+    custom_message: str | None = None
+    dispatch_operations: bool = True
+    create_community_proposal: bool = True
+    is_ml_prediction_only: bool = False
+    target_url: str | None = None
+
+
+@app.get("/api/notifications/status")
+def api_notifications_status() -> dict[str, Any]:
+    wx = SESSION.current_weather()
+    impact = _MODEL_04_ASSESSOR.assess(SESSION.engine, wx, horizon_steps=6)
+    summary = extract_simulation_impact_summary(SESSION, GEO_EXTRA, ACTIVE_DATASET, impact_report=impact)
+    hub_url = resolve_alert_hub_url()
+    hub_health: dict[str, Any] | None = None
+    hub_reachable = False
+    try:
+        with httpx.Client(timeout=3.0) as client:
+            resp = client.get(f"{hub_url}/health")
+            if resp.status_code == 200:
+                hub_health = resp.json()
+                hub_reachable = True
+    except Exception:
+        hub_reachable = False
+    return {
+        "hub_url": hub_url,
+        "hub_reachable": hub_reachable,
+        "hub_health": hub_health,
+        "simulation_summary": summary,
+    }
+
+
+@app.post("/api/notifications/dispatch-simulation")
+def api_dispatch_simulation_incident(req: SimulationNotificationRequest) -> dict[str, Any]:
+    wx = SESSION.current_weather()
+    impact = _MODEL_04_ASSESSOR.assess(SESSION.engine, wx, horizon_steps=6)
+    summary = extract_simulation_impact_summary(SESSION, GEO_EXTRA, ACTIVE_DATASET, impact_report=impact)
+    return dispatch_simulation_to_alert_hub(
+        summary=summary,
+        event_type=req.event_type,
+        location_name=req.location_name,
+        custom_message=req.custom_message,
+        dispatch_operations=req.dispatch_operations,
+        create_community_proposal=req.create_community_proposal,
+        is_ml_prediction_only=req.is_ml_prediction_only,
+        target_url=req.target_url,
+    )
+
+
+@app.api_route("/api/alert-hub/{hub_path:path}", methods=["GET", "POST", "DELETE"])
+async def proxy_alert_hub(hub_path: str, request: Request) -> Response:
+    """Same-origin bridge to standalone FIRELINE ALERT Dual Notification Backend (default :8010)."""
+    hub_url = resolve_alert_hub_url()
+    target = f"{hub_url}/{hub_path}"
+    if request.url.query:
+        target = f"{target}?{request.url.query}"
+    fwd_headers = {
+        k: v
+        for k, v in request.headers.items()
+        if k.lower() in {"content-type", "x-api-key", "x-ops-token", "x-approver-token", "x-device-token", "x-operator-id", "x-operator-role"}
+    }
+    body = await request.body()
+    try:
+        async with httpx.AsyncClient(timeout=8.0) as client:
+            resp = await client.request(request.method, target, content=body if body else None, headers=fwd_headers)
+        return Response(
+            content=resp.content,
+            status_code=resp.status_code,
+            media_type=resp.headers.get("content-type", "application/json"),
+        )
+    except Exception as exc:
+        raise HTTPException(
+            status_code=503,
+            detail=f"FIRELINE ALERT backend ({hub_url}) unreachable: {exc}",
+        ) from exc
+
+
+@app.get("/api/realtime/status")
+def api_realtime_status() -> dict[str, Any]:
+    from backend.geospatial.realtime_sync import get_cached_realtime_status
+    from backend.geospatial.sentinel2_sync import get_sentinel2_status
+
+    s2 = get_sentinel2_status()
+    return {
+        "dataset": ACTIVE_DATASET,
+        "firms_key_configured": bool(os.environ.get("NASA_FIRMS_MAP_KEY", "").strip()),
+        "cdse_configured": bool(s2.get("cdse_configured")),
+        "sentinel2": s2,
+        **get_cached_realtime_status(),
+    }
+
+
+@app.post("/api/realtime/sync")
+def api_realtime_sync() -> dict[str, Any]:
+    from backend.geospatial.realtime_sync import sync_realtime_weather_and_aqi
+
+    lat = float(GEO_EXTRA.get("center_lat", 11.42355)) if GEO_EXTRA else 11.42355
+    lon = float(GEO_EXTRA.get("center_lon", 76.684494)) if GEO_EXTRA else 76.684494
+    res = sync_realtime_weather_and_aqi(lat=lat, lon=lon, include_firms=True)
+    series = res.pop("series", None)
+    if series is not None and ACTIVE_DATASET in ("nilgiris", "nilgiris_selected"):
+        TIMELINE.base_series = series
+        TIMELINE.length = int(len(series["speed"]))
+        SESSION.scenario_data = TIMELINE.build_scenario(SESSION.scenario_id)
+    if res.get("firms_synced"):
+        _MODEL_08_VERIFIER.load_local_firms_csv()
+    return {
+        "dataset": ACTIVE_DATASET,
+        "timeline_updated": bool(series is not None and ACTIVE_DATASET in ("nilgiris", "nilgiris_selected")),
+        "current_sim_weather": SESSION.current_weather().to_dict(),
+        **res,
+    }
 
 
 @app.get("/api/models/status")

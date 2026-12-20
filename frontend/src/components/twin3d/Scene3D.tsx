@@ -245,7 +245,7 @@ export function Scene3D({
       </Canvas>
 
       {/* Subtle corner HUD */}
-      <div className="pointer-events-none absolute top-3 left-3 px-2.5 py-1 rounded bg-charcoal/85 border border-line text-[11px] text-muted backdrop-blur-xs tabular-nums">
+      <div className="pointer-events-none absolute top-3 left-3 max-w-[calc(100%-1.5rem)] truncate px-2.5 py-1 rounded-md bg-charcoal border border-line text-[11px] text-muted tabular-nums">
         <span className={isReal ? 'text-agent font-semibold' : 'text-depot font-semibold'}>
           {isReal ? 'NILGIRIS · Ooty–Coonoor (REAL DEM)' : 'SYNTHETIC DEMO'}
         </span>{' '}

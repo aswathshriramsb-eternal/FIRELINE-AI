@@ -94,10 +94,49 @@ def _load_osm_water() -> list[dict[str, Any]]:
     return out
 
 
-def get_satellite_detections() -> dict[str, Any]:
-    """Read locally imported NASA FIRMS CSV if present; never fabricate detections."""
+def sync_firms_detections(
+    days: int = 5,
+    sensor: str = "VIIRS_SNPP_NRT",
+    bbox: str = "76.23,11.18,77.02,11.71",
+) -> dict[str, Any]:
+    """Fetch real Nilgiris CSV hotspots from NASA FIRMS using server-side NASA_FIRMS_MAP_KEY."""
+    key = os.environ.get("NASA_FIRMS_MAP_KEY", "").strip()
     firms_csv = ROOT_DIR / "data" / "raw" / "nilgiris" / "firms_detections.csv"
-    has_key = bool(os.environ.get("NASA_FIRMS_MAP_KEY"))
+    if not key:
+        return {
+            "synced": False,
+            "api_key_configured": False,
+            "error": "NASA_FIRMS_MAP_KEY is not configured in server environment or .env.",
+        }
+    safe_days = max(1, min(int(days), 10))
+    url = f"https://firms.modaps.eosdis.nasa.gov/api/area/csv/{key}/{sensor}/{bbox}/{safe_days}"
+    try:
+        req = urllib.request.Request(url, headers={"User-Agent": "FIRELINE-AI-Digital-Twin/2.0"})
+        with urllib.request.urlopen(req, timeout=15) as resp:
+            raw_csv = resp.read().decode("utf-8", errors="replace").strip()
+        if not raw_csv or "latitude" not in raw_csv.splitlines()[0]:
+            return {
+                "synced": False,
+                "api_key_configured": True,
+                "error": f"Unexpected NASA FIRMS response: {raw_csv[:160].replace(key, '***')}",
+            }
+        firms_csv.parent.mkdir(parents=True, exist_ok=True)
+        firms_csv.write_text(raw_csv + "\n", encoding="utf-8")
+        data = get_satellite_detections()
+        return {"synced": True, "sensor": sensor, "days": safe_days, "bbox": bbox, **data}
+    except Exception as exc:
+        safe_err = str(exc).replace(key, "***")
+        return {"synced": False, "api_key_configured": True, "error": safe_err}
+
+
+def get_satellite_detections(live: bool = False) -> dict[str, Any]:
+    """Read locally imported NASA FIRMS CSV (or fetch live when live=True); never fabricate detections."""
+    if live:
+        sync_res = sync_firms_detections()
+        if sync_res.get("synced"):
+            return sync_res
+    firms_csv = ROOT_DIR / "data" / "raw" / "nilgiris" / "firms_detections.csv"
+    has_key = bool(os.environ.get("NASA_FIRMS_MAP_KEY", "").strip())
     detections: list[dict[str, Any]] = []
     if firms_csv.exists():
         with firms_csv.open("r", encoding="utf-8") as fh:
@@ -112,6 +151,15 @@ def get_satellite_detections() -> dict[str, Any]:
                         "frp_mw": float(row["frp"]) if row.get("frp") else None,
                         "source": "NASA FIRMS",
                     })
+    note = (
+        "Loaded from local NASA FIRMS CSV."
+        if firms_csv.exists()
+        else (
+            "NASA_FIRMS_MAP_KEY configured; call ?live=true or POST /api/model08/sync-firms to fetch Nilgiris hotspots."
+            if has_key
+            else "No local NASA FIRMS CSV imported and no NASA_FIRMS_MAP_KEY configured; returning empty observation list without fabricating detections."
+        )
+    )
     return {
         "source": "NASA FIRMS",
         "is_satellite_observation": True,
@@ -119,11 +167,7 @@ def get_satellite_detections() -> dict[str, Any]:
         "api_key_configured": has_key,
         "count": len(detections),
         "detections": detections[:200],
-        "note": (
-            "Loaded from local NASA FIRMS CSV."
-            if firms_csv.exists()
-            else "No local NASA FIRMS CSV imported and no NASA_FIRMS_MAP_KEY configured; returning empty observation list without fabricating detections."
-        ),
+        "note": note,
     }
 
 

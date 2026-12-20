@@ -74,6 +74,15 @@ export function HazardsView() {
                 </button>
               ))}
             </div>
+            <NexusButton
+              variant="primary"
+              onClick={async () => {
+                await api.syncRealtimeData()
+                await refreshAll()
+              }}
+            >
+              Sync Live AQI
+            </NexusButton>
             <NexusButton variant="secondary" onClick={() => void refreshAll()}>
               <RefreshCw className="w-3.5 h-3.5" />
             </NexusButton>
@@ -82,7 +91,7 @@ export function HazardsView() {
       />
 
       {error && (
-        <div className="p-3 rounded-md bg-red-950/60 border border-red-800 text-xs text-red-200">{error}</div>
+        <div className="p-3 rounded-md bg-critical/15 border border-critical/45 text-xs text-critical">{error}</div>
       )}
 
       {loading ? (
@@ -107,8 +116,18 @@ export function HazardsView() {
               <div className="text-lg font-semibold text-fire">{String(smoke.active_fire_sources)}</div>
             </NexusCard>
             <NexusCard className="p-3.5">
-              <div className="text-[11px] text-muted">Stability Class Proxy</div>
-              <div className="text-sm font-semibold text-ink mt-1">{String(smoke.stability_proxy)}</div>
+              <div className="text-[11px] text-muted">Live Open-Meteo AQI / PBLH</div>
+              {smoke.baseline_air_quality ? (
+                <div className="text-xs font-semibold text-agent mt-1">
+                  PM2.5 {String((smoke.baseline_air_quality as Record<string, unknown>).pm2_5_ug_m3 ?? '—')} µg/m³ · US AQI{' '}
+                  {String((smoke.baseline_air_quality as Record<string, unknown>).us_aqi ?? '—')}
+                  <div className="text-[10px] text-muted font-normal">
+                    PBLH {String((smoke.baseline_air_quality as Record<string, unknown>).boundary_layer_height_m ?? '—')} m
+                  </div>
+                </div>
+              ) : (
+                <div className="text-sm font-semibold text-ink mt-1">{String(smoke.stability_proxy)}</div>
+              )}
             </NexusCard>
           </div>
 
@@ -247,12 +266,12 @@ export function HazardsView() {
                   x: Object.keys(severityDist),
                   y: Object.values(severityDist),
                   type: 'bar',
-                  marker: { color: ['#246BCE', '#20C5E8', '#E9AC45', '#F47738', '#EF4444', '#64748B'] },
+                  marker: { color: ['#3677B8', '#D5E2EC', '#E58A42', '#D95757', '#8996A3', '#2E3E4E'] },
                 },
               ]}
               layout={{
-                xaxis: { gridcolor: '#273549' },
-                yaxis: { title: 'Cells', gridcolor: '#273549' },
+                xaxis: { gridcolor: '#2E3E4E' },
+                yaxis: { title: 'Cells', gridcolor: '#2E3E4E' },
                 margin: { l: 48, r: 16, t: 10, b: 44 },
               }}
             />

@@ -24,7 +24,7 @@ fun IncidentDetailDialog(
         title = {
             Column {
                 Text(
-                    text = if (alert.simulationMode) "[DEMO / SIMULATION] ${alert.severity}" else "${alert.severity} WILDFIRE ALERT",
+                    text = if (alert.simulationMode) "[DEMO / SIMULATION] ${alert.channel} · ${alert.severity}" else "${alert.channel} · ${alert.severity} ALERT",
                     color = sevColor,
                     fontWeight = FontWeight.Bold
                 )
@@ -35,22 +35,31 @@ fun IncidentDetailDialog(
             Column(verticalArrangement = Arrangement.spacedBy(6.dp)) {
                 DetailRow("Alert ID", alert.alertId)
                 DetailRow("Incident ID", alert.incidentId)
+                DetailRow("Channel", alert.channel)
+                DetailRow("Event Type", alert.eventType)
                 DetailRow("Source", alert.source)
-                DetailRow("Simulation", if (alert.simulationMode) "DEMO / SIMULATION" else "Observed")
+                DetailRow("Mode", if (alert.simulationMode) "DEMO / SIMULATION" else "Observed")
                 DetailRow("Status", alert.status)
                 DetailRow("Zone", alert.affectedZone)
                 DetailRow("Coordinates", "${alert.latitude}, ${alert.longitude}")
                 DetailRow("Detected At", alert.detectedAt)
+                alert.approvedBy?.let { DetailRow("Approved By", it) }
+                alert.matchExplanation?.let {
+                    Text("Geo-Match: $it", style = MaterialTheme.typography.labelMedium, color = SafeGreen)
+                }
                 Spacer(Modifier.height(4.dp))
                 Text(alert.message, style = MaterialTheme.typography.bodyMedium)
+                if (alert.messageTa.isNotBlank() && alert.messageTa != alert.message) {
+                    Text(alert.messageTa, style = MaterialTheme.typography.labelMedium)
+                }
             }
         },
         confirmButton = {
-            if (alert.status != "ACKNOWLEDGED") {
+            if (alert.channel == "OPERATIONS" && alert.status != "ACKNOWLEDGED") {
                 Button(onClick = { onAcknowledge(alert.alertId) }) {
                     Text(strings.acknowledge)
                 }
-            } else {
+            } else if (alert.status == "ACKNOWLEDGED") {
                 Text(strings.acknowledged, color = SafeGreen, fontWeight = FontWeight.SemiBold)
             }
         },

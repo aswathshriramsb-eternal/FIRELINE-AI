@@ -15,8 +15,8 @@ interface AlertDao {
     @Query("SELECT * FROM alerts WHERE alertId = :alertId LIMIT 1")
     suspend fun getById(alertId: String): AlertEntity?
 
-    @Query("SELECT COUNT(*) FROM alerts WHERE incidentId = :incidentId OR alertId = :alertId")
-    suspend fun countExisting(alertId: String, incidentId: String): Int
+    @Query("SELECT COUNT(*) FROM alerts WHERE (incidentId = :incidentId AND channel = :channel) OR alertId = :alertId")
+    suspend fun countExisting(alertId: String, incidentId: String, channel: String): Int
 
     @Query("SELECT MAX(detectedAt) FROM alerts")
     suspend fun getLatestDetectedAt(): String?

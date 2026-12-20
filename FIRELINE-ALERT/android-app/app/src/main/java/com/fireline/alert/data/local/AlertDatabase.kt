@@ -6,7 +6,7 @@ import androidx.room.Room
 import androidx.room.RoomDatabase
 import com.fireline.alert.data.model.AlertEntity
 
-@Database(entities = [AlertEntity::class], version = 1, exportSchema = false)
+@Database(entities = [AlertEntity::class], version = 2, exportSchema = false)
 abstract class AlertDatabase : RoomDatabase() {
     abstract fun alertDao(): AlertDao
 
@@ -20,7 +20,10 @@ abstract class AlertDatabase : RoomDatabase() {
                     context.applicationContext,
                     AlertDatabase::class.java,
                     "fireline_alert_room.db"
-                ).build().also { INSTANCE = it }
+                )
+                    .fallbackToDestructiveMigration()
+                    .build()
+                    .also { INSTANCE = it }
             }
         }
     }

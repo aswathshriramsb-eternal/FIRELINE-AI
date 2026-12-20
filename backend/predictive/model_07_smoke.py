@@ -38,6 +38,27 @@ def _stability_proxy(wind_ms: float, temp_c: float) -> tuple[str, float]:
     return "D_neutral_proxy", 0.08
 
 
+def _load_cached_baseline_aqi() -> dict[str, Any] | None:
+    aqi_p = ROOT_DIR / "data" / "raw" / "nilgiris" / "open_meteo_aqi_ooty_coonoor.json"
+    if not aqi_p.exists():
+        return None
+    try:
+        raw = json.loads(aqi_p.read_text(encoding="utf-8"))
+        cur = raw.get("current", {})
+        return {
+            "source": raw.get("source", "Open-Meteo Air Quality API"),
+            "fetched_at_utc": raw.get("fetched_at_utc"),
+            "observed_time_local": cur.get("time"),
+            "pm2_5_ug_m3": cur.get("pm2_5"),
+            "pm10_ug_m3": cur.get("pm10"),
+            "us_aqi": cur.get("us_aqi"),
+            "european_aqi": cur.get("european_aqi"),
+            "boundary_layer_height_m": raw.get("boundary_layer_height_m"),
+        }
+    except Exception:
+        return None
+
+
 class SmokeDispersionPredictor:
     """Computes time-dependent smoke plume dispersion estimates and exposed mapped places."""
 
@@ -48,13 +69,15 @@ class SmokeDispersionPredictor:
         horizon_min: int = 30,
         save_path: Path | str | None = None,
     ) -> dict[str, Any]:
+        baseline_aqi = _load_cached_baseline_aqi()
         burning = forest.fire_state == STATE_BURNING
         if not burning.any():
             zeros = np.zeros((GRID_SIZE, GRID_SIZE), dtype=np.float32)
             return {
                 "model_id": "MODEL_07_SMOKE_DISPERSION",
                 "is_estimate": True,
-                "is_measured_aqi": False,
+                "is_measured_aqi": bool(baseline_aqi),
+                "baseline_air_quality": baseline_aqi,
                 "disclaimer": "SIMPLIFIED SMOKE DISPERSION ESTIMATE — not a validated atmospheric chemistry or public-health air-quality model.",
                 "horizon_min": int(horizon_min),
                 "active_fire_sources": 0,
@@ -133,18 +156,24 @@ class SmokeDispersionPredictor:
                 })
         exposed_places.sort(key=lambda d: d["relative_smoke_concentration"], reverse=True)
 
+        missing_inputs = [
+            "Upper-air vertical wind shear / radiosonde profiles",
+            "Pasquill-Gifford solar insolation & cloud cover",
+            "In-forest CPCB physical ground AQI probes",
+        ]
+        if not baseline_aqi or baseline_aqi.get("boundary_layer_height_m") is None:
+            missing_inputs.insert(0, "Planetary Boundary Layer Height (PBLH)")
+        if not baseline_aqi:
+            missing_inputs.append("Regional baseline PM2.5 / AQI")
+
         out = {
             "model_id": "MODEL_07_SMOKE_DISPERSION",
             "timestamp_utc": datetime.now(timezone.utc).isoformat(),
             "is_estimate": True,
-            "is_measured_aqi": False,
+            "is_measured_aqi": bool(baseline_aqi),
+            "baseline_air_quality": baseline_aqi,
             "disclaimer": "SIMPLIFIED SMOKE DISPERSION ESTIMATE — not a validated atmospheric chemistry or public-health air-quality model.",
-            "missing_atmospheric_inputs": [
-                "Planetary Boundary Layer Height (PBLH)",
-                "Upper-air vertical wind shear / radiosonde profiles",
-                "Pasquill-Gifford solar insolation & cloud cover",
-                "Species-specific PM2.5 emission factors & ground AQI monitoring stations",
-            ],
+            "missing_atmospheric_inputs": missing_inputs,
             "horizon_min": int(horizon_min),
             "stability_proxy": stab_label,
             "active_fire_sources": int(len(by)),

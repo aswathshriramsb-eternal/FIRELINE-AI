@@ -38,6 +38,7 @@ export function AIPredictionsView({
   const [loadingHindcast, setLoadingHindcast] = useState(false)
   const [error, setError] = useState<string | null>(null)
   const overlapCanvasRef = useRef<HTMLCanvasElement | null>(null)
+  const forecastCanvasRef = useRef<HTMLCanvasElement | null>(null)
 
   useEffect(() => {
     let active = true
@@ -80,6 +81,31 @@ export function AIPredictionsView({
     }
   }
 
+  // Draw crisp 64x64 Model 02 Spread Probability Map whenever horizon / forecast updates
+  useEffect(() => {
+    const cv = forecastCanvasRef.current
+    const grid = m02Pred?.probability_grid as number[][] | undefined
+    if (!cv || !grid || grid.length === 0) return
+    const ctx = cv.getContext('2d')
+    if (!ctx) return
+    const n = grid.length
+    const k = cv.width / n
+    ctx.fillStyle = '#101820'
+    ctx.fillRect(0, 0, cv.width, cv.height)
+    for (let y = 0; y < n; y++) {
+      const row = grid[y]
+      for (let x = 0; x < n; x++) {
+        const p = row[x] ?? 0
+        if (p >= 0.65) ctx.fillStyle = '#D95757'
+        else if (p >= 0.35) ctx.fillStyle = '#E58A42'
+        else if (p >= 0.12) ctx.fillStyle = '#D5E2EC'
+        else if (p > 0.02) ctx.fillStyle = 'rgba(54, 119, 184, 0.55)'
+        else continue
+        ctx.fillRect(x * k, y * k, k, k)
+      }
+    }
+  }, [m02Pred])
+
   // Draw crisp 64x64 Predicted vs Actual overlap map
   useEffect(() => {
     const cv = overlapCanvasRef.current
@@ -88,15 +114,15 @@ export function AIPredictionsView({
     if (!ctx) return
     const n = 64
     const k = cv.width / n
-    ctx.fillStyle = '#12161a'
+    ctx.fillStyle = '#101820'
     ctx.fillRect(0, 0, cv.width, cv.height)
     for (let y = 0; y < n; y++) {
       for (let x = 0; x < n; x++) {
         const i = y * n + x
         const code = hindcast.overlap_grid[i]
-        if (code === 1) ctx.fillStyle = '#22c55e' // True Positive (predicted & actual)
-        else if (code === 2) ctx.fillStyle = '#f59e0b' // False Alarm (predicted only)
-        else if (code === 3) ctx.fillStyle = '#ef4444' // Missed (actual only)
+        if (code === 1) ctx.fillStyle = '#3677B8' // True Positive (predicted & actual)
+        else if (code === 2) ctx.fillStyle = '#E58A42' // False Alarm (predicted only)
+        else if (code === 3) ctx.fillStyle = '#D95757' // Missed (actual only)
         else continue
         ctx.fillRect(x * k, y * k, k, k)
       }
@@ -138,7 +164,7 @@ export function AIPredictionsView({
       />
 
       {error && (
-        <div className="bg-red-950/50 border border-red-700/60 text-red-200 rounded-lg px-3 py-2 text-xs">
+        <div className="bg-critical/15 border border-critical/45 text-critical rounded-lg px-3 py-2 text-xs">
           {error}
         </div>
       )}
@@ -191,31 +217,48 @@ export function AIPredictionsView({
             <h3 className="text-xs font-semibold uppercase tracking-wider text-muted">
               Model 02 · Hybrid Physics + ML Forecast ({horizon * 10} min)
             </h3>
-            <NexusBadge tone={m02Pred?.artifact_loaded ? 'cyan' : 'amber'}>
-              {m02Pred?.artifact_loaded ? `LOADED v${String(m02Pred.model_version ?? '1.1.0')}` : 'LOADING'}
-            </NexusBadge>
+            <div className="flex items-center gap-1.5">
+              {loadingEval && <Loader2 className="w-3.5 h-3.5 animate-spin text-agent" />}
+              <NexusBadge tone={m02Pred?.artifact_loaded ? 'cyan' : 'amber'}>
+                {m02Pred?.artifact_loaded ? `LOADED v${String(m02Pred.model_version ?? '1.1.0')}` : 'LOADING'}
+              </NexusBadge>
+            </div>
           </div>
           {m02Pred ? (
-            <div className="space-y-2">
-              <div className="grid grid-cols-3 gap-2 tabular-nums text-xs">
-                <div className="bg-charcoal border border-line rounded p-2">
-                  <div className="text-[10px] text-muted">Pred. Area</div>
-                  <div className="text-sm font-semibold text-fire">{String(m02Pred.estimated_affected_ha ?? 0)} ha</div>
-                </div>
-                <div className="bg-charcoal border border-line rounded p-2">
-                  <div className="text-[10px] text-muted">Perimeter</div>
-                  <div className="text-sm font-semibold text-agent">{String(m02Pred.predicted_perimeter_m ?? 0)} m</div>
-                </div>
-                <div className="bg-charcoal border border-line rounded p-2">
-                  <div className="text-[10px] text-muted">Direction</div>
-                  <div className="text-sm font-semibold text-ink">
-                    {m02Pred.predicted_spread_direction_deg !== null && m02Pred.predicted_spread_direction_deg !== undefined
-                      ? `${String(m02Pred.predicted_spread_direction_deg)}°`
-                      : 'Standby'}
+            <div className="flex flex-col sm:flex-row gap-3 items-start">
+              <div className="shrink-0">
+                <canvas
+                  ref={forecastCanvasRef}
+                  width={128}
+                  height={128}
+                  className="rounded border border-line bg-obsidian block"
+                  aria-label="Model 02 spread probability forecast map"
+                />
+                <div className="text-[10px] text-muted mt-1 text-center">64×64 Spread Prob.</div>
+              </div>
+              <div className="flex-1 space-y-2 w-full">
+                <div className="grid grid-cols-3 gap-2 tabular-nums text-xs">
+                  <div className="bg-charcoal border border-line rounded p-2">
+                    <div className="text-[10px] text-muted">Pred. Area</div>
+                    <div className="text-sm font-semibold text-fire">{String(m02Pred.estimated_affected_ha ?? 0)} ha</div>
+                  </div>
+                  <div className="bg-charcoal border border-line rounded p-2">
+                    <div className="text-[10px] text-muted">Perimeter</div>
+                    <div className="text-sm font-semibold text-agent">{String(m02Pred.predicted_perimeter_m ?? 0)} m</div>
+                  </div>
+                  <div className="bg-charcoal border border-line rounded p-2">
+                    <div className="text-[10px] text-muted">Direction</div>
+                    <div className="text-sm font-semibold text-ink">
+                      {m02Pred.predicted_spread_direction_deg !== null && m02Pred.predicted_spread_direction_deg !== undefined
+                        ? `${String(m02Pred.predicted_spread_direction_deg)}°`
+                        : 'Standby'}
+                    </div>
                   </div>
                 </div>
+                <p className="text-[11px] text-muted">
+                  {String(m02Pred.note ?? '')} Switching <strong>Horizon (30m–180m)</strong> updates this forecast map &amp; Module 2 Hindcast; calm weather (0.4 m/s) shows slower spread until wind/steps increase.
+                </p>
               </div>
-              <p className="text-[11px] text-muted">{String(m02Pred.note ?? '')}</p>
             </div>
           ) : (
             <p className="text-xs text-muted">Running hybrid physics+ML forecast via /api/model02/forecast...</p>
@@ -389,11 +432,11 @@ export function AIPredictionsView({
                   orientation: 'h',
                   y: Object.keys(ignCv.feature_importance_hgb).reverse(),
                   x: Object.values(ignCv.feature_importance_hgb).reverse(),
-                  marker: { color: '#9675E8' },
+                  marker: { color: '#3677B8' },
                 },
               ]}
               layout={{
-                xaxis: { title: 'Mean Δ ROC-AUC', gridcolor: '#273549', zeroline: true, zerolinecolor: '#475569' },
+                xaxis: { title: 'Mean Δ ROC-AUC', gridcolor: '#2E3E4E', zeroline: true, zerolinecolor: '#475569' },
                 yaxis: { automargin: true },
                 margin: { l: 120, r: 16, t: 10, b: 36 },
               }}
@@ -458,9 +501,9 @@ export function AIPredictionsView({
                 style={{ imageRendering: 'pixelated' }}
               />
               <div className="flex gap-3 text-[10px] text-muted mt-1.5">
-                <span className="inline-flex items-center gap-1"><i className="w-2 h-2 bg-[#22c55e] inline-block" />TP</span>
-                <span className="inline-flex items-center gap-1"><i className="w-2 h-2 bg-[#f59e0b] inline-block" />FP</span>
-                <span className="inline-flex items-center gap-1"><i className="w-2 h-2 bg-[#ef4444] inline-block" />FN</span>
+                <span className="inline-flex items-center gap-1"><i className="w-2 h-2 bg-[#3677B8] inline-block" />TP</span>
+                <span className="inline-flex items-center gap-1"><i className="w-2 h-2 bg-[#E58A42] inline-block" />FP</span>
+                <span className="inline-flex items-center gap-1"><i className="w-2 h-2 bg-[#D95757] inline-block" />FN</span>
               </div>
             </div>
           </div>

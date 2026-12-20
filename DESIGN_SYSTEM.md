@@ -1,24 +1,29 @@
 # FIRELINE AI — NEXUS COMMAND Design System (`DESIGN_SYSTEM.md`)
 
-## 1. Colour Palette & Strict Semantics
-| Token | Hex | Allowed Usage |
+## 1. Colour Palette & Semantic Roles
+
+| Token | Hex | Role |
 |---|---|---|
-| `obsidian` | `#080D19` | Primary canvas & viewport background |
-| `charcoal` | `#111827` | App header, sidebar, structural panels |
-| `panel` | `#1B2638` | Content cards, tables, inspector surfaces |
-| `elevated` | `#243247` | Popovers, modals, command palette, active hover surfaces |
-| `line` | `#273549` | `1px` hairline structural borders |
-| `electric` | `#246BCE` | Primary actions, active selections, navigation highlights |
-| `agent` | `#20C5E8` | Operational status, live telemetry, fleet units, spread forecast |
-| `fire` | `#F47738` | Active wildfire indicators, ignition mode, thermal metrics |
-| `depot` | `#E9AC45` | Warnings, weather overrides, uncertainty indicators |
-| `risk` | `#9675E8` | AI ignition risk, predictive analytics, what-if mode |
-| `ink` | `#EDF2FA` | Primary readable typography |
-| `muted` | `#96A3B7` | Labels, metadata, units, secondary copy |
+| `obsidian` | `#080D19` | Primary canvas & deep background |
+| `charcoal` | `#111827` | Navigation sidebar, header, metric strips, Plotly plot area |
+| `panel` | `#1B2638` | Structured panels & drawers |
+| `elevated` | `#243247` | Modals, active table rows, elevated inspectors |
+| `line` | `#273549` | `1px` structural hairlines & chart gridlines |
+| `ink` | `#EDF2FA` | Primary readable text |
+| `muted` | `#96A3B7` | Secondary text, labels, axis ticks |
+| `electric` | `#246BCE` | Primary interactions & active selections |
+| `agent` | `#20C5E8` | Operational status, live sync, optimised strategy |
+| `fire` | `#F47738` | Active wildfire, thermal intensity, baseline fire burden |
+| `depot` | `#E9AC45` | Warnings, wind/horizon indicators, validation notices |
+| `risk` | `#9675E8` | Predictive AI layers, What-If mode, ablation series |
 
-> **Policy:** Green is NOT used as a primary branding or chrome accent anywhere in the UI. Borders use crisp `1px` hairlines without heavy glow or neon gradients.
+## 2. Typography & Numeric Discipline
+- **Font Stack:** `Inter, "IBM Plex Sans", Manrope, system-ui, sans-serif` (zero external CDN dependency for offline demos).
+- **Hierarchy:** `18px` (`text-lg`, weight `600`) page headings; `14px` (`text-sm`, `600`) section titles; `12px` (`text-xs`) body & table cells; `10–11px` metadata & chart ticks.
+- **Numeric Alignment:** `.tabular-nums` (`font-variant-numeric: tabular-nums`) enforced on every metric strip, clock, coordinate, and table column.
 
-## 2. Typography & Components
-- **Typeface:** `Inter`, `IBM Plex Sans`, `Manrope`, `system-ui`; `.tabular-nums` for all live metrics, timestamps, and coordinates.
-- **Iconography:** Unified `lucide-react` at `14px` (`w-3.5 h-3.5`) and `16px` (`w-4 h-4`).
-- **Primitives (`frontend/src/components/ui/NexusUI.tsx`):** `NexusCard`, `NexusBadge`, `NexusPageHeader`, `NexusButton`, `NexusConfirmModal`.
+## 3. Reusable Primitives ([NexusUI.tsx](file:///d:/OneDrive/Documents/fireline/frontend/src/components/ui/NexusUI.tsx))
+- `NexusPageHeader`: Title, badges, contextual description, primary/secondary actions separated by a bottom `1px` hairline.
+- `NexusMetricStrip`: Single-row hairline-divided KPI bar (`grid` + `divide-x divide-line`) used across Overview, Simulation Twin, and Analytics.
+- `NexusCard`, `NexusBadge`, `NexusButton` (`primary` | `secondary` | `ghost` | `danger`), `NexusEmptyState`, `NexusConfirmModal`.
+- `PlotlyChart`: Unified `#111827` plot area, `#96A3B7` axes, and `#273549` gridlines.

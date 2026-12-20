@@ -35,6 +35,9 @@ export function EnvironmentalView({
   staticData: StaticForestData
 }) {
   const [fuelData, setFuelData] = useState<FuelConditionPayload | null>(null)
+  const [realtime, setRealtime] = useState<Record<string, unknown> | null>(null)
+  const [syncingLive, setSyncingLive] = useState(false)
+  const [syncMsg, setSyncMsg] = useState<string | null>(null)
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState<string | null>(null)
 
@@ -42,12 +45,32 @@ export function EnvironmentalView({
     setLoading(true)
     setError(null)
     try {
-      const res = (await api.getModel06Fuel()) as unknown as FuelConditionPayload
-      setFuelData(res)
+      const [res, rt] = await Promise.all([api.getModel06Fuel(), api.getRealtimeStatus()])
+      setFuelData(res as unknown as FuelConditionPayload)
+      setRealtime(rt)
     } catch (e) {
       setError(String(e))
     } finally {
       setLoading(false)
+    }
+  }
+
+  const handleSyncRealtime = async () => {
+    setSyncingLive(true)
+    setError(null)
+    try {
+      const res = await api.syncRealtimeData()
+      setRealtime(res)
+      const cw = (res.current_weather as Record<string, unknown> | undefined) ?? {}
+      const ca = ((res.current_aqi as Record<string, unknown> | undefined)?.current as Record<string, unknown> | undefined) ?? {}
+      setSyncMsg(
+        `Synced Open-Meteo Live: ${String(cw.temperature_2m ?? '—')}°C, RH ${String(cw.relative_humidity_2m ?? '—')}%, Wind ${String(cw.wind_speed_10m ?? '—')} m/s, PM2.5 ${String(ca.pm2_5 ?? '—')} µg/m³ (US AQI ${String(ca.us_aqi ?? '—')}).`,
+      )
+      await load()
+    } catch (e) {
+      setError(String(e))
+    } finally {
+      setSyncingLive(false)
     }
   }
 
@@ -71,21 +94,62 @@ export function EnvironmentalView({
             <NexusBadge tone={staticData.geo?.is_real_dem ? 'blue' : 'amber'}>
               {staticData.geo?.is_real_dem ? 'NILGIRIS REAL DEM + WORLDCOVER' : 'SYNTHETIC DEMO'}
             </NexusBadge>
-            <NexusBadge tone="amber">
+            <NexusBadge tone={fuelData?.sentinel2_status?.local_scene_present ? 'blue' : 'amber'}>
               {fuelData?.sentinel2_status?.local_scene_present ? 'SENTINEL-2 PRESENT' : 'SENTINEL-2 OFFLINE PROXY'}
             </NexusBadge>
           </>
         }
         actions={
-          <NexusButton variant="secondary" onClick={() => void load()}>
-            <RefreshCw className="w-3.5 h-3.5" />
-            Refresh Fuel Index
-          </NexusButton>
+          <div className="flex flex-wrap items-center gap-2">
+            {Boolean(realtime?.cdse_configured) && (
+              <NexusButton
+                variant="secondary"
+                onClick={async () => {
+                  setSyncingLive(true)
+                  setError(null)
+                  try {
+                    const res = await api.syncModel06Sentinel2(45)
+                    if (res.synced) {
+                      setSyncMsg(
+                        `Synced Sentinel-2 L2A (CDSE): NDVI ${String(res.mean_ndvi ?? '—')}, NDMI ${String(res.mean_ndmi ?? '—')} (${String(res.cloud_masked_pct ?? '—')}% masked).`,
+                      )
+                    } else if (res.error) {
+                      setError(String(res.error))
+                    }
+                    await load()
+                  } catch (e) {
+                    setError(String(e))
+                  } finally {
+                    setSyncingLive(false)
+                  }
+                }}
+                disabled={syncingLive}
+              >
+                <RefreshCw className={`w-3.5 h-3.5 ${syncingLive ? 'animate-spin' : ''}`} />
+                Sync Sentinel-2
+              </NexusButton>
+            )}
+            <NexusButton variant="primary" onClick={() => void handleSyncRealtime()} disabled={syncingLive}>
+              <RefreshCw className={`w-3.5 h-3.5 ${syncingLive ? 'animate-spin' : ''}`} />
+              {syncingLive ? 'Syncing Live...' : 'Sync Real-Time Weather & AQI'}
+            </NexusButton>
+            <NexusButton variant="secondary" onClick={() => void load()}>
+              <RefreshCw className="w-3.5 h-3.5" />
+              Refresh Fuel Index
+            </NexusButton>
+          </div>
         }
       />
 
+      {syncMsg && (
+        <div className="px-3.5 py-2 rounded-md bg-agent/10 border border-agent/40 text-xs text-agent flex justify-between items-center">
+          <span>{syncMsg}</span>
+          <button onClick={() => setSyncMsg(null)} className="underline cursor-pointer">Dismiss</button>
+        </div>
+      )}
+
       {error && (
-        <div className="p-3 rounded-md bg-red-950/60 border border-red-800 text-xs text-red-200">{error}</div>
+        <div className="p-3 rounded-md bg-critical/15 border border-critical/45 text-xs text-critical">{error}</div>
       )}
 
       {/* Telemetry & Provenance Cards */}
@@ -104,12 +168,24 @@ export function EnvironmentalView({
           <div className="text-[11px] text-muted flex items-center gap-1.5">
             <CloudSun className="w-3.5 h-3.5 text-agent" /> Live Atmosphere
           </div>
-          <div className="text-lg font-semibold text-agent">
-            {simState.weather.speed_ms.toFixed(1)} m/s · {simState.weather.temp_c.toFixed(1)}°C
-          </div>
-          <div className="text-[10px] text-muted">
-            Bearing {Math.round(simState.weather.to_deg)}° · RH {Math.round(simState.weather.humidity_pct)}%
-          </div>
+          {(() => {
+            const cw = (realtime?.current_weather as Record<string, unknown> | undefined) ?? null
+            const sp = cw?.wind_speed_10m !== undefined ? Number(cw.wind_speed_10m) : simState.weather.speed_ms
+            const tc = cw?.temperature_2m !== undefined ? Number(cw.temperature_2m) : simState.weather.temp_c
+            const rh = cw?.relative_humidity_2m !== undefined ? Number(cw.relative_humidity_2m) : simState.weather.humidity_pct
+            const dir = cw?.wind_direction_10m !== undefined ? Number(cw.wind_direction_10m) : simState.weather.to_deg
+            const obsTime = cw?.time ? String(cw.time) : 'Cached Step'
+            return (
+              <>
+                <div className="text-lg font-semibold text-agent">
+                  {sp.toFixed(1)} m/s · {tc.toFixed(1)}°C
+                </div>
+                <div className="text-[10px] text-muted">
+                  Dir {Math.round(dir)}° · RH {Math.round(rh)}% · {obsTime}
+                </div>
+              </>
+            )
+          })()}
         </NexusCard>
 
         <NexusCard className="p-3.5 space-y-1">
@@ -149,12 +225,12 @@ export function EnvironmentalView({
                 x: Object.keys(counts).map((k) => k.replace(/_/g, ' ')),
                 y: Object.values(counts),
                 type: 'bar',
-                marker: { color: ['#273549', '#246BCE', '#E9AC45', '#20C5E8', '#F47738'] },
+                marker: { color: ['#2E3E4E', '#3677B8', '#E58A42', '#D5E2EC', '#D95757'] },
               },
             ]}
             layout={{
-              xaxis: { gridcolor: '#273549' },
-              yaxis: { title: 'Cells', gridcolor: '#273549' },
+              xaxis: { gridcolor: '#2E3E4E' },
+              yaxis: { title: 'Cells', gridcolor: '#2E3E4E' },
               margin: { l: 48, r: 16, t: 10, b: 48 },
             }}
           />

@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useMemo, useState } from 'react'
 import { AlertTriangle, ArrowUpDown, CheckCircle2, RefreshCw, Search, ShieldAlert } from 'lucide-react'
 import { api } from '../api'
+import { DualNotificationConsole, type DualTab } from './DualNotificationConsole'
 import { NexusBadge, NexusButton, NexusCard, NexusPageHeader } from './ui/NexusUI'
 
 interface IncidentItem {
@@ -32,6 +33,7 @@ export function IncidentsView() {
   const [sortDir, setSortDir] = useState<'asc' | 'desc'>('desc')
   const [selected, setSelected] = useState<IncidentItem | null>(null)
   const [toast, setToast] = useState<string | null>(null)
+  const [workspaceTab, setWorkspaceTab] = useState<'verification' | DualTab>('verification')
 
   const refresh = useCallback(async () => {
     setLoading(true)
@@ -132,6 +134,16 @@ export function IncidentsView() {
         }
         actions={
           <>
+            <NexusButton
+              variant="secondary"
+              onClick={async () => {
+                const res = await api.syncModel08Firms(5)
+                setToast(`NASA FIRMS sync: ${Number(res.count ?? 0)} Nilgiris hotspot(s) in last 5 days.`)
+                await refresh()
+              }}
+            >
+              Sync NASA FIRMS
+            </NexusButton>
             <NexusButton variant="danger" onClick={() => void handleSubmitDemo()}>
               + Submit [DEMO / SIMULATION]
             </NexusButton>
@@ -170,9 +182,37 @@ export function IncidentsView() {
         </div>
       )}
       {error && (
-        <div className="px-3.5 py-2 rounded-md bg-red-950/60 border border-red-800 text-xs text-red-200">{error}</div>
+        <div className="px-3.5 py-2 rounded-md bg-critical/15 border border-critical/45 text-xs text-critical">{error}</div>
       )}
 
+      {/* Workspace Switcher: Model 08 + System A Ops + System B Community + Audit */}
+      <div className="flex flex-wrap gap-2 border-b border-line pb-2">
+        {(
+          [
+            ['verification', 'Incident Verification (Model 08)'],
+            ['operations', 'System A · Operations Alerts'],
+            ['community', 'System B · Community Geo-Alerts & Approval'],
+            ['audit', 'Delivery Tracking & Audit Log'],
+          ] as const
+        ).map(([id, label]) => (
+          <button
+            key={id}
+            onClick={() => setWorkspaceTab(id)}
+            className={`px-3 py-1.5 rounded-md text-xs font-medium cursor-pointer transition-colors ${
+              workspaceTab === id
+                ? 'bg-electric text-white'
+                : 'bg-charcoal text-muted hover:text-ink border border-line'
+            }`}
+          >
+            {label}
+          </button>
+        ))}
+      </div>
+
+      {workspaceTab !== 'verification' ? (
+        <DualNotificationConsole activeSubTab={workspaceTab} />
+      ) : (
+        <>
       {/* Search & Status Filters */}
       <div className="flex flex-wrap items-center gap-2">
         <div className="relative flex-1 min-w-[220px]">
@@ -204,11 +244,7 @@ export function IncidentsView() {
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
         <NexusCard className="lg:col-span-2 overflow-hidden">
           {loading ? (
-            <div className="p-6 space-y-2">
-              <div className="h-4 w-48 bg-elevated rounded animate-pulse" />
-              <div className="h-8 w-full bg-elevated/60 rounded animate-pulse" />
-              <div className="h-8 w-full bg-elevated/60 rounded animate-pulse" />
-            </div>
+            <div className="p-6 text-xs text-muted">Loading Model 08 incident feed...</div>
           ) : filteredAndSorted.length === 0 ? (
             <div className="p-6 text-xs text-muted">
               No matching incidents found. Submit a clearly labelled [DEMO / SIMULATION] incident above or import a local NASA FIRMS CSV.
@@ -336,6 +372,8 @@ export function IncidentsView() {
           )}
         </NexusCard>
       </div>
+        </>
+      )}
     </div>
   )
 }

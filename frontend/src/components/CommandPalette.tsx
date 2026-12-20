@@ -68,15 +68,15 @@ export function CommandPalette({
       role="dialog"
       aria-modal="true"
       aria-label="Global Command Palette"
-      className="fixed inset-0 z-50 bg-black/65 backdrop-blur-[2px] flex items-start justify-center pt-[12vh] p-4"
+      className="fixed inset-0 z-50 bg-black/70 flex items-start justify-center pt-[12vh] p-4"
       onClick={onClose}
     >
       <div
-        className="w-full max-w-lg bg-elevated border border-line rounded-xl shadow-2xl overflow-hidden"
+        className="w-full max-w-lg bg-elevated border border-line rounded-lg shadow-xl overflow-hidden"
         onClick={(e) => e.stopPropagation()}
       >
-        <div className="flex items-center gap-2.5 px-3.5 py-2.5 border-b border-line bg-charcoal/80">
-          <Search className="w-4 h-4 text-agent shrink-0" />
+        <div className="flex items-center gap-2.5 px-3.5 py-2.5 border-b border-line bg-charcoal">
+          <Search className="w-4 h-4 text-electric shrink-0" />
           <input
             autoFocus
             value={query}
@@ -134,11 +134,11 @@ export function CommandPalette({
           )}
         </div>
 
-        <div className="px-3.5 py-1.5 bg-charcoal/90 border-t border-line flex items-center justify-between text-[10px] text-muted">
+        <div className="px-3.5 py-1.5 bg-charcoal border-t border-line flex items-center justify-between text-[10px] text-muted">
           <span className="inline-flex items-center gap-1">
-            <Command className="w-3 h-3 text-agent" /> ↑↓ Navigate · ↵ Execute · Esc Close
+            <Command className="w-3 h-3 text-electric" /> ↑↓ Navigate · ↵ Execute · Esc Close
           </span>
-          <span>NEXUS COMMAND</span>
+          <span className="font-mono">FIRELINE AI · GIS COMMAND</span>
         </div>
       </div>
     </div>

@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 import json
+import os
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
@@ -185,9 +186,15 @@ def build_models_status_registry(
             "technical_ready": e07,
             "real_world_validated": False,
             "model_version": "1.0.0",
-            "inputs": "Active fire heat release, wind vector, stability proxy, terrain elevation",
+            "inputs": (
+                "Active fire heat release, Open-Meteo live wind/PBLH & regional PM2.5/AQI, terrain elevation"
+                if (ROOT_DIR / "data" / "raw" / "nilgiris" / "open_meteo_aqi_ooty_coonoor.json").exists()
+                else "Active fire heat release, wind vector, stability proxy, terrain elevation"
+            ),
             "known_limitations": [
-                "Lacks boundary-layer mixing height, upper-air soundings, and CPCB ground AQI sensors.",
+                "Live Open-Meteo regional AQI & PBLH active; lacks upper-air radiosondes & in-forest CPCB probes."
+                if (ROOT_DIR / "data" / "raw" / "nilgiris" / "open_meteo_aqi_ooty_coonoor.json").exists()
+                else "Lacks boundary-layer mixing height, upper-air soundings, and CPCB ground AQI sensors.",
             ],
             "last_successful_test": ts07,
         },
@@ -206,7 +213,9 @@ def build_models_status_registry(
             "model_version": "1.0.0",
             "inputs": "Hotspot lat/lon, confidence, timestamp, source (optional FIRMS CSV or DEMO)",
             "known_limitations": [
-                "Live NASA FIRMS API polling requires optional free MAP_KEY; demo events are tagged SIMULATION.",
+                "NASA_FIRMS_MAP_KEY configured (live Nilgiris sync enabled); demo events are tagged SIMULATION."
+                if os.environ.get("NASA_FIRMS_MAP_KEY", "").strip()
+                else "Live NASA FIRMS API polling requires optional free MAP_KEY; demo events are tagged SIMULATION.",
             ],
             "last_successful_test": ts08,
         },

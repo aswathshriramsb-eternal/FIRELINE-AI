@@ -1,5 +1,6 @@
-import { useState } from 'react'
-import { BookOpen, Database, ExternalLink, Flame, HelpCircle, Layers, ShieldAlert } from 'lucide-react'
+import { useEffect, useState } from 'react'
+import { BookOpen, Database, ExternalLink, Flame, HelpCircle, Layers, RefreshCw, ShieldAlert } from 'lucide-react'
+import { api } from '../api'
 import type { StaticForestData } from '../types'
 import { NexusBadge, NexusButton, NexusCard, NexusPageHeader } from './ui/NexusUI'
 
@@ -12,8 +13,51 @@ type DocTab = 'datasets' | 'architecture' | 'guide' | 'glossary'
 
 export function DataSourcesView({ staticData, onLoadHackathonDemo }: DataSourcesViewProps) {
   const [docTab, setDocTab] = useState<DocTab>('datasets')
+  const [satStatus, setSatStatus] = useState<{ api_key_configured?: boolean; local_csv_present?: boolean; count?: number } | null>(null)
+  const [s2Status, setS2Status] = useState<{
+    cdse_configured?: boolean
+    local_scene_present?: boolean
+    mean_ndvi?: number | null
+    mean_ndmi?: number | null
+    cloud_masked_pct?: number | null
+    synced_at_utc?: string
+    error?: string
+  } | null>(null)
+  const [syncingFirms, setSyncingFirms] = useState(false)
+  const [syncingS2, setSyncingS2] = useState(false)
   const geo = staticData.geo
   const prov = geo?.meta?.data_provenance ?? {}
+
+  useEffect(() => {
+    void api.getSatelliteStatus().then((res) => setSatStatus(res as { api_key_configured?: boolean; local_csv_present?: boolean; count?: number })).catch(() => {})
+    void api.getSentinel2Status().then((res) => setS2Status(res as typeof s2Status)).catch(() => {})
+  }, [])
+
+  const handleSyncFirms = async () => {
+    setSyncingFirms(true)
+    try {
+      const res = await api.syncModel08Firms(5)
+      setSatStatus(res as { api_key_configured?: boolean; local_csv_present?: boolean; count?: number })
+    } finally {
+      setSyncingFirms(false)
+    }
+  }
+
+  const handleSyncSentinel2 = async () => {
+    setSyncingS2(true)
+    try {
+      const res = await api.syncModel06Sentinel2(45)
+      setS2Status(res as typeof s2Status)
+    } finally {
+      setSyncingS2(false)
+    }
+  }
+
+  const firmsKeyActive = Boolean(satStatus?.api_key_configured)
+  const firmsCsvPresent = Boolean(satStatus?.local_csv_present)
+  const firmsCount = Number(satStatus?.count ?? 0)
+  const cdseActive = Boolean(s2Status?.cdse_configured)
+  const s2Present = Boolean(s2Status?.local_scene_present)
 
   const datasets = [
     {
@@ -51,17 +95,29 @@ export function DataSourcesView({ staticData, onLoadHackathonDemo }: DataSources
     {
       name: 'NASA FIRMS Active Fire / Historical Archive',
       source: 'NASA EOSDIS',
-      kind: 'Unavailable (MAP_KEY required)',
+      kind: firmsKeyActive ? 'Actual Source Data (MAP_KEY Active)' : 'Unavailable (MAP_KEY required)',
       res: '375 m VIIRS / 1 km MODIS',
-      status: 'Offline Heuristic Active',
+      status: firmsKeyActive
+        ? firmsCsvPresent
+          ? `Downloaded & Cached (${firmsCount} hotspots)`
+          : 'MAP_KEY Configured · Ready to Sync'
+        : 'Offline Heuristic Active',
       url: 'https://firms.modaps.eosdis.nasa.gov/',
     },
     {
       name: 'Copernicus Data Space (Sentinel-2 NDMI)',
       source: 'ESA CDSE',
-      kind: 'Unavailable (OAuth required)',
+      kind: s2Present
+        ? 'Actual Source Data (Sentinel-2 L2A)'
+        : cdseActive
+          ? 'CDSE OAuth Active'
+          : 'Unavailable (OAuth required)',
       res: '10–20 m',
-      status: 'VPD / RH Proxy Active',
+      status: s2Present
+        ? `Cached (NDVI ${s2Status?.mean_ndvi ?? '—'}, NDMI ${s2Status?.mean_ndmi ?? '—'})`
+        : cdseActive
+          ? 'OAuth Configured · Ready to Sync'
+          : 'VPD / RH Proxy Active',
       url: 'https://dataspace.copernicus.eu/',
     },
   ]
@@ -109,9 +165,30 @@ export function DataSourcesView({ staticData, onLoadHackathonDemo }: DataSources
       {docTab === 'datasets' && (
         <>
           <NexusCard className="p-3 overflow-x-auto">
-            <h3 className="text-xs font-semibold uppercase tracking-wider text-muted mb-2">
-              Authoritative Dataset Inventory
-            </h3>
+            <div className="flex items-center justify-between gap-2 mb-2">
+              <h3 className="text-xs font-semibold uppercase tracking-wider text-muted">
+                Authoritative Dataset Inventory
+              </h3>
+              <div className="flex flex-wrap items-center gap-2">
+                {firmsKeyActive && (
+                  <NexusButton variant="secondary" onClick={() => void handleSyncFirms()} disabled={syncingFirms}>
+                    <RefreshCw className={`w-3 h-3 ${syncingFirms ? 'animate-spin' : ''}`} />
+                    {syncingFirms ? 'Syncing NASA FIRMS...' : 'Sync NASA FIRMS (5d)'}
+                  </NexusButton>
+                )}
+                {cdseActive && (
+                  <NexusButton variant="secondary" onClick={() => void handleSyncSentinel2()} disabled={syncingS2}>
+                    <RefreshCw className={`w-3 h-3 ${syncingS2 ? 'animate-spin' : ''}`} />
+                    {syncingS2 ? 'Syncing Sentinel-2...' : 'Sync Sentinel-2 (CDSE)'}
+                  </NexusButton>
+                )}
+              </div>
+            </div>
+            {s2Status?.error && (
+              <div className="mb-2 px-3 py-1.5 rounded border border-fire/40 bg-fire/10 text-[11px] text-fire">
+                Sentinel-2 CDSE Sync: {s2Status.error}
+              </div>
+            )}
             <table className="w-full text-xs">
               <thead>
                 <tr className="border-b border-line text-muted">

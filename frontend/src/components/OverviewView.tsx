@@ -3,29 +3,23 @@ import {
   ArrowRight,
   BarChart3,
   BrainCircuit,
-  CloudFog,
   Database,
-  Flame,
   Globe2,
   Layers,
   Play,
   Server,
   ShieldAlert,
-  Thermometer,
-  Trees,
   Truck,
-  Wind,
 } from 'lucide-react'
 import type { PredictionPayload, SimulationState, StaticForestData } from '../types'
-import { NexusBadge, NexusCard } from './ui/NexusUI'
+import type { AIIntelligenceSubView } from './AIIntelligenceHub'
+import { NexusBadge, NexusButton, NexusCard, NexusMetricStrip, NexusPageHeader } from './ui/NexusUI'
 
-type OverviewNavTarget =
+export type OverviewNavTarget =
+  | 'overview'
   | 'grid'
   | 'district'
-  | 'predict'
-  | 'env'
-  | 'resources'
-  | 'hazards'
+  | 'ai'
   | 'incidents'
   | 'analytics'
   | 'compare'
@@ -36,7 +30,7 @@ interface OverviewViewProps {
   simState: SimulationState
   staticData: StaticForestData
   prediction: PredictionPayload | null
-  onNavigate: (tab: OverviewNavTarget) => void
+  onNavigate: (tab: OverviewNavTarget, aiSub?: AIIntelligenceSubView) => void
   onStep: () => void
 }
 
@@ -51,256 +45,242 @@ export function OverviewView({
     simState.risk_distribution.high.pct + simState.risk_distribution.critical.pct
   ).toFixed(1)
   const readyUnits = simState.units.filter((u) => u.charges > 0 && u.cooldown === 0).length
-  const topAsset = prediction?.vulnerable_regions?.[0]
+  const totalTravel = simState.units.reduce((sum, u) => sum + u.distance_km, 0)
+  const regions = prediction?.vulnerable_regions ?? []
 
-  const launchCards: Array<{
-    id: OverviewNavTarget
+  const workspaceShortcuts: Array<{
+    tab: OverviewNavTarget
+    aiSub?: AIIntelligenceSubView
     title: string
-    desc: string
+    meta: string
     icon: typeof Layers
-    tone: string
   }> = [
-    {
-      id: 'grid',
-      title: 'Simulation Studio (64×64)',
-      desc: 'Launch 3D/2D cellular automata twin, ignite cells, and deploy units.',
-      icon: Layers,
-      tone: 'text-agent',
-    },
-    {
-      id: 'district',
-      title: 'Nilgiris District Twin',
-      desc: 'Multi-scale 85.5 × 58 km Copernicus DEM & OSM terrain explorer.',
-      icon: Globe2,
-      tone: 'text-electric',
-    },
-    {
-      id: 'predict',
-      title: 'Prediction Studio',
-      desc: 'Ignition risk, spread forecast, Byram intensity & impact exposure.',
-      icon: BrainCircuit,
-      tone: 'text-risk',
-    },
-    {
-      id: 'env',
-      title: 'Environmental & Fuel Intel',
-      desc: 'DEM slope, WorldCover vegetation & VPD fuel condition proxies.',
-      icon: Trees,
-      tone: 'text-agent',
-    },
-    {
-      id: 'resources',
-      title: 'Resource Operations (MILP)',
-      desc: 'Fleet availability, travel estimates & optimal containment assignments.',
-      icon: Truck,
-      tone: 'text-electric',
-    },
-    {
-      id: 'hazards',
-      title: 'Smoke, Evacuation & Recovery',
-      desc: 'Plume dispersion, OSM road risk & post-fire dNBR recovery.',
-      icon: CloudFog,
-      tone: 'text-depot',
-    },
-    {
-      id: 'incidents',
-      title: 'Incident Management',
-      desc: 'Model 08 hotspot verification and [DEMO / SIMULATION] intake.',
-      icon: ShieldAlert,
-      tone: 'text-fire',
-    },
-    {
-      id: 'compare',
-      title: 'Analytics & Strategy Compare',
-      desc: 'Baseline vs Optimised containment benchmarks & CSV/JSON export.',
-      icon: BarChart3,
-      tone: 'text-depot',
-    },
-    {
-      id: 'system',
-      title: 'System & Truthful Status',
-      desc: 'Backend health, inference probes & Model 01–12 limitation registry.',
-      icon: Server,
-      tone: 'text-agent',
-    },
-    {
-      id: 'docs',
-      title: 'Docs & Methodology Centre',
-      desc: 'Datasets, pipeline architecture, user guide, glossary & FAQs.',
-      icon: Database,
-      tone: 'text-muted',
-    },
+    { tab: 'district', title: 'Nilgiris District Twin', meta: '85.5 × 58 km DEM & OSM explorer', icon: Globe2 },
+    { tab: 'ai', aiSub: 'risk', title: 'AI Intelligence Console', meta: 'Models 01–07, 09, 12', icon: BrainCircuit },
+    { tab: 'incidents', title: 'Incident & Dual Alerts', meta: 'Model 08 + Ops & Community', icon: ShieldAlert },
+    { tab: 'analytics', title: 'Simulation Analytics', meta: 'Time series & CSV/JSON export', icon: Activity },
+    { tab: 'compare', title: 'Strategy Comparison', meta: 'Baseline vs MILP benchmarks', icon: BarChart3 },
+    { tab: 'system', title: 'System & Model Registry', meta: 'Live probes & validation status', icon: Server },
+    { tab: 'docs', title: 'Data & Methodology', meta: 'Provenance & user guide', icon: Database },
   ]
 
   return (
     <div className="nexus-enter flex-1 min-h-0 overflow-y-auto p-4 lg:p-6 space-y-5 max-w-7xl w-full mx-auto">
-      {/* Executive Command Banner (Quiet chrome, one crisp status indicator) */}
-      <NexusCard className="p-4 lg:p-5 flex flex-wrap items-center justify-between gap-4">
-        <div className="space-y-1.5">
-          <div className="flex flex-wrap items-center gap-2 text-[11px] text-muted tabular-nums">
-            <span className="inline-flex items-center gap-1.5 text-agent font-medium">
+      <NexusPageHeader
+        title="FIRELINE AI Mission Command"
+        description="Geospatial wildfire digital twin, probabilistic spread forecasting, and autonomous containment across the 6.4 × 6.4 km Ooty–Coonoor study grid."
+        badges={
+          <>
+            <NexusBadge tone="cyan">
               <span className="w-1.5 h-1.5 rounded-full bg-agent" />
               Operational
-            </span>
-            <span>·</span>
-            <span>{staticData.geo?.is_real_dem ? 'Nilgiris Real DEM (6.4×6.4 km)' : 'Synthetic Demo Grid'}</span>
-            <span>·</span>
-            <span className={simState.contained ? 'text-agent' : simState.metrics.burning_cells > 0 ? 'text-fire font-medium' : 'text-muted'}>
+            </NexusBadge>
+            <NexusBadge tone={staticData.geo?.is_real_dem ? 'blue' : 'amber'}>
+              {staticData.geo?.is_real_dem ? 'Nilgiris Real DEM + WorldCover' : 'Synthetic Demo Grid'}
+            </NexusBadge>
+            <NexusBadge tone={simState.contained ? 'cyan' : simState.metrics.burning_cells > 0 ? 'orange' : 'neutral'}>
               {simState.contained
-                ? 'Contained'
+                ? 'Containment Achieved'
                 : simState.metrics.burning_cells > 0
                   ? `${simState.metrics.burning_cells} Active Fire Cells`
                   : 'Standby'}
-            </span>
-          </div>
-          <h2 className="text-lg font-semibold text-ink tracking-tight">
-            FIRELINE AI Mission Command
-          </h2>
-          <p className="text-xs text-muted max-w-2xl leading-relaxed">
-            Geospatial wildfire digital twin, probabilistic spread forecasting, and autonomous containment across the Ooty–Coonoor landscape.
-          </p>
-        </div>
+            </NexusBadge>
+          </>
+        }
+        actions={
+          <>
+            <NexusButton variant="secondary" onClick={onStep}>
+              <Play className="w-3.5 h-3.5 text-agent" />
+              Advance +10m Step
+            </NexusButton>
+            <NexusButton variant="primary" onClick={() => onNavigate('grid')}>
+              Open 3D Digital Twin
+              <ArrowRight className="w-3.5 h-3.5" />
+            </NexusButton>
+          </>
+        }
+      />
 
-        <div className="flex items-center gap-2">
-          <button
-            onClick={onStep}
-            className="inline-flex items-center gap-1.5 px-3 py-2 rounded-md bg-charcoal border border-line hover:border-agent/60 hover:-translate-y-px active:translate-y-px transition-all duration-150 text-xs font-medium text-ink cursor-pointer"
-          >
-            <Play className="w-3.5 h-3.5 text-agent" />
-            Advance +10m Step
-          </button>
-          <button
-            onClick={() => onNavigate('grid')}
-            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-md bg-electric hover:bg-blue-500 hover:-translate-y-px active:translate-y-px transition-all duration-150 text-xs font-semibold text-white cursor-pointer"
-          >
-            Open 3D Digital Twin
-            <ArrowRight className="w-3.5 h-3.5" />
-          </button>
-        </div>
-      </NexusCard>
+      {/* Unified Horizontal Telemetry Bar (replaces repetitive KPI cards) */}
+      <NexusMetricStrip
+        items={[
+          {
+            label: 'Burned Area',
+            value: `${simState.metrics.burned_km2.toFixed(2)} km²`,
+            sub: `${simState.metrics.burned_cells} / 4,096 cells`,
+            toneClass: 'text-fire',
+          },
+          {
+            label: 'Active Burning',
+            value: `${simState.metrics.burning_cells} cells`,
+            sub: `Step ${simState.step}/${simState.horizon_steps}`,
+            toneClass: simState.metrics.burning_cells > 0 ? 'text-fire' : 'text-ink',
+          },
+          {
+            label: 'Containment Status',
+            value: simState.contained ? `Step ${simState.contained_step}` : 'Active Spread',
+            sub: `Strategy: ${simState.strategy}`,
+            toneClass: simState.contained ? 'text-agent' : 'text-depot',
+          },
+          {
+            label: 'High / Critical Risk',
+            value: `${highCritPct}%`,
+            sub: `${regions.length} exposed regions`,
+            toneClass: 'text-risk',
+          },
+          {
+            label: 'Atmosphere',
+            value: `${simState.weather.speed_ms.toFixed(1)} m/s · ${simState.weather.temp_c.toFixed(1)}°C`,
+            sub: `Dir ${Math.round(simState.weather.to_deg)}° · RH ${Math.round(simState.weather.humidity_pct)}%`,
+            toneClass: 'text-agent',
+          },
+          {
+            label: 'Autonomous Fleet',
+            value: `${readyUnits} / ${simState.units.length} Ready`,
+            sub: `${totalTravel.toFixed(1)} km total travel`,
+            toneClass: 'text-ink',
+          },
+        ]}
+      />
 
-      {/* Live Operational Telemetry Strip */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
-        <NexusCard className="p-3.5 space-y-1">
-          <div className="text-[11px] text-muted flex items-center gap-1.5">
-            <Flame className="w-3.5 h-3.5 text-fire" /> Burned Area & Perimeter
-          </div>
-          <div className="text-xl font-semibold text-ink tabular-nums">
-            {simState.metrics.burned_km2.toFixed(2)} km²
-          </div>
-          <div className="text-[11px] text-muted tabular-nums">
-            {simState.metrics.burned_cells} burned · {simState.metrics.burning_cells} burning · Step {simState.step}/{simState.horizon_steps}
-          </div>
-        </NexusCard>
-
-        <NexusCard className="p-3.5 space-y-1">
-          <div className="text-[11px] text-muted flex items-center gap-1.5">
-            <BrainCircuit className="w-3.5 h-3.5 text-risk" /> High / Critical Risk Exposure
-          </div>
-          <div className="text-xl font-semibold text-risk tabular-nums">
-            {highCritPct}%
-          </div>
-          <div className="text-[11px] text-muted truncate">
-            {topAsset ? `Top asset: ${topAsset.name} (${topAsset.threat_level})` : 'Heuristic risk layer active'}
-          </div>
-        </NexusCard>
-
-        <NexusCard className="p-3.5 space-y-1">
-          <div className="text-[11px] text-muted flex items-center gap-1.5">
-            <Wind className="w-3.5 h-3.5 text-agent" /> Atmospheric Conditions
-          </div>
-          <div className="text-xl font-semibold text-ink tabular-nums">
-            {simState.weather.speed_ms.toFixed(1)} m/s
-          </div>
-          <div className="text-[11px] text-muted tabular-nums flex items-center gap-2">
-            <span>Bearing {Math.round(simState.weather.to_deg)}°</span>
-            <span className="inline-flex items-center gap-0.5">
-              <Thermometer className="w-3 h-3 text-depot" /> {simState.weather.temp_c.toFixed(1)}°C
-            </span>
-            <span>RH {Math.round(simState.weather.humidity_pct)}%</span>
-          </div>
-        </NexusCard>
-
-        <NexusCard className="p-3.5 space-y-1">
-          <div className="text-[11px] text-muted flex items-center gap-1.5">
-            <Activity className="w-3.5 h-3.5 text-electric" /> Autonomous Fleet Status
-          </div>
-          <div className="text-xl font-semibold text-agent tabular-nums">
-            {readyUnits} / {simState.units.length} Ready
-          </div>
-          <div className="text-[11px] text-muted tabular-nums">
-            Strategy: <span className="text-ink capitalize">{simState.strategy}</span> · Travel {simState.units.reduce((sum, u) => sum + u.distance_km, 0).toFixed(1)} km
-          </div>
-        </NexusCard>
-      </div>
-
-      {/* Split Operational Workspace: Live Environment + Vulnerable Asset Snapshot vs Directory */}
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
-        <NexusCard className="p-4 space-y-3">
-          <div className="flex items-center justify-between border-b border-line pb-2">
-            <h3 className="text-xs font-semibold uppercase tracking-wider text-muted">
-              Top At-Risk Regions (Model 04)
-            </h3>
+      {/* Asymmetric Split Workspace: Priority Asset Exposure Table (Left 2/3) + Fleet & Workspaces (Right 1/3) */}
+      <div className="grid grid-cols-1 lg:grid-cols-3 gap-5 items-start">
+        <div className="lg:col-span-2 space-y-2.5">
+          <div className="flex items-center justify-between">
+            <div>
+              <h3 className="text-sm font-semibold text-ink">Priority Vulnerable Regions (Model 04)</h3>
+              <p className="text-[11px] text-muted">
+                Ranked exposure across settlements, roads, and dense forest stands near active fire fronts
+              </p>
+            </div>
             <button
-              onClick={() => onNavigate('predict')}
-              className="text-[11px] text-agent hover:underline cursor-pointer"
+              onClick={() => onNavigate('ai', 'risk')}
+              className="text-xs text-agent hover:underline cursor-pointer shrink-0"
             >
-              Open AI Console →
+              Open AI Intelligence →
             </button>
           </div>
-          {(prediction?.vulnerable_regions ?? []).length === 0 ? (
-            <p className="text-xs text-muted">Run a simulation step or open AI Intelligence to inspect ranked asset exposure.</p>
-          ) : (
-            <div className="divide-y divide-line/60 text-xs">
-              {(prediction?.vulnerable_regions ?? []).slice(0, 5).map((r) => (
-                <div key={r.region_id} className="py-2 flex items-center justify-between gap-2">
+
+          <NexusCard className="overflow-hidden">
+            {regions.length === 0 ? (
+              <div className="p-6 text-xs text-muted">
+                Advance the simulation or open AI Intelligence to compute ranked region exposure.
+              </div>
+            ) : (
+              <div className="overflow-x-auto">
+                <table className="w-full text-xs tabular-nums">
+                  <thead className="bg-charcoal border-b border-line text-muted">
+                    <tr>
+                      <th className="text-left py-2 px-3 font-medium">Region</th>
+                      <th className="text-left py-2 px-2 font-medium">Category</th>
+                      <th className="text-left py-2 px-2 font-medium">Threat</th>
+                      <th className="text-right py-2 px-2 font-medium">Exposure</th>
+                      <th className="text-right py-2 px-2 font-medium">Forecast Max</th>
+                      <th className="text-right py-2 px-3 font-medium">Fire Dist.</th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-line/60">
+                    {regions.slice(0, 7).map((r) => (
+                      <tr key={r.region_id} className="hover:bg-charcoal/50 transition-colors">
+                        <td className="py-2 px-3 font-medium text-ink">
+                          {r.name}{' '}
+                          <span className="text-[10px] font-mono text-muted">
+                            ({r.centroid[0]},{r.centroid[1]})
+                          </span>
+                        </td>
+                        <td className="py-2 px-2 text-muted capitalize">{r.asset_type.replace('_', ' ')}</td>
+                        <td className="py-2 px-2">
+                          <NexusBadge
+                            tone={
+                              r.threat_level === 'critical' || r.threat_level === 'high'
+                                ? 'orange'
+                                : r.threat_level === 'moderate'
+                                  ? 'amber'
+                                  : 'cyan'
+                            }
+                          >
+                            {r.threat_level}
+                          </NexusBadge>
+                        </td>
+                        <td className="py-2 px-2 text-right font-semibold text-ink">{r.exposure_score.toFixed(2)}</td>
+                        <td className="py-2 px-2 text-right text-agent">
+                          {Math.round(r.forecast_exposure_max * 100)}%
+                        </td>
+                        <td className="py-2 px-3 text-right text-muted">
+                          {r.nearest_fire_km !== null ? `${r.nearest_fire_km.toFixed(2)} km` : '—'}
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            )}
+          </NexusCard>
+        </div>
+
+        <div className="space-y-4">
+          {/* Compact Fleet Readiness List */}
+          <div className="space-y-2">
+            <div className="flex items-center justify-between">
+              <h3 className="text-sm font-semibold text-ink flex items-center gap-1.5">
+                <Truck className="w-3.5 h-3.5 text-electric" /> Fleet Readiness
+              </h3>
+              <button
+                onClick={() => onNavigate('ai', 'resources')}
+                className="text-xs text-agent hover:underline cursor-pointer"
+              >
+                MILP Ops →
+              </button>
+            </div>
+            <div className="bg-charcoal border border-line rounded-lg divide-y divide-line/70 text-xs tabular-nums">
+              {simState.units.map((u) => (
+                <div key={u.id} className="px-3 py-2 flex items-center justify-between gap-2">
                   <div className="min-w-0">
-                    <div className="font-medium text-ink truncate">{r.name}</div>
-                    <div className="text-[10px] text-muted capitalize">{r.asset_type.replace('_', ' ')}</div>
+                    <div className="font-medium text-ink truncate">{u.name}</div>
+                    <div className="text-[10px] text-muted">
+                      ({u.y}, {u.x}) · {u.charges}/{u.capacity} charges
+                    </div>
                   </div>
-                  <NexusBadge
-                    tone={
-                      r.threat_level === 'critical' || r.threat_level === 'high'
-                        ? 'orange'
-                        : r.threat_level === 'moderate'
-                          ? 'amber'
-                          : 'cyan'
-                    }
+                  <span
+                    className={`text-[10px] font-medium px-2 py-0.5 rounded border ${
+                      u.acted
+                        ? 'bg-electric/15 border-electric/40 text-blue-200'
+                        : u.cooldown > 0
+                          ? 'bg-depot/15 border-depot/40 text-depot'
+                          : 'bg-agent/12 border-agent/35 text-agent'
+                    }`}
                   >
-                    {r.threat_level} · {r.exposure_score.toFixed(2)}
-                  </NexusBadge>
+                    {u.status ?? (u.acted ? 'operating' : 'ready')}
+                  </span>
                 </div>
               ))}
             </div>
-          )}
-        </NexusCard>
+          </div>
 
-        <div className="lg:col-span-2">
-          <h3 className="text-xs font-semibold uppercase tracking-wider text-muted mb-2.5">
-            Intelligence Workspaces
-          </h3>
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-            {launchCards.map((c) => {
-              const Icon = c.icon
-              return (
-                <button
-                  key={c.id}
-                  onClick={() => onNavigate(c.id)}
-                  className="text-left bg-panel hover:bg-elevated border border-line hover:border-agent/50 hover:-translate-y-0.5 active:translate-y-0 rounded-lg p-3.5 transition-all duration-150 cursor-pointer flex items-start gap-3"
-                >
-                  <div className="p-2 rounded-md bg-charcoal border border-line shrink-0">
-                    <Icon className={`w-4 h-4 ${c.tone}`} />
-                  </div>
-                  <div className="min-w-0 flex-1 space-y-0.5">
-                    <div className="flex items-center justify-between">
-                      <span className="text-xs font-semibold text-ink">{c.title}</span>
-                      <ArrowRight className="w-3.5 h-3.5 text-muted shrink-0" />
+          {/* Clean Hairline Workspace Directory */}
+          <div className="space-y-2">
+            <h3 className="text-sm font-semibold text-ink">Platform Workspaces</h3>
+            <div className="bg-charcoal border border-line rounded-lg divide-y divide-line/70">
+              {workspaceShortcuts.map((w) => {
+                const Icon = w.icon
+                return (
+                  <button
+                    key={`${w.tab}-${w.aiSub ?? ''}`}
+                    onClick={() => onNavigate(w.tab, w.aiSub)}
+                    className="w-full px-3 py-2 text-left flex items-center justify-between gap-2.5 hover:bg-panel transition-colors cursor-pointer"
+                  >
+                    <div className="flex items-center gap-2.5 min-w-0">
+                      <Icon className="w-3.5 h-3.5 text-muted shrink-0" />
+                      <div className="min-w-0">
+                        <div className="text-xs font-medium text-ink truncate">{w.title}</div>
+                        <div className="text-[10px] text-muted truncate">{w.meta}</div>
+                      </div>
                     </div>
-                    <div className="text-[11px] text-muted leading-snug">{c.desc}</div>
-                  </div>
-                </button>
-              )
-            })}
+                    <ArrowRight className="w-3 h-3 text-muted shrink-0" />
+                  </button>
+                )
+              })}
+            </div>
           </div>
         </div>
       </div>

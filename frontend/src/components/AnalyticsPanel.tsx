@@ -1,6 +1,7 @@
-import { Download, FileSpreadsheet } from 'lucide-react'
+import { Activity, Download, FileSpreadsheet } from 'lucide-react'
 import type { SimulationState, StaticForestData } from '../types'
 import { PlotlyChart } from './PlotlyChart'
+import { NexusBadge, NexusButton, NexusCard, NexusMetricStrip, NexusPageHeader } from './ui/NexusUI'
 
 interface AnalyticsPanelProps {
   simState: SimulationState
@@ -63,34 +64,40 @@ export function AnalyticsPanel({ simState, staticData }: AnalyticsPanelProps) {
 
   return (
     <div className="space-y-4">
-      <div className="bg-panel border border-line rounded-lg px-3.5 py-2.5 flex flex-wrap items-center justify-between gap-3">
-        <div>
-          <h2 className="text-sm font-semibold text-ink">
-            Simulation Analytics & Metric Export
-          </h2>
-          <p className="text-[11px] text-muted tabular-nums">
-            Scenario: <span className="text-ink font-medium">{simState.scenario_id}</span> · Seed {simState.seed} · Strategy:{' '}
-            <span className="text-safe font-medium">{simState.strategy}</span> · Burned{' '}
-            {simState.metrics.burned_km2.toFixed(2)} km² ({((simState.metrics.burned_cells / 4096) * 100).toFixed(1)}%)
-          </p>
-        </div>
-        <div className="flex items-center gap-2">
-          <button
-            onClick={exportCsv}
-            className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded bg-charcoal border border-line hover:border-safe/60 text-xs text-ink cursor-pointer"
-          >
-            <FileSpreadsheet className="w-3.5 h-3.5 text-safe" />
-            Export CSV
-          </button>
-          <button
-            onClick={exportJson}
-            className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded bg-charcoal border border-line hover:border-agent/60 text-xs text-ink cursor-pointer"
-          >
-            <Download className="w-3.5 h-3.5 text-agent" />
-            Export JSON Report
-          </button>
-        </div>
-      </div>
+      <NexusPageHeader
+        title="Simulation Analytics &amp; Metric Export"
+        description={`Live simulation progression for ${simState.scenario_id} (Seed ${simState.seed}, Strategy: ${simState.strategy}).`}
+        icon={<Activity className="w-4 h-4 text-agent" />}
+        badges={
+          <>
+            <NexusBadge tone="cyan">{simState.strategy.toUpperCase()}</NexusBadge>
+            <NexusBadge tone="neutral">Seed {simState.seed}</NexusBadge>
+          </>
+        }
+        actions={
+          <>
+            <NexusButton variant="secondary" onClick={exportCsv}>
+              <FileSpreadsheet className="w-3.5 h-3.5 text-agent" />
+              Export CSV
+            </NexusButton>
+            <NexusButton variant="primary" onClick={exportJson}>
+              <Download className="w-3.5 h-3.5" />
+              Export JSON Report
+            </NexusButton>
+          </>
+        }
+      />
+
+      <NexusMetricStrip
+        items={[
+          { label: 'Burned Area', value: `${simState.metrics.burned_km2.toFixed(2)} km²`, sub: `${((simState.metrics.burned_cells / 4096) * 100).toFixed(1)}% of 6.4×6.4 km grid`, toneClass: 'text-fire' },
+          { label: 'Active Burning', value: `${simState.metrics.burning_cells} cells`, toneClass: 'text-fire' },
+          { label: 'Completed Tasks', value: String(simState.metrics.completed_assignments ?? 0), toneClass: 'text-agent' },
+          { label: 'Mean Risk Score', value: rd.mean.toFixed(2), toneClass: 'text-risk' },
+          { label: 'Charges Used', value: String(simState.metrics.charges_used) },
+          { label: 'Fleet Travel', value: `${simState.metrics.travel_km.toFixed(1)} km` },
+        ]}
+      />
 
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-4">
         <div className="bg-panel border border-line rounded-lg p-3">
@@ -111,14 +118,14 @@ export function AnalyticsPanel({ simState, staticData }: AnalyticsPanelProps) {
                 type: 'scatter',
                 mode: 'lines',
                 fill: 'tozeroy',
-                fillcolor: 'rgba(244,119,56,0.14)',
-                line: { color: '#F47738', width: 2.2 },
+                fillcolor: 'rgba(229,138,66,0.14)',
+                line: { color: '#E58A42', width: 2.2 },
                 name: 'Burned (km²)',
               },
             ]}
             layout={{
-              xaxis: { title: 'Time (h)', gridcolor: '#273549', zeroline: false },
-              yaxis: { title: 'km²', gridcolor: '#273549', zeroline: false },
+              xaxis: { title: 'Time (h)', gridcolor: '#2E3E4E', zeroline: false },
+              yaxis: { title: 'km²', gridcolor: '#2E3E4E', zeroline: false },
               margin: { l: 42, r: 12, t: 10, b: 34 },
             }}
           />
@@ -142,14 +149,14 @@ export function AnalyticsPanel({ simState, staticData }: AnalyticsPanelProps) {
                 type: 'scatter',
                 mode: 'lines',
                 fill: 'tozeroy',
-                fillcolor: 'rgba(32,197,232,0.14)',
-                line: { color: '#20C5E8', width: 2.2 },
+                fillcolor: 'rgba(54,119,184,0.18)',
+                line: { color: '#D5E2EC', width: 2.2 },
                 name: 'Burning',
               },
             ]}
             layout={{
-              xaxis: { title: 'Time (h)', gridcolor: '#273549', zeroline: false },
-              yaxis: { title: 'Cells', gridcolor: '#273549', zeroline: false },
+              xaxis: { title: 'Time (h)', gridcolor: '#2E3E4E', zeroline: false },
+              yaxis: { title: 'Cells', gridcolor: '#2E3E4E', zeroline: false },
               margin: { l: 42, r: 12, t: 10, b: 34 },
             }}
           />
@@ -160,7 +167,7 @@ export function AnalyticsPanel({ simState, staticData }: AnalyticsPanelProps) {
             <h3 className="text-xs font-semibold uppercase tracking-wider text-muted">
               Predicted Risk Distribution
             </h3>
-            <span className="text-[11px] text-purple-300 tabular-nums">
+            <span className="text-[11px] text-risk tabular-nums">
               mean {rd.mean.toFixed(2)}
             </span>
           </div>
@@ -172,7 +179,7 @@ export function AnalyticsPanel({ simState, staticData }: AnalyticsPanelProps) {
                 y: [rd.low.count, rd.moderate.count, rd.high.count, rd.critical.count],
                 type: 'bar',
                 marker: {
-                  color: ['#246BCE', '#E9AC45', '#9675E8', '#F47738'],
+                  color: ['#3677B8', '#D5E2EC', '#E58A42', '#D95757'],
                 },
                 text: [
                   `${rd.low.pct}%`,
@@ -184,8 +191,8 @@ export function AnalyticsPanel({ simState, staticData }: AnalyticsPanelProps) {
               },
             ]}
             layout={{
-              xaxis: { gridcolor: '#222a32' },
-              yaxis: { title: 'Cells', gridcolor: '#222a32' },
+              xaxis: { gridcolor: '#2E3E4E' },
+              yaxis: { title: 'Cells', gridcolor: '#2E3E4E' },
               margin: { l: 44, r: 12, t: 10, b: 30 },
             }}
           />
@@ -229,14 +236,14 @@ export function AnalyticsPanel({ simState, staticData }: AnalyticsPanelProps) {
                     <span
                       className={`px-1.5 py-0.5 rounded text-[10px] font-medium uppercase ${
                         u.status === 'operating' || u.acted
-                          ? 'bg-sky-500/20 text-sky-300'
+                          ? 'bg-electric/15 text-blue-200'
                           : u.status === 'travelling'
-                            ? 'bg-cyan-500/15 text-cyan-300'
+                            ? 'bg-agent/15 text-agent'
                             : u.status === 'assigned'
-                              ? 'bg-amber-500/15 text-amber-300'
+                              ? 'bg-depot/15 text-depot'
                               : u.status === 'unavailable'
-                                ? 'bg-slate-700/60 text-slate-400'
-                                : 'bg-emerald-500/15 text-emerald-300'
+                                ? 'bg-charcoal text-muted'
+                                : 'bg-agent/15 text-agent'
                       }`}
                     >
                       {u.status ?? (u.acted ? 'operating' : u.mode)}
@@ -256,12 +263,12 @@ export function AnalyticsPanel({ simState, staticData }: AnalyticsPanelProps) {
           </table>
         </div>
 
-        <div className="bg-panel border border-line rounded-lg p-3">
-          <h3 className="text-xs font-semibold uppercase tracking-wider text-muted mb-2">
+        <NexusCard className="p-3.5">
+          <h3 className="text-xs font-semibold text-muted mb-2">
             AI Risk Engine Transparency
           </h3>
           <p className="text-xs text-ink mb-2">
-            <span className="text-purple-300 font-medium">{staticData.model_info.model_label}</span>
+            <span className="text-risk font-medium">{staticData.model_info.model_label}</span>
           </p>
           {report.hgb ? (
             <div className="grid grid-cols-2 gap-2 text-xs tabular-nums mb-2">
@@ -286,12 +293,12 @@ export function AnalyticsPanel({ simState, staticData }: AnalyticsPanelProps) {
                 .map(([k, v]) => (
                   <div key={k} className="flex items-center justify-between text-[11px] tabular-nums">
                     <span className="text-muted">{k}</span>
-                    <span className="text-purple-300">{v.toFixed(4)}</span>
+                    <span className="text-risk">{v.toFixed(4)}</span>
                   </div>
                 ))}
             </div>
           ) : null}
-        </div>
+        </NexusCard>
       </div>
     </div>
   )

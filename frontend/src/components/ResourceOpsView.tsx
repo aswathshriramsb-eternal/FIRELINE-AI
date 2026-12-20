@@ -96,7 +96,7 @@ export function ResourceOpsView({
       />
 
       {error && (
-        <div className="p-3 rounded-md bg-red-950/60 border border-red-800 text-xs text-red-200">{error}</div>
+        <div className="p-3 rounded-md bg-critical/15 border border-critical/45 text-xs text-critical">{error}</div>
       )}
 
       <div className="p-3 rounded-lg bg-depot/10 border border-depot/40 flex items-center gap-2 text-xs text-ink">

@@ -1,8 +1,7 @@
-# FIRELINE AI — Remaining Issues (`REMAINING_ISSUES.md`)
+# FIRELINE AI — Remaining Issues & Honest Limitations (`REMAINING_ISSUES.md`)
 
-1. **FIRELINE ALERT Android APK Build & Device Testing (`Blocked`):**
-   - Kotlin/Jetpack Compose source in `FIRELINE-ALERT/android-app/` is complete, but this Windows workstation lacks Android SDK (`ANDROID_HOME`/`ANDROID_SDK_ROOT` unset), Gradle, and `adb`/emulator. APK build (`.\gradlew.bat assembleDebug`) and device notifications must be verified in Android Studio.
-2. **Live NASA FIRMS Satellite Key (`Partial`):**
-   - Local FIRMS CSV ingestion and offline fallback are verified; live FIRMS API polling requires an optional free user `MAP_KEY`.
-3. **Open-Meteo Non-Commercial Licence Condition (`Note`):**
-   - Open-Meteo is free (`$0`) for hackathon/academic/non-commercial use; commercial deployment requires self-hosting Open-Meteo (AGPLv3) or switching to a public-domain meteorological feed.
+1. **Historical Nilgiris Fire Archive (Models 01 & 02):** `NASA_FIRMS_MAP_KEY` is active for live recent detections (`0` active fires in Nilgiris over the last 5 days), while multi-year labelled Nilgiris ignition scars required for field-validated spatial-block CV and ConvLSTM training are absent. Models 01 & 02 explicitly label synthetic label transfer / synthetic trajectories.
+2. **In-Forest Physical Sensors (Models 03, 06, 07):** Live Open-Meteo Weather, PBLH, and regional `PM2.5`/`US AQI` are integrated, whereas live gravimetric dead-fuel moisture probes, Sentinel-2 NDMI scenes (requires Copernicus OAuth), in-forest CPCB AQI sensors, and field `kW/m` fireline measurements are not available.
+3. **Android APK Build & Live Google FCM (Model 10):** Android SDK (`ANDROID_HOME`), `adb`, and Gradle wrapper are not installed on this Windows host, and no Firebase `google-services.json` or `FIREBASE_SERVICE_ACCOUNT_JSON` credentials are configured; Android compilation and live Google push delivery require Android Studio + user-supplied Firebase project credentials.
+4. **Wide Tables on Narrow `390px` Phones:** On `Overview` at `390×844`, the 6-column Model 04 table uses horizontal intra-card scrolling (`overflow-x-auto`) to keep all numeric columns legible without clipping the page viewport.
+5. **Initial Bundle Size (`vendor-plotly`):** `plotly.js-dist-min` (`~4.8 MB` minified) triggers Vite's chunk-size warning during production build, though charts are lazy-loaded only inside analytics/comparison tabs rather than blocking initial 3D twin load.

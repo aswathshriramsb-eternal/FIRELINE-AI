@@ -11,6 +11,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
 import com.fireline.alert.data.local.AppSettings
+import com.fireline.alert.data.model.LocalityDto
 import com.fireline.alert.ui.LocalizedStrings
 import com.fireline.alert.ui.theme.*
 
@@ -18,7 +19,9 @@ import com.fireline.alert.ui.theme.*
 fun SettingsScreen(
     strings: LocalizedStrings,
     settings: AppSettings,
+    localities: List<LocalityDto>,
     onUpdateSettings: ((AppSettings) -> AppSettings) -> Unit,
+    onSubscribeCommunity: (LocalityDto, Double, Boolean) -> Unit,
     onTestConnection: () -> Unit,
     onReconnect: () -> Unit,
     onTestNotification: () -> Unit,
@@ -30,6 +33,16 @@ fun SettingsScreen(
     var demoSeverity by remember { mutableStateOf("HIGH") }
     var demoMessage by remember { mutableStateOf("Simulated wildfire spread approaching road corridor.") }
 
+    var selectedLoc by remember(localities, settings.subscribedLocality) {
+        mutableStateOf(
+            localities.find { it.name == settings.subscribedLocality }
+                ?: localities.firstOrNull()
+                ?: LocalityDto("Udhagamandalam", "town", 11.41268, 76.70305)
+        )
+    }
+    var subRadius by remember(settings.subscribedRadiusKm) { mutableStateOf(settings.subscribedRadiusKm.toString()) }
+    var subConsent by remember { mutableStateOf(true) }
+
     Column(
         modifier = Modifier
             .fillMaxSize()
@@ -39,6 +52,72 @@ fun SettingsScreen(
         verticalArrangement = Arrangement.spacedBy(12.dp)
     ) {
         Text(strings.settingsTitle, style = MaterialTheme.typography.headlineSmall)
+
+        Card(
+            colors = CardDefaults.cardColors(containerColor = NavyCard),
+            border = BorderStroke(1.dp, NavyBorder)
+        ) {
+            Column(modifier = Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+                Text("Dual Notification Channel Mode", style = MaterialTheme.typography.titleMedium)
+                Text(
+                    "Device ID: ${settings.deviceId} • FCM Token: ${if (settings.fcmToken.isNullOrBlank()) "Not provisioned (WS Active)" else "Registered"}",
+                    style = MaterialTheme.typography.labelMedium
+                )
+                Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
+                    listOf("OPERATIONS" to "System A: Operations", "COMMUNITY" to "System B: Community").forEach { (mode, label) ->
+                        FilterChip(
+                            selected = settings.audienceMode == mode,
+                            onClick = {
+                                onUpdateSettings { it.copy(audienceMode = mode) }
+                                onReconnect()
+                            },
+                            label = { Text(label) }
+                        )
+                    }
+                }
+                if (settings.audienceMode == "OPERATIONS") {
+                    Text("Operational Role:", style = MaterialTheme.typography.labelMedium)
+                    Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                        listOf("CONTROL_ROOM_OPERATOR", "INCIDENT_MANAGER", "RESPONSE_TEAM").forEach { role ->
+                            FilterChip(
+                                selected = settings.operatorRole == role,
+                                onClick = { onUpdateSettings { it.copy(operatorRole = role) } },
+                                label = { Text(role.replace("_", " ")) }
+                            )
+                        }
+                    }
+                } else {
+                    Text("Voluntary Community Area Subscription (No Continuous GPS):", style = MaterialTheme.typography.labelMedium)
+                    val choices = if (localities.isNotEmpty()) localities.take(6) else listOf(selectedLoc)
+                    Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+                        choices.take(3).forEach { loc ->
+                            FilterChip(
+                                selected = selectedLoc.name == loc.name,
+                                onClick = { selectedLoc = loc },
+                                label = { Text(loc.name) }
+                            )
+                        }
+                    }
+                    OutlinedTextField(
+                        value = subRadius,
+                        onValueChange = { subRadius = it },
+                        label = { Text("Subscription Radius (km)") },
+                        singleLine = true,
+                        modifier = Modifier.fillMaxWidth()
+                    )
+                    SwitchRow("Explicit area-alert consent granted", subConsent) { subConsent = it }
+                    Button(
+                        onClick = {
+                            val r = subRadius.toDoubleOrNull()?.coerceIn(0.5, 25.0) ?: 2.5
+                            onSubscribeCommunity(selectedLoc, r, subConsent)
+                        },
+                        modifier = Modifier.fillMaxWidth()
+                    ) {
+                        Text("Subscribe to ${selectedLoc.name}")
+                    }
+                }
+            }
+        }
 
         Card(
             colors = CardDefaults.cardColors(containerColor = NavyCard),
@@ -161,8 +240,8 @@ fun SettingsScreen(
         ) {
             Column(modifier = Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(4.dp)) {
                 Text("About FIRELINE ALERT", style = MaterialTheme.typography.titleMedium)
-                Text("Version 1.0.0 • Standalone Nilgiris Wildfire Early Warning Companion", style = MaterialTheme.typography.labelMedium)
-                Text("Room DB + OkHttp WebSocket + Retrofit + NotificationManager", style = MaterialTheme.typography.labelMedium)
+                Text("Version 2.0.0 • Dual Operations + Community Nilgiris Companion", style = MaterialTheme.typography.labelMedium)
+                Text("Room DB + FCM HTTP v1 + OkHttp WebSocket + Retrofit + NotificationManager", style = MaterialTheme.typography.labelMedium)
             }
         }
     }

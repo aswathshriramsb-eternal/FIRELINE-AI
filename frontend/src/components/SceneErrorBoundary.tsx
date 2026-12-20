@@ -24,9 +24,9 @@ export class SceneErrorBoundary extends Component<Props, State> {
   render() {
     if (this.state.hasError) {
       return (
-        <div className="h-full w-full flex items-center justify-center bg-panel border border-red-700/60 rounded-lg p-6 text-center">
+        <div className="h-full w-full flex items-center justify-center bg-panel border border-critical/50 rounded-lg p-6 text-center">
           <div className="max-w-md space-y-2">
-            <div className="text-sm font-semibold text-red-300">
+            <div className="text-sm font-semibold text-critical">
               {this.props.fallbackTitle ?? '3D Viewport Error'}
             </div>
             <p className="text-xs text-muted">{this.state.message}</p>

@@ -18,16 +18,17 @@ export function PlotlyChart({ data, layout, className = 'w-full h-56' }: PlotlyC
       data,
       {
         paper_bgcolor: 'transparent',
-        plot_bgcolor: '#12161a',
-        font: { color: '#c8d0d8', size: 11, family: 'Inter, system-ui, sans-serif' },
-        margin: { l: 44, r: 16, t: 28, b: 36 },
+        plot_bgcolor: '#1D2935',
+        font: {
+          color: '#8996A3',
+          size: 11,
+          family: 'Inter, "IBM Plex Sans", system-ui, -apple-system, sans-serif',
+        },
+        margin: { l: 44, r: 16, t: 24, b: 34 },
         ...layout,
       },
       { displayModeBar: false, responsive: true },
     )
-    return () => {
-      // Keep chart smooth during rapid stepping; purge only on unmount below
-    }
   }, [data, layout])
 
   useEffect(() => {

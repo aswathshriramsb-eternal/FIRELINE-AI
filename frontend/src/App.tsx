@@ -6,9 +6,9 @@ import {
   BookmarkPlus,
   Box,
   BrainCircuit,
+  ChevronDown,
   ChevronLeft,
   ChevronRight,
-  CloudFog,
   Command,
   Compass,
   Crosshair,
@@ -41,17 +41,17 @@ import { ForestCanvas } from './components/ForestCanvas'
 import { GeographicControls } from './components/GeographicControls'
 import { OverviewView } from './components/OverviewView'
 import { SceneErrorBoundary } from './components/SceneErrorBoundary'
-import { NexusConfirmModal } from './components/ui/NexusUI'
+import { NexusConfirmModal, NexusMetricStrip } from './components/ui/NexusUI'
 import type { SelectedAreaInfo } from './components/twin3d/DistrictExplorer3D'
+import type { AIIntelligenceSubView } from './components/AIIntelligenceHub'
 
-const AIPredictionsView = lazy(() => import('./components/AIPredictionsView').then((m) => ({ default: m.AIPredictionsView })))
+const AIIntelligenceHub = lazy(() =>
+  import('./components/AIIntelligenceHub').then((m) => ({ default: m.AIIntelligenceHub })),
+)
 const AnalyticsPanel = lazy(() => import('./components/AnalyticsPanel').then((m) => ({ default: m.AnalyticsPanel })))
 const CompareView = lazy(() => import('./components/CompareView').then((m) => ({ default: m.CompareView })))
 const DataSourcesView = lazy(() => import('./components/DataSourcesView').then((m) => ({ default: m.DataSourcesView })))
-const EnvironmentalView = lazy(() => import('./components/EnvironmentalView').then((m) => ({ default: m.EnvironmentalView })))
-const HazardsView = lazy(() => import('./components/HazardsView').then((m) => ({ default: m.HazardsView })))
 const IncidentsView = lazy(() => import('./components/IncidentsView').then((m) => ({ default: m.IncidentsView })))
-const ResourceOpsView = lazy(() => import('./components/ResourceOpsView').then((m) => ({ default: m.ResourceOpsView })))
 const SystemHealthView = lazy(() => import('./components/SystemHealthView').then((m) => ({ default: m.SystemHealthView })))
 const DistrictExplorer3D = lazy(() =>
   import('./components/twin3d/DistrictExplorer3D').then((m) => ({ default: m.DistrictExplorer3D })),
@@ -87,10 +87,7 @@ type ActiveTab =
   | 'overview'
   | 'grid'
   | 'district'
-  | 'predict'
-  | 'env'
-  | 'resources'
-  | 'hazards'
+  | 'ai'
   | 'incidents'
   | 'analytics'
   | 'compare'
@@ -129,6 +126,8 @@ export default function App() {
   const [error, setError] = useState<string | null>(null)
 
   const [tab, setTab] = useState<ActiveTab>('grid')
+  const [aiSubView, setAiSubView] = useState<AIIntelligenceSubView>('risk')
+  const [overlaySections, setOverlaySections] = useState({ terrain: true, ai: true, sim: false })
   const [viewMode, setViewMode] = useState<'3d' | '2d'>('3d')
   const [cameraPreset, setCameraPreset] = useState<CameraPreset>('perspective')
   const [presetNonce, setPresetNonce] = useState(0)
@@ -498,7 +497,7 @@ export default function App() {
     return (
       <div className="h-screen flex items-center justify-center bg-obsidian text-ink">
         <div className="flex items-center gap-3 text-sm text-muted">
-          <Flame className="w-5 h-5 text-fire animate-pulse" />
+          <Flame className="w-5 h-5 text-fire" />
           Initializing FIRELINE AI 64×64 digital twin engine...
         </div>
       </div>
@@ -508,9 +507,9 @@ export default function App() {
   if (!simState || !staticData) {
     return (
       <div className="h-screen flex items-center justify-center bg-obsidian p-6">
-        <div className="max-w-md bg-panel border border-red-700/60 rounded-lg p-5 text-sm text-red-200">
+        <div className="max-w-md bg-panel border border-critical/50 rounded-lg p-5 text-sm text-critical">
           <div className="font-semibold mb-1">Backend Connection Error</div>
-          <p className="text-xs text-red-300/90">{error ?? 'Simulation state unavailable.'}</p>
+          <p className="text-xs text-ink/90">{error ?? 'Simulation state unavailable.'}</p>
         </div>
       </div>
     )
@@ -533,15 +532,12 @@ export default function App() {
     { id: 'overview', label: 'Overview', icon: LayoutDashboard },
     { id: 'grid', label: 'Simulation Twin', icon: Layers },
     { id: 'district', label: 'Nilgiris Twin', icon: Globe2 },
-    { id: 'predict', label: 'Prediction Studio', icon: BrainCircuit },
-    { id: 'env', label: 'Env. & Fuel', icon: Trees },
-    { id: 'resources', label: 'Resource Ops', icon: Truck },
-    { id: 'hazards', label: 'Smoke & Recovery', icon: CloudFog },
+    { id: 'ai', label: 'AI Intelligence', icon: BrainCircuit },
     { id: 'incidents', label: 'Incidents', icon: ShieldAlert },
     { id: 'analytics', label: 'Analytics', icon: Activity },
     { id: 'compare', label: 'Compare', icon: BarChart3 },
     { id: 'system', label: 'System & Models', icon: Server },
-    { id: 'docs', label: 'Docs & Guide', icon: Database },
+    { id: 'docs', label: 'Data & Docs', icon: Database },
   ]
 
   const commandItems: CommandItem[] = [
@@ -552,6 +548,46 @@ export default function App() {
       hint: 'Switch View',
       action: () => setTab(n.id),
     })),
+    {
+      id: 'ai-risk',
+      group: 'AI Intelligence',
+      label: 'Open Ignition & Spread (Models 01–04)',
+      hint: 'AI Console',
+      action: () => {
+        setAiSubView('risk')
+        setTab('ai')
+      },
+    },
+    {
+      id: 'ai-fuel',
+      group: 'AI Intelligence',
+      label: 'Open Fuel & Terrain (Model 06)',
+      hint: 'AI Console',
+      action: () => {
+        setAiSubView('fuel')
+        setTab('ai')
+      },
+    },
+    {
+      id: 'ai-ops',
+      group: 'AI Intelligence',
+      label: 'Open Resource Dispatch (Model 05 MILP)',
+      hint: 'AI Console',
+      action: () => {
+        setAiSubView('resources')
+        setTab('ai')
+      },
+    },
+    {
+      id: 'ai-hazards',
+      group: 'AI Intelligence',
+      label: 'Open Smoke, Routes & Recovery (Models 07, 09, 12)',
+      hint: 'AI Console',
+      action: () => {
+        setAiSubView('hazards')
+        setTab('ai')
+      },
+    },
     {
       id: 'sim-play',
       group: 'Simulation',
@@ -621,19 +657,19 @@ export default function App() {
 
   return (
     <div className="min-h-screen lg:h-screen flex flex-col bg-obsidian text-ink overflow-x-hidden lg:overflow-hidden">
-      {/* Top NEXUS COMMAND Header */}
+      {/* Top NEXUS COMMAND Header (Quiet Chrome) */}
       <header className="shrink-0 h-13 px-4 bg-charcoal border-b border-line flex items-center justify-between gap-3 relative z-30">
         <div className="flex items-center gap-3 min-w-0">
-          <div className="w-8 h-8 rounded-md bg-electric/20 border border-agent/40 flex items-center justify-center shrink-0">
+          <div className="w-7 h-7 rounded-md bg-obsidian border border-line flex items-center justify-center shrink-0">
             <Flame className="w-4 h-4 text-fire" />
           </div>
           <div className="leading-tight truncate">
             <div className="flex items-center gap-2">
-              <h1 className="text-sm font-bold tracking-wide text-ink">
-                FIRELINE <span className="text-fire">AI</span>
+              <h1 className="text-sm font-semibold tracking-tight text-ink">
+                FIRELINE AI
               </h1>
-              <span className="hidden sm:inline-block px-1.5 py-0.5 rounded bg-electric/15 border border-electric/40 text-[10px] font-semibold tracking-wider text-agent">
-                NEXUS COMMAND
+              <span className="hidden sm:inline-block text-[11px] text-muted font-medium">
+                · Nexus Command
               </span>
             </div>
             <p className="text-[11px] text-muted truncate">
@@ -644,21 +680,20 @@ export default function App() {
           </div>
         </div>
 
-        {/* Right operational status + command palette + dataset switch + mode toggle + notifications + simulation clock */}
         <div className="flex items-center gap-2 shrink-0">
           <button
             onClick={() => setCmdPaletteOpen(true)}
             aria-label="Open command palette"
             className="hidden md:inline-flex items-center gap-1.5 px-2.5 py-1 rounded bg-obsidian border border-line hover:border-agent/50 text-[11px] text-muted hover:text-ink transition-colors cursor-pointer"
           >
-            <Command className="w-3 h-3 text-agent" />
+            <Command className="w-3 h-3 text-muted" />
             <span>Commands</span>
-            <kbd className="px-1 py-0.2 rounded bg-panel border border-line text-[9px] text-muted">Ctrl+K</kbd>
+            <kbd className="px-1 rounded bg-panel border border-line text-[9px] text-muted">Ctrl+K</kbd>
           </button>
 
-          <span className="hidden md:inline-flex items-center gap-1.5 px-2 py-1 rounded bg-obsidian border border-line text-[10px] font-medium text-agent">
+          <span className="hidden md:inline-flex items-center gap-1.5 px-2 py-1 text-[11px] font-medium text-muted">
             <span className="w-1.5 h-1.5 rounded-full bg-agent" />
-            OPERATIONAL
+            Operational
           </span>
 
           <div className="hidden xl:flex items-center bg-obsidian border border-line rounded-md p-0.5 text-[11px]">
@@ -767,7 +802,7 @@ export default function App() {
       </div>
 
       {error && (
-        <div className="shrink-0 bg-red-950/70 border-b border-red-800 px-4 py-1.5 text-xs text-red-200 flex items-center justify-between">
+        <div className="shrink-0 bg-critical/15 border-b border-critical/45 px-4 py-1.5 text-xs text-critical flex items-center justify-between">
           <span>{error}</span>
           <button onClick={() => setError(null)} className="underline ml-3 cursor-pointer">
             Dismiss
@@ -823,17 +858,20 @@ export default function App() {
           simState={simState}
           staticData={staticData}
           prediction={prediction}
-          onNavigate={setTab}
+          onNavigate={(nextTab, nextAiSub) => {
+            if (nextAiSub) setAiSubView(nextAiSub)
+            setTab(nextTab)
+          }}
           onStep={() => void stepOnce()}
         />
       ) : tab === 'grid' ? (
         <main className="flex-1 min-h-0 flex flex-col lg:flex-row">
-          {/* LEFT CONTEXTUAL DRAWER: Terrain, Vegetation & Predictive Overlays */}
+          {/* LEFT CONTEXTUAL DRAWER: Collapsible Terrain, Vegetation & Predictive Overlays */}
           {overlaysOpen && !mapExpanded && (
-            <aside className="w-full lg:w-60 shrink-0 bg-charcoal border-b lg:border-b-0 lg:border-r border-line overflow-y-auto p-3 space-y-3 text-xs">
+            <aside className="w-full lg:w-60 shrink-0 bg-charcoal border-b lg:border-b-0 lg:border-r border-line overflow-y-auto p-3 space-y-2.5 text-xs">
               <div className="flex items-center justify-between border-b border-line pb-2">
-                <span className="text-[11px] font-semibold uppercase tracking-wider text-ink">
-                  Twin Layers & Overlays
+                <span className="text-[11px] font-semibold text-ink">
+                  Twin Layers &amp; Overlays
                 </span>
                 <button
                   onClick={() => setOverlaysOpen(false)}
@@ -844,157 +882,177 @@ export default function App() {
               </div>
 
               <div className="space-y-1.5">
-                <div className="text-[10px] uppercase tracking-wider text-muted font-medium">
-                  Terrain & Vegetation
-                </div>
-                <label className="flex items-center justify-between px-2.5 py-1.5 rounded bg-panel border border-line cursor-pointer">
-                  <span className="text-ink flex items-center gap-1.5">
-                    <Trees className="w-3.5 h-3.5 text-agent" /> Forest Vegetation
-                  </span>
-                  <input
-                    type="checkbox"
-                    checked={showVegetation}
-                    onChange={(e) => setShowVegetation(e.target.checked)}
-                    className="accent-agent"
-                  />
-                </label>
-                {surface3D === 'terrain' && (
-                  <label className="flex items-center justify-between px-2.5 py-1.5 rounded bg-panel border border-line cursor-pointer">
-                    <span className="text-ink">Altitude Shading</span>
-                    <input
-                      type="checkbox"
-                      checked={elevationTint}
-                      onChange={(e) => setElevationTint(e.target.checked)}
-                      className="accent-depot"
-                    />
-                  </label>
+                <button
+                  onClick={() => setOverlaySections((s) => ({ ...s, terrain: !s.terrain }))}
+                  className="w-full flex items-center justify-between text-[11px] font-medium text-muted hover:text-ink py-1 cursor-pointer"
+                >
+                  <span>Terrain &amp; Vegetation</span>
+                  {overlaySections.terrain ? <ChevronDown className="w-3.5 h-3.5" /> : <ChevronRight className="w-3.5 h-3.5" />}
+                </button>
+                {overlaySections.terrain && (
+                  <div className="space-y-1.5">
+                    <label className="flex items-center justify-between px-2.5 py-1.5 rounded bg-panel border border-line cursor-pointer">
+                      <span className="text-ink flex items-center gap-1.5">
+                        <Trees className="w-3.5 h-3.5 text-agent" /> Forest Vegetation
+                      </span>
+                      <input
+                        type="checkbox"
+                        checked={showVegetation}
+                        onChange={(e) => setShowVegetation(e.target.checked)}
+                        className="accent-agent"
+                      />
+                    </label>
+                    {surface3D === 'terrain' && (
+                      <label className="flex items-center justify-between px-2.5 py-1.5 rounded bg-panel border border-line cursor-pointer">
+                        <span className="text-ink">Altitude Shading</span>
+                        <input
+                          type="checkbox"
+                          checked={elevationTint}
+                          onChange={(e) => setElevationTint(e.target.checked)}
+                          className="accent-depot"
+                        />
+                      </label>
+                    )}
+                    <label className="block space-y-1 pt-1">
+                      <span className="text-[10px] text-muted">Camera Unit Follow</span>
+                      <select
+                        aria-label="Track Firefighting Unit"
+                        value={trackedUnitId === null ? '' : String(trackedUnitId)}
+                        onChange={(e) => setTrackedUnitId(e.target.value === '' ? null : Number(e.target.value))}
+                        className="w-full bg-panel border border-line rounded px-2 py-1.5 text-[11px] text-agent"
+                      >
+                        <option value="">Free Camera</option>
+                        {simState.units.map((u) => (
+                          <option key={u.id} value={u.id}>
+                            Track: {u.name}
+                          </option>
+                        ))}
+                      </select>
+                    </label>
+                  </div>
                 )}
-                <label className="block space-y-1 pt-1">
-                  <span className="text-[10px] text-muted">Camera Unit Follow</span>
-                  <select
-                    aria-label="Track Firefighting Unit"
-                    value={trackedUnitId === null ? '' : String(trackedUnitId)}
-                    onChange={(e) => setTrackedUnitId(e.target.value === '' ? null : Number(e.target.value))}
-                    className="w-full bg-panel border border-line rounded px-2 py-1.5 text-[11px] text-agent"
-                  >
-                    <option value="">Free Camera</option>
-                    {simState.units.map((u) => (
-                      <option key={u.id} value={u.id}>
-                        Track: {u.name}
-                      </option>
-                    ))}
-                  </select>
-                </label>
               </div>
 
               <div className="space-y-1.5 pt-2 border-t border-line">
-                <div className="text-[10px] uppercase tracking-wider text-muted font-medium">
-                  AI Risk & Forecast Overlays
-                </div>
-                <label className="flex items-center justify-between px-2.5 py-1.5 rounded bg-panel border border-line cursor-pointer">
-                  <span className="text-ink flex items-center gap-1.5">
-                    <ShieldAlert className="w-3.5 h-3.5 text-risk" /> Ignition Risk
-                  </span>
-                  <input
-                    type="checkbox"
-                    checked={showRiskOverlay}
-                    onChange={(e) => setShowRiskOverlay(e.target.checked)}
-                    className="accent-risk"
-                  />
-                </label>
-                <label className="flex items-center justify-between px-2.5 py-1.5 rounded bg-panel border border-line cursor-pointer">
-                  <span className="text-ink">Spread Forecast</span>
-                  <input
-                    type="checkbox"
-                    checked={showForecastOverlay}
-                    onChange={(e) => setShowForecastOverlay(e.target.checked)}
-                    className="accent-agent"
-                  />
-                </label>
-                <label className="flex items-center justify-between px-2.5 py-1.5 rounded bg-panel border border-line cursor-pointer">
-                  <span className="text-ink">Vulnerable Assets</span>
-                  <input
-                    type="checkbox"
-                    checked={showAssetsOverlay}
-                    onChange={(e) => setShowAssetsOverlay(e.target.checked)}
-                    className="accent-fire"
-                  />
-                </label>
-                <label className="flex items-center justify-between px-2.5 py-1.5 rounded bg-panel border border-line cursor-pointer">
-                  <span className="text-ink">Forecast Uncertainty</span>
-                  <input
-                    type="checkbox"
-                    checked={showUncertaintyOverlay}
-                    onChange={(e) => setShowUncertaintyOverlay(e.target.checked)}
-                    className="accent-depot"
-                  />
-                </label>
-                <label className="block space-y-1 pt-1">
-                  <span className="text-[10px] text-muted">Forecast Horizon</span>
-                  <select
-                    aria-label="Forecast Horizon"
-                    value={forecastHorizon}
-                    onChange={(e) => setForecastHorizon(Number(e.target.value))}
-                    className="w-full bg-panel border border-line rounded px-2 py-1.5 text-[11px] text-agent tabular-nums"
-                  >
-                    <option value={3}>30 minutes (3 steps)</option>
-                    <option value={6}>1 hour (6 steps)</option>
-                    <option value={12}>2 hours (12 steps)</option>
-                    <option value={18}>3 hours (18 steps)</option>
-                  </select>
-                </label>
+                <button
+                  onClick={() => setOverlaySections((s) => ({ ...s, ai: !s.ai }))}
+                  className="w-full flex items-center justify-between text-[11px] font-medium text-muted hover:text-ink py-1 cursor-pointer"
+                >
+                  <span>AI Risk &amp; Forecast</span>
+                  {overlaySections.ai ? <ChevronDown className="w-3.5 h-3.5" /> : <ChevronRight className="w-3.5 h-3.5" />}
+                </button>
+                {overlaySections.ai && (
+                  <div className="space-y-1.5">
+                    <label className="flex items-center justify-between px-2.5 py-1.5 rounded bg-panel border border-line cursor-pointer">
+                      <span className="text-ink flex items-center gap-1.5">
+                        <ShieldAlert className="w-3.5 h-3.5 text-risk" /> Ignition Risk
+                      </span>
+                      <input
+                        type="checkbox"
+                        checked={showRiskOverlay}
+                        onChange={(e) => setShowRiskOverlay(e.target.checked)}
+                        className="accent-risk"
+                      />
+                    </label>
+                    <label className="flex items-center justify-between px-2.5 py-1.5 rounded bg-panel border border-line cursor-pointer">
+                      <span className="text-ink">Spread Forecast</span>
+                      <input
+                        type="checkbox"
+                        checked={showForecastOverlay}
+                        onChange={(e) => setShowForecastOverlay(e.target.checked)}
+                        className="accent-agent"
+                      />
+                    </label>
+                    <label className="flex items-center justify-between px-2.5 py-1.5 rounded bg-panel border border-line cursor-pointer">
+                      <span className="text-ink">Vulnerable Assets</span>
+                      <input
+                        type="checkbox"
+                        checked={showAssetsOverlay}
+                        onChange={(e) => setShowAssetsOverlay(e.target.checked)}
+                        className="accent-fire"
+                      />
+                    </label>
+                    <label className="flex items-center justify-between px-2.5 py-1.5 rounded bg-panel border border-line cursor-pointer">
+                      <span className="text-ink">Forecast Uncertainty</span>
+                      <input
+                        type="checkbox"
+                        checked={showUncertaintyOverlay}
+                        onChange={(e) => setShowUncertaintyOverlay(e.target.checked)}
+                        className="accent-depot"
+                      />
+                    </label>
+                    <label className="block space-y-1 pt-1">
+                      <span className="text-[10px] text-muted">Forecast Horizon</span>
+                      <select
+                        aria-label="Forecast Horizon"
+                        value={forecastHorizon}
+                        onChange={(e) => setForecastHorizon(Number(e.target.value))}
+                        className="w-full bg-panel border border-line rounded px-2 py-1.5 text-[11px] text-agent tabular-nums"
+                      >
+                        <option value={3}>30 minutes (3 steps)</option>
+                        <option value={6}>1 hour (6 steps)</option>
+                        <option value={12}>2 hours (12 steps)</option>
+                        <option value={18}>3 hours (18 steps)</option>
+                      </select>
+                    </label>
+                  </div>
+                )}
               </div>
 
               <div className="space-y-1.5 pt-2 border-t border-line">
-                <div className="text-[10px] uppercase tracking-wider text-muted font-medium">
-                  Simulation Indicators
-                </div>
-                <label className="flex items-center justify-between px-2.5 py-1.5 rounded bg-panel border border-line cursor-pointer">
-                  <span className="text-ink flex items-center gap-1.5">
-                    <Flame className="w-3.5 h-3.5 text-fire" /> Fire Intensity
-                  </span>
-                  <input
-                    type="checkbox"
-                    checked={showIntensity}
-                    onChange={(e) => setShowIntensity(e.target.checked)}
-                    className="accent-fire"
-                  />
-                </label>
-                <label className="flex items-center justify-between px-2.5 py-1.5 rounded bg-panel border border-line cursor-pointer">
-                  <span className="text-ink">Dispatch Vectors</span>
-                  <input
-                    type="checkbox"
-                    checked={showVectors}
-                    onChange={(e) => setShowVectors(e.target.checked)}
-                    className="accent-agent"
-                  />
-                </label>
+                <button
+                  onClick={() => setOverlaySections((s) => ({ ...s, sim: !s.sim }))}
+                  className="w-full flex items-center justify-between text-[11px] font-medium text-muted hover:text-ink py-1 cursor-pointer"
+                >
+                  <span>Simulation Indicators</span>
+                  {overlaySections.sim ? <ChevronDown className="w-3.5 h-3.5" /> : <ChevronRight className="w-3.5 h-3.5" />}
+                </button>
+                {overlaySections.sim && (
+                  <div className="space-y-1.5">
+                    <label className="flex items-center justify-between px-2.5 py-1.5 rounded bg-panel border border-line cursor-pointer">
+                      <span className="text-ink flex items-center gap-1.5">
+                        <Flame className="w-3.5 h-3.5 text-fire" /> Fire Intensity
+                      </span>
+                      <input
+                        type="checkbox"
+                        checked={showIntensity}
+                        onChange={(e) => setShowIntensity(e.target.checked)}
+                        className="accent-fire"
+                      />
+                    </label>
+                    <label className="flex items-center justify-between px-2.5 py-1.5 rounded bg-panel border border-line cursor-pointer">
+                      <span className="text-ink">Dispatch Vectors</span>
+                      <input
+                        type="checkbox"
+                        checked={showVectors}
+                        onChange={(e) => setShowVectors(e.target.checked)}
+                        className="accent-agent"
+                      />
+                    </label>
+                  </div>
+                )}
               </div>
             </aside>
           )}
 
           {/* LEFT / CENTER: Primary 64x64 Geospatial Simulation Canvas */}
           <section className="flex-1 min-w-0 min-h-0 flex flex-col p-3 gap-2">
-            {/* Quiet Single-Row Telemetry Ribbon */}
-            <div className="shrink-0 grid grid-cols-3 sm:grid-cols-6 gap-2 tabular-nums">
-              {[
-                { label: 'Burned Area', val: `${simState.metrics.burned_km2.toFixed(2)} km²`, color: 'text-fire' },
-                { label: 'Burning Cells', val: String(simState.metrics.burning_cells), color: 'text-fire' },
+            {/* Compact Single-Row Hairline Telemetry Strip */}
+            <NexusMetricStrip
+              className="shrink-0"
+              items={[
+                { label: 'Burned Area', value: `${simState.metrics.burned_km2.toFixed(2)} km²`, toneClass: 'text-fire' },
+                { label: 'Burning Cells', value: String(simState.metrics.burning_cells), toneClass: 'text-fire' },
                 {
                   label: 'Containment',
-                  val: simState.contained ? `${simState.contained_step} st` : 'Active',
-                  color: simState.contained ? 'text-agent' : 'text-depot',
+                  value: simState.contained ? `${simState.contained_step} steps` : 'Active',
+                  toneClass: simState.contained ? 'text-agent' : 'text-depot',
                 },
-                { label: 'Units Ready', val: `${simState.metrics.units_available}/${simState.metrics.units_deployed}`, color: 'text-agent' },
-                { label: 'Charges Used', val: String(simState.metrics.charges_used), color: 'text-ink' },
-                { label: 'Travel Dist', val: `${simState.metrics.travel_km.toFixed(1)} km`, color: 'text-ink' },
-              ].map((k) => (
-                <div key={k.label} className="bg-panel border border-line rounded-md px-2.5 py-1.5">
-                  <div className="text-[10px] text-muted">{k.label}</div>
-                  <div className={`text-sm font-semibold ${k.color}`}>{k.val}</div>
-                </div>
-              ))}
-            </div>
+                { label: 'Units Ready', value: `${simState.metrics.units_available}/${simState.metrics.units_deployed}`, toneClass: 'text-agent' },
+                { label: 'Charges Used', value: String(simState.metrics.charges_used) },
+                { label: 'Travel Dist', value: `${simState.metrics.travel_km.toFixed(1)} km` },
+              ]}
+            />
 
             {/* Streamlined Essential Top Toolbar */}
             <div className="shrink-0 flex flex-wrap items-center justify-between gap-2">
@@ -1133,8 +1191,8 @@ export default function App() {
 
             {/* Canvas Container (primary visual focus: 3D Twin or 2D Grid) */}
             <div className="flex-1 h-[500px] lg:h-auto min-h-[440px] relative">
-              {/* Floating Wind Compass & Scale HUD */}
-              <div className="pointer-events-none absolute top-3 right-3 z-20 flex items-center gap-2.5 bg-charcoal/85 backdrop-blur-xs border border-line rounded-md px-2.5 py-1.5 text-[11px] tabular-nums shadow-md">
+              {/* Floating Wind Compass & Scale HUD (shown on sm+ so mobile viewport stays uncluttered) */}
+              <div className="pointer-events-none hidden sm:flex absolute top-3 right-3 z-20 items-center gap-2.5 bg-charcoal border border-line rounded-md px-2.5 py-1.5 text-[11px] tabular-nums shadow-md">
                 <div className="flex items-center gap-1.5">
                   <Compass
                     className="w-4 h-4 text-agent transition-transform duration-300"
@@ -1289,7 +1347,7 @@ export default function App() {
                   Return to Live
                 </button>
               )}
-              <span className="text-purple-300 tabular-nums whitespace-nowrap">
+              <span className="text-risk tabular-nums whitespace-nowrap">
                 High/Crit Risk: {(simState.risk_distribution.high.pct + simState.risk_distribution.critical.pct).toFixed(1)}%
               </span>
               <button
@@ -1304,13 +1362,13 @@ export default function App() {
             <div className="shrink-0 flex flex-wrap items-center justify-between gap-2 text-[11px] text-muted">
               <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
                 <span className="inline-flex items-center gap-1"><i className="w-2.5 h-2.5 rounded-xs bg-[#286034] inline-block" />Healthy Forest</span>
-                <span className="inline-flex items-center gap-1"><i className="w-2.5 h-2.5 rounded-xs bg-[#f97316] inline-block" />Active Fire</span>
-                <span className="inline-flex items-center gap-1"><i className="w-2.5 h-2.5 rounded-xs bg-[#ef4444] inline-block" />High Intensity</span>
+                <span className="inline-flex items-center gap-1"><i className="w-2.5 h-2.5 rounded-xs bg-[#E58A42] inline-block" />Active Fire</span>
+                <span className="inline-flex items-center gap-1"><i className="w-2.5 h-2.5 rounded-xs bg-[#D95757] inline-block" />High Intensity</span>
                 <span className="inline-flex items-center gap-1"><i className="w-2.5 h-2.5 rounded-xs bg-[#32363c] inline-block" />Burned</span>
                 <span className="inline-flex items-center gap-1"><i className="w-2.5 h-2.5 rounded-xs bg-[#c4a668] inline-block" />Firebreak</span>
-                <span className="inline-flex items-center gap-1"><i className="w-2.5 h-2.5 rounded-full bg-[#38bdf8] inline-block" />Units (●Eng ■Crew ◆Heli)</span>
-                <span className="inline-flex items-center gap-1"><i className="w-2.5 h-2.5 rounded-xs bg-[#a855f7] inline-block" />AI High Risk</span>
-                <span className="inline-flex items-center gap-1"><i className="w-2.5 h-2.5 rounded-full bg-[#fbbf24] inline-block" />Depot</span>
+                <span className="inline-flex items-center gap-1"><i className="w-2.5 h-2.5 rounded-full bg-[#D5E2EC] inline-block" />Units (●Eng ■Crew ◆Heli)</span>
+                <span className="inline-flex items-center gap-1"><i className="w-2.5 h-2.5 rounded-xs bg-[#8A7BD4] inline-block" />AI High Risk</span>
+                <span className="inline-flex items-center gap-1"><i className="w-2.5 h-2.5 rounded-full bg-[#E58A42] inline-block" />Depot</span>
               </div>
               <span className="tabular-nums text-[10px]">
                 Engine step: {simState.step_compute_ms} ms · Seed {simState.seed}
@@ -1440,10 +1498,10 @@ export default function App() {
                     className={`py-1.5 rounded border text-center cursor-pointer transition-colors ${
                       simState.strategy === s.id
                         ? s.id === 'optimised'
-                          ? 'bg-safe/20 border-safe/60 text-safe font-semibold'
+                          ? 'bg-agent/15 border-agent/50 text-agent font-semibold'
                           : s.id === 'baseline'
-                            ? 'bg-red-500/15 border-red-500/50 text-red-300 font-semibold'
-                            : 'bg-purple-500/15 border-purple-500/50 text-purple-200 font-semibold'
+                            ? 'bg-fire/15 border-fire/50 text-fire font-semibold'
+                            : 'bg-risk/15 border-risk/50 text-risk font-semibold'
                         : 'bg-charcoal border-line text-muted hover:text-ink'
                     }`}
                   >
@@ -1469,19 +1527,19 @@ export default function App() {
             <div
               className={`rounded-lg p-3 space-y-2.5 border ${
                 simState.mode === 'what_if'
-                  ? 'bg-purple-950/20 border-purple-500/50'
+                  ? 'bg-risk/10 border-risk/50'
                   : 'bg-panel border-line'
               }`}
             >
               <div className="flex items-center justify-between">
-                <span className="text-[11px] font-semibold uppercase tracking-wider text-muted flex items-center gap-1.5">
-                  <Wind className="w-3.5 h-3.5 text-amber-400" />
+                <span className="text-[11px] font-medium text-muted flex items-center gap-1.5">
+                  <Wind className="w-3.5 h-3.5 text-depot" />
                   Atmosphere {simState.mode === 'what_if' ? '(What-If)' : ''}
                 </span>
                 {hasActiveOverrides && (
                   <button
                     onClick={() => void applyOverrides(DEFAULT_OVERRIDES)}
-                    className="text-[10px] text-purple-300 hover:underline cursor-pointer"
+                    className="text-[10px] text-risk hover:underline cursor-pointer"
                   >
                     Use Dataset
                   </button>
@@ -1517,14 +1575,14 @@ export default function App() {
                     step={5}
                     value={activeWindDir}
                     onChange={(e) => void applyOverrides({ wind_to_deg: Number(e.target.value) })}
-                    className="w-full accent-amber-400"
+                    className="w-full accent-depot"
                   />
                 </label>
 
                 <label className="block">
                   <div className="flex justify-between mb-0.5">
                     <span className="text-muted inline-flex items-center gap-1">
-                      <Thermometer className="w-3 h-3 text-orange-400" /> Temperature
+                      <Thermometer className="w-3 h-3 text-fire" /> Temperature
                     </span>
                     <span className="text-ink font-medium">{activeTemp.toFixed(1)} °C</span>
                   </div>
@@ -1535,14 +1593,14 @@ export default function App() {
                     step={0.5}
                     value={activeTemp}
                     onChange={(e) => void applyOverrides({ temp_c: Number(e.target.value) })}
-                    className="w-full accent-orange-500"
+                    className="w-full accent-fire"
                   />
                 </label>
 
                 <label className="block">
                   <div className="flex justify-between mb-0.5">
                     <span className="text-muted inline-flex items-center gap-1">
-                      <Droplets className="w-3 h-3 text-sky-400" /> Humidity
+                      <Droplets className="w-3 h-3 text-agent" /> Humidity
                     </span>
                     <span className="text-ink font-medium">{Math.round(activeHumidity)}%</span>
                   </div>
@@ -1553,7 +1611,7 @@ export default function App() {
                     step={1}
                     value={activeHumidity}
                     onChange={(e) => void applyOverrides({ humidity_pct: Number(e.target.value) })}
-                    className="w-full accent-sky-400"
+                    className="w-full accent-agent"
                   />
                 </label>
 
@@ -1574,7 +1632,7 @@ export default function App() {
                     onChange={(e) =>
                       void applyOverrides({ moisture_offset_pct: Number(e.target.value) })
                     }
-                    className="w-full accent-emerald-500"
+                    className="w-full accent-electric"
                   />
                 </label>
               </div>
@@ -1583,7 +1641,7 @@ export default function App() {
                 onClick={() => void handleSaveSnapshot()}
                 className="w-full inline-flex items-center justify-center gap-1.5 py-1.5 rounded bg-charcoal hover:bg-line border border-line text-xs text-ink cursor-pointer"
               >
-                <BookmarkPlus className="w-3.5 h-3.5 text-purple-300" />
+                <BookmarkPlus className="w-3.5 h-3.5 text-electric" />
                 {snapshotToast ?? 'Save Scenario Snapshot'}
               </button>
             </div>
@@ -1599,10 +1657,10 @@ export default function App() {
                 {envValidation && (
                   <span
                     title={`Grid integrity: ${envValidation.cellCount}/${envValidation.expectedCells} cells`}
-                    className={`text-[9px] px-1.5 py-0.5 rounded font-medium uppercase ${
+                    className={`text-[9px] px-1.5 py-0.5 rounded font-mono font-medium uppercase ${
                       envValidation.valid
-                        ? 'bg-emerald-500/15 text-emerald-300'
-                        : 'bg-red-500/20 text-red-300'
+                        ? 'bg-electric/15 text-agent'
+                        : 'bg-critical/20 text-critical'
                     }`}
                   >
                     {envValidation.valid ? `${envValidation.cellCount} cells ok` : 'grid err'}
@@ -1627,7 +1685,7 @@ export default function App() {
                     {cellDetail && (
                       <>
                         <div className="flex justify-between"><span className="text-muted">Temp</span><span>{cellDetail.temperature}°C</span></div>
-                        <div className="flex justify-between"><span className="text-muted">AI Risk</span><span className="text-purple-300">{cellDetail.ignition_risk}</span></div>
+                        <div className="flex justify-between"><span className="text-muted">AI Risk</span><span className="text-fire font-mono">{cellDetail.ignition_risk}</span></div>
                       </>
                     )}
                   </div>
@@ -1824,32 +1882,19 @@ export default function App() {
             onClearInspected={() => setInspectedEntity(null)}
           />
         </main>
-      ) : tab === 'predict' ? (
-        <main className="nexus-enter flex-1 overflow-y-auto p-4 lg:p-6 max-w-7xl w-full mx-auto">
-          <Suspense fallback={<div className="p-8 text-center text-xs text-muted">Loading Prediction Studio...</div>}>
-            <AIPredictionsView
+      ) : tab === 'ai' ? (
+        <main className="flex-1 min-h-0 flex flex-col">
+          <Suspense fallback={<div className="p-8 text-center text-xs text-muted">Loading AI Intelligence Console...</div>}>
+            <AIIntelligenceHub
+              subView={aiSubView}
+              onSubViewChange={setAiSubView}
               prediction={prediction}
               horizon={forecastHorizon}
               onHorizonChange={setForecastHorizon}
+              simState={simState}
+              staticData={staticData}
+              onOpenCompare={() => setTab('compare')}
             />
-          </Suspense>
-        </main>
-      ) : tab === 'env' ? (
-        <main className="flex-1 min-h-0 flex flex-col">
-          <Suspense fallback={<div className="p-8 text-center text-xs text-muted">Loading Environmental Intelligence...</div>}>
-            <EnvironmentalView simState={simState} staticData={staticData} />
-          </Suspense>
-        </main>
-      ) : tab === 'resources' ? (
-        <main className="flex-1 min-h-0 flex flex-col">
-          <Suspense fallback={<div className="p-8 text-center text-xs text-muted">Loading Resource Operations...</div>}>
-            <ResourceOpsView simState={simState} onOpenCompare={() => setTab('compare')} />
-          </Suspense>
-        </main>
-      ) : tab === 'hazards' ? (
-        <main className="flex-1 min-h-0 flex flex-col">
-          <Suspense fallback={<div className="p-8 text-center text-xs text-muted">Loading Smoke, Evacuation &amp; Recovery...</div>}>
-            <HazardsView />
           </Suspense>
         </main>
       ) : tab === 'incidents' ? (

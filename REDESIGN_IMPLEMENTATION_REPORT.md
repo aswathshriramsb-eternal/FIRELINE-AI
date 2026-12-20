@@ -1,23 +1,17 @@
-# FIRELINE AI — UI/UX Overhaul Implementation Report (`REDESIGN_IMPLEMENTATION_REPORT.md`)
+# FIRELINE AI — Redesign Implementation Report (`REDESIGN_IMPLEMENTATION_REPORT.md`)
 
-**Completion Date:** 2026-12-19  
-**Design System:** **NEXUS COMMAND** (`#080D19`, `#111827`, `#1B2638`, `#243247`, `#246BCE`, `#20C5E8`, `#F47738`, `#E9AC45`, `#9675E8`, `#EDF2FA`, `#96A3B7`)
+## Summary of Implemented Improvements
 
----
-
-## Key Overhaul Changes Delivered
-
-1. **Design System & Reusable Primitives (`frontend/src/index.css`, `frontend/src/components/ui/NexusUI.tsx`):**
-   - Added elevated surface token (`--color-elevated: #243247`), `Inter` / `IBM Plex Sans` / `Manrope` typography stack, and `1px` `#273549` hairline borders.
-   - Created shared `NexusCard`, `NexusBadge`, `NexusButton`, `NexusPageHeader`, and `NexusConfirmModal` primitives.
-   - Eliminated residual green chrome (`emerald-*`, `forest`) in favour of Electric Blue (`#246BCE`) and Cyan (`#20C5E8`).
-
-2. **Simulation Twin Workspace Redesign (`frontend/src/App.tsx`, `Scene3D.tsx`):**
-   - Reduced top toolbar clutter by moving 8 overlay controls (`Trees`, `Altitude`, `Ignition Risk`, `Spread Forecast`, `Vulnerable Assets`, `Forecast Uncertainty`, `Forecast Horizon`, `Fire Intensity`, `Dispatch Vectors`, `Unit Tracking`) into a collapsible left contextual **Twin Layers & Overlays** drawer (`Overlays` toggle).
-   - Positioned the **Floating Wind Vector Compass & `6.4 km · 100 m/cell` Scale HUD** cleanly at `top-3 right-3` (with `Scene3D` badges using matching `bg-charcoal/85` / `text-agent` styling) so there is zero overlap on desktop or mobile.
-   - Structured the right panel into **Controls / Inspector / Fleet** sub-tabs (auto-opening `Inspector` on cell click) and equipped the bottom command bar with Play/Pause, +1 Step, Reset, `1x/2x/4x` speed, Scenario preset selector, and timeline scrubber.
-
-3. **Distinct Page Layouts Across Workspaces:**
-   - **Overview (`OverviewView.tsx`):** Split operational dashboard with live telemetry, Top At-Risk Regions (Model 04), and Intelligence Workspaces launch cards.
-   - **Incidents (`IncidentsView.tsx`):** Replaced card lists with a structured, sortable data table (`Incident ID`, `Origin`, `Coordinates`, `Confidence`, `Last Observed`, `Verification`) and contextual verification inspector.
-   - **AI Intelligence (`AIPredictionsView.tsx`), System & Models (`SystemHealthView.tsx`), Data & Docs (`DataSourcesView.tsx`), Analytics (`AnalyticsPanel.tsx`):** Standardised with `NexusPageHeader`, restrained chart series (`#F47738`, `#20C5E8`, `#246BCE`, `#9675E8`), CSV/JSON simulation export, and `Ctrl+K` Global Command Palette (`CommandPalette.tsx`).
+1. **Application Shell & Navigation ([App.tsx](file:///d:/OneDrive/Documents/fireline/frontend/src/App.tsx)):**
+   - Consolidated 12 sidebar items into 9 purpose-focused routes (`Overview`, `Simulation Twin`, `Nilgiris Twin`, `AI Intelligence`, `Incidents`, `Analytics`, `Compare`, `System & Models`, `Data & Docs`).
+   - Simplified the top header chrome (quiet brand wordmark, operational dot, dataset/mode switches, notification bell, simulation clock, `Ctrl+K` trigger).
+2. **Design System & Chart Consistency ([NexusUI.tsx](file:///d:/OneDrive/Documents/fireline/frontend/src/components/ui/NexusUI.tsx), [PlotlyChart.tsx](file:///d:/OneDrive/Documents/fireline/frontend/src/components/PlotlyChart.tsx), [index.css](file:///d:/OneDrive/Documents/fireline/frontend/src/index.css)):**
+   - Added `NexusMetricStrip` and `NexusEmptyState`, refined `NexusPageHeader` to a hairline-anchored editorial header, and eliminated remaining legacy Tailwind green/red/purple hex values in favor of NEXUS COMMAND tokens.
+3. **Overview Workspace ([OverviewView.tsx](file:///d:/OneDrive/Documents/fireline/frontend/src/components/OverviewView.tsx)):**
+   - Replaced 4 KPI boxes + 10 identical directory cards with a `NexusMetricStrip`, a clickable **Priority Vulnerable Regions (Model 04)** table, a **Fleet Readiness** list, and a compact hairline **Platform Workspaces** directory.
+4. **Simulation Twin ([App.tsx](file:///d:/OneDrive/Documents/fireline/frontend/src/App.tsx), [Scene3D.tsx](file:///d:/OneDrive/Documents/fireline/frontend/src/components/twin3d/Scene3D.tsx)):**
+   - Replaced the 6 KPI cards with a compact `NexusMetricStrip`, converted the `Overlays` drawer into collapsible accordion sections (`Terrain & Vegetation`, `AI Risk & Forecast`, `Simulation Indicators`), and eliminated the mobile `390px` overlap between top-left and top-right canvas HUDs.
+5. **AI Intelligence Console ([AIIntelligenceHub.tsx](file:///d:/OneDrive/Documents/fireline/frontend/src/components/AIIntelligenceHub.tsx), [AIPredictionsView.tsx](file:///d:/OneDrive/Documents/fireline/frontend/src/components/AIPredictionsView.tsx)):**
+   - Unified Models 01–07, 09, 12 under one structured workspace with sub-module tabs and added a live 64×64 Spread Probability canvas to Model 02.
+6. **Analytics & Strategy Comparison ([AnalyticsPanel.tsx](file:///d:/OneDrive/Documents/fireline/frontend/src/components/AnalyticsPanel.tsx), [CompareView.tsx](file:///d:/OneDrive/Documents/fireline/frontend/src/components/CompareView.tsx)):**
+   - Standardized all charts, delta strips, empty states, and comparison tables on `#246BCE` / `#20C5E8` / `#F47738` / `#E9AC45` / `#9675E8`.

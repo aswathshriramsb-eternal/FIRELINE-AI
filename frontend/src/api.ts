@@ -175,6 +175,11 @@ export const api = {
   getModel03Behaviour: () => request<Record<string, unknown>>('/api/model03/behaviour'),
   getModel04Impact: () => request<Record<string, unknown>>('/api/model04/impact'),
   getModel06Fuel: () => request<Record<string, unknown>>('/api/model06/fuel-condition'),
+  getSentinel2Status: () => request<Record<string, unknown>>('/api/model06/sentinel2/status'),
+  syncModel06Sentinel2: (lookbackDays = 45) =>
+    request<Record<string, unknown>>(`/api/model06/sync-sentinel2?lookback_days=${lookbackDays}`, {
+      method: 'POST',
+    }),
   getModel07Smoke: () => request<Record<string, unknown>>('/api/model07/smoke?horizon_min=30'),
   getModel08Incidents: () => request<{ incidents: Array<Record<string, unknown>>; raw_detection_count: number; local_firms_csv_present: boolean }>('/api/model08/incidents'),
   ingestModel08Hotspot: (body: Record<string, unknown>) =>
@@ -187,6 +192,12 @@ export const api = {
       method: 'POST',
       body: JSON.stringify({ status }),
     }),
+  syncModel08Firms: (days = 5) =>
+    request<Record<string, unknown>>(`/api/model08/sync-firms?days=${days}`, {
+      method: 'POST',
+    }),
+  getRealtimeStatus: () => request<Record<string, unknown>>('/api/realtime/status'),
+  syncRealtimeData: () => request<Record<string, unknown>>('/api/realtime/sync', { method: 'POST' }),
   getModel09Routes: () => request<Record<string, unknown>>('/api/model09/routes'),
   getModel11Explain: (y = 32, x = 32) => request<Record<string, unknown>>(`/api/model11/explain?y=${y}&x=${x}`),
   getModel12Postfire: () => request<Record<string, unknown>>('/api/model12/postfire'),
@@ -195,4 +206,73 @@ export const api = {
       method: 'POST',
       body: JSON.stringify(body),
     }),
+
+  // --- Dual Emergency Notification & Community Alert System (via 8005 -> 8010 bridge) ---
+  getNotificationsStatus: () => request<Record<string, unknown>>('/api/notifications/status'),
+  dispatchSimulationIncident: (body: {
+    event_type?: string
+    location_name?: string
+    custom_message?: string
+    dispatch_operations?: boolean
+    create_community_proposal?: boolean
+    is_ml_prediction_only?: boolean
+  }) =>
+    request<Record<string, unknown>>('/api/notifications/dispatch-simulation', {
+      method: 'POST',
+      body: JSON.stringify(body),
+    }),
+  getAlertHubHealth: () => request<Record<string, unknown>>('/api/alert-hub/health'),
+  getHubIncidents: () => request<Array<Record<string, unknown>>>('/api/alert-hub/api/incidents'),
+  getOperationsAlerts: () => request<Array<Record<string, unknown>>>('/api/alert-hub/api/operations/alerts'),
+  acknowledgeHubAlert: (alertId: string, actorId = 'control-room-web', actorRole = 'CONTROL_ROOM_OPERATOR') =>
+    request<Record<string, unknown>>(`/api/alert-hub/api/alerts/${encodeURIComponent(alertId)}/acknowledge`, {
+      method: 'POST',
+      body: JSON.stringify({ actor_id: actorId, actor_role: actorRole }),
+    }),
+  getCommunityLocalities: () =>
+    request<{ count: number; source: string; localities: Array<{ name: string; kind: string; lat: number; lon: number }> }>(
+      '/api/alert-hub/api/community/localities',
+    ),
+  getCommunitySubscriptions: () => request<Array<Record<string, unknown>>>('/api/alert-hub/api/community/subscriptions'),
+  createCommunitySubscription: (body: {
+    subscriber_label: string
+    locality_name: string
+    latitude: number
+    longitude: number
+    radius_km: number
+    language_pref: 'en' | 'ta' | 'both'
+    location_consent_granted: boolean
+    delivery_channel: 'FCM' | 'WEBSOCKET' | 'BROWSER'
+  }) =>
+    request<Record<string, unknown>>('/api/alert-hub/api/community/subscriptions', {
+      method: 'POST',
+      body: JSON.stringify(body),
+    }),
+  getCommunityAlerts: () => request<Array<Record<string, unknown>>>('/api/alert-hub/api/community/alerts'),
+  createCommunityProposal: (body: {
+    incident_id: string
+    severity: string
+    message_en: string
+    message_ta?: string
+    proposed_by: string
+    simulation_mode: boolean
+  }) =>
+    request<Record<string, unknown>>('/api/alert-hub/api/community/proposals', {
+      method: 'POST',
+      body: JSON.stringify(body),
+    }),
+  approveCommunityAlert: (alertId: string, body: { approver_id: string; approver_role: string; approval_note: string }) =>
+    request<Record<string, unknown>>(`/api/alert-hub/api/community/alerts/${encodeURIComponent(alertId)}/approve`, {
+      method: 'POST',
+      body: JSON.stringify(body),
+    }),
+  rejectCommunityAlert: (alertId: string, body: { approver_id: string; approver_role: string; approval_note: string }) =>
+    request<Record<string, unknown>>(`/api/alert-hub/api/community/alerts/${encodeURIComponent(alertId)}/reject`, {
+      method: 'POST',
+      body: JSON.stringify(body),
+    }),
+  processDualRetryQueue: () =>
+    request<Record<string, number>>('/api/alert-hub/api/retry/process', { method: 'POST' }),
+  getDeliveryRecords: () => request<Array<Record<string, unknown>>>('/api/alert-hub/api/deliveries'),
+  getAuditLogs: () => request<Array<Record<string, unknown>>>('/api/alert-hub/api/audit-logs'),
 }

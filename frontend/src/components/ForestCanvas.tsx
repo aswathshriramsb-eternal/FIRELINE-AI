@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useMemo, useRef, useState } from 'react'
 import type { FireUnit, MapLayer, SimulationState, StaticForestData } from '../types'
 
 interface ForestCanvasProps {
@@ -14,12 +14,12 @@ interface ForestCanvasProps {
 }
 
 const VEG_RGB: Record<number, [number, number, number]> = {
-  0: [42, 60, 74],    // non-flammable water/rock
-  1: [110, 146, 72],  // grassland
-  2: [68, 122, 62],   // shrubland
-  3: [40, 96, 52],    // mixed forest
-  4: [24, 72, 42],    // dense forest
-  5: [222, 210, 178], // settlement / asset
+  0: [24, 42, 58],   // non-flammable water / bare rock
+  1: [86, 126, 68],  // grassland
+  2: [54, 102, 58],  // shrubland
+  3: [34, 82, 48],   // mixed forest
+  4: [20, 62, 38],   // dense forest
+  5: [64, 78, 96],   // built-up / settlement (quiet tactical slate)
 }
 
 function lerp(a: number, b: number, t: number): number {
@@ -43,8 +43,11 @@ function computeShade(elev: number[], n: number): Float32Array {
     for (let x = 0; x < n; x++) {
       const e = (yy: number, xx: number) =>
         elev[Math.min(n - 1, Math.max(0, yy)) * n + Math.min(n - 1, Math.max(0, xx))]
-      const s = 1 + (e(y + 1, x + 1) - e(y - 1, x - 1)) * 0.0055
-      shade[y * n + x] = Math.min(1.32, Math.max(0.68, s))
+      const dzdx = (e(y, x + 1) - e(y, x - 1)) / 200.0
+      const dzdy = (e(y + 1, x) - e(y - 1, x)) / 200.0
+      // NW solar hillshade illumination
+      const lit = 1.0 + (-dzdx * 0.7 - dzdy * 0.7) * 0.85
+      shade[y * n + x] = Math.min(1.28, Math.max(0.72, lit))
     }
   }
   return shade
@@ -65,13 +68,29 @@ export function ForestCanvas({
   const animUnitsRef = useRef<Map<number, { y: number; x: number }>>(new Map())
   const targetUnitsRef = useRef<FireUnit[]>([])
   const stateRef = useRef(simState)
+  const hoverCellRef = useRef<[number, number] | null>(null)
+  const selectedCellRef = useRef<[number, number] | null>(selectedCell)
   const [hoverCell, setHoverCell] = useState<[number, number] | null>(null)
 
   const n = staticData.grid_size
 
+  const [elevMin, elevMax] = useMemo(() => {
+    let lo = Infinity
+    let hi = -Infinity
+    for (const v of staticData.elevation) {
+      if (v < lo) lo = v
+      if (v > hi) hi = v
+    }
+    return [Number.isFinite(lo) ? lo : 0, Number.isFinite(hi) && hi > lo ? hi : lo + 1]
+  }, [staticData.elevation])
+
   useEffect(() => {
     shadeRef.current = computeShade(staticData.elevation, n)
   }, [staticData.elevation, n])
+
+  useEffect(() => {
+    selectedCellRef.current = selectedCell
+  }, [selectedCell])
 
   useEffect(() => {
     stateRef.current = simState
@@ -84,7 +103,7 @@ export function ForestCanvas({
     }
   }, [simState])
 
-  // Continuous smooth animation loop (interpolates units & flame shimmer without touching simulation math)
+  // Smooth 60fps animation loop (units & flame pulse) without rebinding on hover
   useEffect(() => {
     let raf = 0
     const render = (now: number) => {
@@ -102,7 +121,6 @@ export function ForestCanvas({
       const k = W / n
       const pulse = 0.5 + 0.5 * Math.sin(now * 0.007)
 
-      // Interpolate displayed unit coordinates smoothly toward actual simulated cell positions
       const anim = animUnitsRef.current
       for (const u of targetUnitsRef.current) {
         const cur = anim.get(u.id) ?? { y: u.y, x: u.x }
@@ -117,7 +135,7 @@ export function ForestCanvas({
         anim.set(u.id, cur)
       }
 
-      // Draw 64x64 grid cells
+      // 1. Base 64x64 geospatial raster pass
       for (let y = 0; y < n; y++) {
         for (let x = 0; x < n; x++) {
           const i = y * n + x
@@ -130,75 +148,72 @@ export function ForestCanvas({
           let b = 45
 
           if (layer === 'forest') {
-            const c = VEG_RGB[staticData.veg_type[i]] ?? [40, 96, 52]
+            const c = VEG_RGB[staticData.veg_type[i]] ?? [34, 82, 48]
             r = c[0] * sh
             g = c[1] * sh
             b = c[2] * sh
-            // Subtle road network hint
+            // Subtle road network corridor
             if (staticData.dist_road_m[i] <= 55 && staticData.veg_type[i] !== 5) {
-              r = lerp(r, 118, 0.52)
-              g = lerp(g, 110, 0.52)
-              b = lerp(b, 98, 0.52)
+              r = lerp(r, 110, 0.45)
+              g = lerp(g, 118, 0.45)
+              b = lerp(b, 130, 0.45)
             }
           } else if (layer === 'elevation') {
-            ;[r, g, b] = rampColor(staticData.elevation[i], 700, 1125, [30, 52, 46], [210, 194, 158])
-            r *= 0.8 + 0.35 * (sh - 0.8)
-            g *= 0.8 + 0.35 * (sh - 0.8)
-            b *= 0.8 + 0.35 * (sh - 0.8)
+            ;[r, g, b] = rampColor(staticData.elevation[i], elevMin, elevMax, [22, 44, 68], [224, 198, 148])
+            r *= 0.85 + 0.3 * (sh - 0.85)
+            g *= 0.85 + 0.3 * (sh - 0.85)
+            b *= 0.85 + 0.3 * (sh - 0.85)
           } else if (layer === 'fuel') {
-            ;[r, g, b] = rampColor(st.fuel_availability[i], 0, 1.0, [24, 34, 32], [212, 162, 48])
+            ;[r, g, b] = rampColor(st.fuel_availability[i], 0, 1.0, [18, 28, 38], [233, 172, 69])
           } else if (layer === 'moisture') {
-            ;[r, g, b] = rampColor(st.moisture[i], 4, 32, [146, 84, 38], [32, 128, 162])
+            ;[r, g, b] = rampColor(st.moisture[i], 4, 32, [196, 94, 44], [32, 175, 212])
           } else if (layer === 'wind_exposure') {
-            ;[r, g, b] = rampColor(st.wind_exposure[i], 0.55, 1.4, [32, 62, 112], [224, 102, 44])
+            ;[r, g, b] = rampColor(st.wind_exposure[i], 0.55, 1.4, [36, 107, 206], [244, 119, 56])
           } else if (layer === 'ai_risk') {
             const v = Math.max(staticData.ignition_risk[i], st.priority_risk[i])
-            ;[r, g, b] = rampColor(v, 0, 1, [22, 28, 34], [168, 85, 247])
+            ;[r, g, b] = rampColor(v, 0.15, 0.95, [17, 24, 39], [150, 117, 232])
           } else if (layer === 'spread_risk') {
-            ;[r, g, b] = rampColor(st.spread_risk[i], 0, 1, [22, 28, 34], [192, 72, 242])
+            ;[r, g, b] = rampColor(st.spread_risk[i], 0, 1, [17, 24, 39], [32, 197, 232])
           } else if (layer === 'vulnerability') {
-            ;[r, g, b] = rampColor(staticData.vulnerability[i], 0, 1, [22, 28, 34], [168, 85, 247])
+            ;[r, g, b] = rampColor(staticData.vulnerability[i], 0, 1, [17, 24, 39], [244, 119, 56])
           }
 
-          // Purple AI high-risk predicted zone overlay (active on top of terrain)
-          if (showRiskOverlay && fireState === 0) {
+          // Restrained AI high-risk overlay (>= 0.55 threshold so terrain stays readable)
+          if (showRiskOverlay && fireState === 0 && layer !== 'ai_risk') {
             const risk = st.metrics.burning_cells > 0
               ? Math.max(st.spread_risk[i] * 0.9, st.priority_risk[i])
               : staticData.ignition_risk[i] * 0.65 + staticData.vulnerability[i] * 0.35
-            if (risk > 0.32) {
-              const alpha = Math.min(0.68, (risk - 0.32) * 0.95)
-              r = lerp(r, 168, alpha)
-              g = lerp(g, 85, alpha)
-              b = lerp(b, 247, alpha)
+            if (risk >= 0.55) {
+              const alpha = Math.min(0.45, (risk - 0.52) * 0.85)
+              r = lerp(r, 150, alpha)
+              g = lerp(g, 117, alpha)
+              b = lerp(b, 232, alpha)
             }
           }
 
           // Dynamic fire states override visual cell color
           if (fireState === 1) {
-            // Active fire: yellow/orange for moderate intensity, vivid red for high intensity
-            const shimmer = 0.88 + 0.24 * Math.sin(now * 0.012 + x * 1.3 + y * 0.9)
+            const shimmer = 0.9 + 0.2 * Math.sin(now * 0.011 + x * 1.3 + y * 0.9)
             const t = Math.min(1, Math.max(0, intensity * shimmer))
-            if (t >= 0.6) {
-              const ht = (t - 0.6) / 0.4
-              r = lerp(249, 232, ht)
-              g = lerp(94, 34, ht)
-              b = lerp(20, 26, ht)
+            if (t >= 0.55) {
+              const ht = (t - 0.55) / 0.45
+              r = lerp(244, 254, ht)
+              g = lerp(119, 215, ht)
+              b = lerp(56, 72, ht)
             } else {
-              const lt = t / 0.6
-              r = lerp(250, 249, lt)
-              g = lerp(204, 115, lt)
-              b = lerp(42, 22, lt)
+              const lt = t / 0.55
+              r = lerp(235, 244, lt)
+              g = lerp(70, 119, lt)
+              b = lerp(38, 56, lt)
             }
           } else if (fireState === 2) {
-            // Dark grey burned area
-            r = 46 * sh
-            g = 48 * sh
-            b = 52 * sh
+            r = 30 * sh
+            g = 34 * sh
+            b = 42 * sh
           } else if (fireState === 3) {
-            // Cleared firebreak line
-            r = 196
-            g = 166
-            b = 104
+            r = 212
+            g = 172
+            b = 96
           }
 
           ctx.fillStyle = `rgb(${r | 0},${g | 0},${b | 0})`
@@ -206,8 +221,31 @@ export function ForestCanvas({
         }
       }
 
-      // Subtle coordinate gridlines every 8 cells (0.8 km)
-      ctx.strokeStyle = 'rgba(255,255,255,0.06)'
+      // 2. Topographic elevation contour lines (60 m bands)
+      const contourStep = Math.max(35, Math.round((elevMax - elevMin) / 10))
+      ctx.strokeStyle = 'rgba(237, 242, 250, 0.11)'
+      ctx.lineWidth = 1
+      ctx.beginPath()
+      for (let y = 0; y < n; y++) {
+        for (let x = 0; x < n; x++) {
+          const i = y * n + x
+          const b0 = Math.floor(staticData.elevation[i] / contourStep)
+          if (x + 1 < n && Math.floor(staticData.elevation[i + 1] / contourStep) !== b0) {
+            const px = Math.round((x + 1) * k) + 0.5
+            ctx.moveTo(px, y * k)
+            ctx.lineTo(px, (y + 1) * k)
+          }
+          if (y + 1 < n && Math.floor(staticData.elevation[i + n] / contourStep) !== b0) {
+            const py = Math.round((y + 1) * k) + 0.5
+            ctx.moveTo(x * k, py)
+            ctx.lineTo((x + 1) * k, py)
+          }
+        }
+      }
+      ctx.stroke()
+
+      // 3. Coordinate sector grid every 8 cells (0.8 km)
+      ctx.strokeStyle = 'rgba(237, 242, 250, 0.08)'
       ctx.lineWidth = 1
       ctx.beginPath()
       for (let g = 8; g < n; g += 8) {
@@ -219,35 +257,63 @@ export function ForestCanvas({
       }
       ctx.stroke()
 
-      // Highlight settlements with subtle crisp frame
-      ctx.strokeStyle = 'rgba(245,235,204,0.55)'
+      // 4. Crisp settlement outlines & Active fire perimeter ring
+      ctx.strokeStyle = 'rgba(233, 172, 69, 0.45)'
       ctx.lineWidth = 1
       for (let y = 0; y < n; y++) {
         for (let x = 0; x < n; x++) {
           const i = y * n + x
           if (staticData.asset[i] > 0 && st.fire_state[i] === 0) {
-            ctx.strokeRect(x * k + 0.5, y * k + 0.5, k - 1, k - 1)
+            ctx.strokeRect(x * k + 1, y * k + 1, k - 2, k - 2)
           }
         }
       }
 
-      // Depot / Command Base marker (amber hexagon-like ring)
+      // Active fire perimeter contour
+      ctx.strokeStyle = 'rgba(255, 224, 130, 0.85)'
+      ctx.lineWidth = 1.6
+      ctx.beginPath()
+      for (let y = 0; y < n; y++) {
+        for (let x = 0; x < n; x++) {
+          const i = y * n + x
+          if (st.fire_state[i] !== 1) continue
+          if (x === 0 || st.fire_state[i - 1] !== 1) {
+            ctx.moveTo(x * k, y * k)
+            ctx.lineTo(x * k, (y + 1) * k)
+          }
+          if (x === n - 1 || st.fire_state[i + 1] !== 1) {
+            ctx.moveTo((x + 1) * k, y * k)
+            ctx.lineTo((x + 1) * k, (y + 1) * k)
+          }
+          if (y === 0 || st.fire_state[i - n] !== 1) {
+            ctx.moveTo(x * k, y * k)
+            ctx.lineTo((x + 1) * k, y * k)
+          }
+          if (y === n - 1 || st.fire_state[i + n] !== 1) {
+            ctx.moveTo(x * k, (y + 1) * k)
+            ctx.lineTo((x + 1) * k, (y + 1) * k)
+          }
+        }
+      }
+      ctx.stroke()
+
+      // 5. Depot / Command Base marker
       const [by, bx] = staticData.depot
       const dcx = (bx + 0.5) * k
       const dcy = (by + 0.5) * k
-      ctx.fillStyle = 'rgba(251, 191, 36, 0.25)'
+      ctx.fillStyle = 'rgba(229, 138, 66, 0.22)'
       ctx.beginPath()
       ctx.arc(dcx, dcy, k * 1.4, 0, Math.PI * 2)
       ctx.fill()
-      ctx.fillStyle = '#fbbf24'
-      ctx.strokeStyle = '#0e1114'
-      ctx.lineWidth = 1.5
+      ctx.fillStyle = '#E58A42'
+      ctx.strokeStyle = '#101820'
+      ctx.lineWidth = 1.6
       ctx.beginPath()
-      ctx.arc(dcx, dcy, k * 0.68, 0, Math.PI * 2)
+      ctx.arc(dcx, dcy, k * 0.65, 0, Math.PI * 2)
       ctx.fill()
       ctx.stroke()
 
-      // Draw unit target assignment vectors
+      // 6. Unit assignment vectors
       if (showVectors) {
         for (const u of st.units) {
           if (!u.target) continue
@@ -258,13 +324,13 @@ export function ForestCanvas({
           const ty = (u.target[0] + 0.5) * k
           ctx.save()
           ctx.setLineDash([4, 4])
-          ctx.lineWidth = 1.3
+          ctx.lineWidth = 1.5
           ctx.strokeStyle =
             u.mode === 'break'
-              ? 'rgba(210, 176, 106, 0.72)'
+              ? 'rgba(229, 138, 66, 0.85)'
               : u.mode === 'refill'
-                ? 'rgba(251, 191, 36, 0.55)'
-                : 'rgba(56, 189, 248, 0.68)'
+                ? 'rgba(229, 138, 66, 0.55)'
+                : 'rgba(213, 226, 236, 0.85)'
           ctx.beginPath()
           ctx.moveTo(ux, uy)
           ctx.lineTo(tx, ty)
@@ -273,42 +339,36 @@ export function ForestCanvas({
         }
       }
 
-      // Draw autonomous firefighting units (blue markers, distinct shape by role)
+      // 7. Autonomous firefighting units
       for (const u of st.units) {
         const cur = anim.get(u.id) ?? { y: u.y, x: u.x }
         const cx = (cur.x + 0.5) * k
         const cy = (cur.y + 0.5) * k
 
         if (u.acted) {
-          ctx.strokeStyle = `rgba(56, 189, 248, ${0.45 + 0.5 * pulse})`
+          ctx.strokeStyle = `rgba(213, 226, 236, ${0.35 + 0.4 * pulse})`
           ctx.lineWidth = 2
           ctx.beginPath()
-          ctx.arc(cx, cy, k * (1.5 + 0.6 * pulse), 0, Math.PI * 2)
+          ctx.arc(cx, cy, k * (1.4 + 0.4 * pulse), 0, Math.PI * 2)
           ctx.stroke()
         }
 
-        const fill =
-          u.kind === 'engine'
-            ? '#38bdf8'
-            : u.kind === 'crew'
-              ? '#60a5fa'
-              : '#0ea5e9'
-        ctx.fillStyle = u.charges > 0 ? fill : '#64748b'
-        ctx.strokeStyle = '#090c10'
+        const fill = u.charges > 0 ? '#D5E2EC' : '#8996A3'
+        ctx.fillStyle = fill
+        ctx.strokeStyle = '#101820'
         ctx.lineWidth = 1.8
 
         if (u.kind === 'engine') {
           ctx.beginPath()
-          ctx.arc(cx, cy, k * 0.78, 0, Math.PI * 2)
+          ctx.arc(cx, cy, k * 0.72, 0, Math.PI * 2)
           ctx.fill()
           ctx.stroke()
         } else if (u.kind === 'crew') {
-          const s = k * 0.68
+          const s = k * 0.62
           ctx.fillRect(cx - s, cy - s, s * 2, s * 2)
           ctx.strokeRect(cx - s, cy - s, s * 2, s * 2)
         } else {
-          // Helicopter diamond
-          const r = k * 0.95
+          const r = k * 0.9
           ctx.beginPath()
           ctx.moveTo(cx, cy - r)
           ctx.lineTo(cx + r, cy)
@@ -320,73 +380,40 @@ export function ForestCanvas({
         }
       }
 
-      // Selected / hovered cell crosshair
+      // 8. Selected & Hover cursors
       const drawCursor = (cy: number, cx: number, stroke: string) => {
         ctx.strokeStyle = stroke
         ctx.lineWidth = 2
         ctx.strokeRect(cx * k + 0.5, cy * k + 0.5, k - 1, k - 1)
       }
-      if (selectedCell) drawCursor(selectedCell[0], selectedCell[1], '#f8fafc')
-      if (hoverCell) drawCursor(hoverCell[0], hoverCell[1], clickMode === 'ignite' ? '#fb923c' : '#38bdf8')
+      if (selectedCellRef.current) drawCursor(selectedCellRef.current[0], selectedCellRef.current[1], '#F2F4F5')
+      if (hoverCellRef.current) {
+        drawCursor(hoverCellRef.current[0], hoverCellRef.current[1], clickMode === 'ignite' ? '#E58A42' : '#3677B8')
+      }
 
-      // Wind compass overlay (top-right corner)
-      const ox = W - 46
-      const oy = 46
-      const rad = (st.weather.to_deg * Math.PI) / 180
-      const len = Math.min(28, 12 + st.weather.speed_ms * 1.4)
-      ctx.fillStyle = 'rgba(14, 17, 20, 0.76)'
-      ctx.beginPath()
-      ctx.arc(ox, oy, 36, 0, Math.PI * 2)
-      ctx.fill()
-      ctx.strokeStyle = 'rgba(255,255,255,0.16)'
+      // 9. Clean GIS scale bar (bottom-left: 1.0 km = 10 cells)
+      ctx.fillStyle = 'rgba(29, 41, 53, 0.94)'
+      ctx.fillRect(12, W - 32, Math.round(10 * k) + 20, 22)
+      ctx.strokeStyle = 'rgba(46, 62, 78, 1)'
       ctx.lineWidth = 1
-      ctx.stroke()
-
-      ctx.fillStyle = '#939ea9'
-      ctx.font = '600 9px system-ui, sans-serif'
-      ctx.textAlign = 'center'
-      ctx.fillText('N', ox, oy - 24)
-
-      const dx = Math.sin(rad)
-      const dy = -Math.cos(rad)
-      const x1 = ox - dx * (len * 0.5)
-      const y1 = oy - dy * (len * 0.5)
-      const x2 = ox + dx * (len * 0.5)
-      const y2 = oy + dy * (len * 0.5)
-      ctx.strokeStyle = '#fbbf24'
-      ctx.fillStyle = '#fbbf24'
-      ctx.lineWidth = 2.4
-      ctx.beginPath()
-      ctx.moveTo(x1, y1)
-      ctx.lineTo(x2, y2)
-      ctx.stroke()
-      ctx.beginPath()
-      ctx.moveTo(x2, y2)
-      ctx.lineTo(x2 - dx * 8 + dy * 5, y2 - dy * 8 - dx * 5)
-      ctx.lineTo(x2 - dx * 8 - dy * 5, y2 - dy * 8 + dx * 5)
-      ctx.closePath()
-      ctx.fill()
-
-      // Scale bar (bottom-left: 1 km = 10 cells)
-      ctx.fillStyle = 'rgba(14, 17, 20, 0.78)'
-      ctx.fillRect(10, W - 28, Math.round(10 * k) + 16, 20)
-      ctx.strokeStyle = '#e6e2d8'
+      ctx.strokeRect(12, W - 32, Math.round(10 * k) + 20, 22)
+      ctx.strokeStyle = '#D5E2EC'
       ctx.lineWidth = 2
       ctx.beginPath()
-      ctx.moveTo(18, W - 15)
-      ctx.lineTo(18 + 10 * k, W - 15)
+      ctx.moveTo(22, W - 16)
+      ctx.lineTo(22 + 10 * k, W - 16)
       ctx.stroke()
-      ctx.fillStyle = '#e6e2d8'
-      ctx.font = '500 10px system-ui, sans-serif'
+      ctx.fillStyle = '#F2F4F5'
+      ctx.font = '600 10px "IBM Plex Mono", monospace'
       ctx.textAlign = 'left'
-      ctx.fillText('1.0 km', 18, W - 20)
+      ctx.fillText('1.0 km', 22, W - 21)
 
       raf = requestAnimationFrame(render)
     }
 
     raf = requestAnimationFrame(render)
     return () => cancelAnimationFrame(raf)
-  }, [layer, showRiskOverlay, showVectors, staticData, clickMode, selectedCell, hoverCell, n])
+  }, [layer, showRiskOverlay, showVectors, staticData, clickMode, n, elevMin, elevMax])
 
   const getCoords = (e: React.MouseEvent<HTMLCanvasElement>): [number, number] | null => {
     const cv = canvasRef.current
@@ -398,28 +425,38 @@ export function ForestCanvas({
     return [y, x]
   }
 
+  const hoverIdx = hoverCell ? hoverCell[0] * n + hoverCell[1] : null
+
   return (
-    <div className="relative w-full h-full flex items-center justify-center bg-[#0a0d10] rounded-lg border border-line overflow-hidden p-1.5">
+    <div className="relative w-full h-full flex items-center justify-center bg-obsidian rounded-lg border border-line overflow-hidden p-2">
       <canvas
         ref={canvasRef}
-        width={640}
-        height={640}
-        className={`block aspect-square max-w-full max-h-full w-auto h-auto select-none ${
+        width={768}
+        height={768}
+        className={`block aspect-square max-w-full max-h-full w-auto h-auto rounded border border-line/70 select-none ${
           clickMode === 'ignite' ? 'cursor-crosshair' : 'cursor-pointer'
         }`}
         style={{ width: 'min(100%, 66vh)', height: 'auto' }}
-        onMouseMove={(e) => setHoverCell(getCoords(e))}
-        onMouseLeave={() => setHoverCell(null)}
+        onMouseMove={(e) => {
+          const c = getCoords(e)
+          hoverCellRef.current = c
+          setHoverCell(c)
+        }}
+        onMouseLeave={() => {
+          hoverCellRef.current = null
+          setHoverCell(null)
+        }}
         onClick={(e) => {
           const coords = getCoords(e)
           if (coords) onCellClick(coords[0], coords[1])
         }}
       />
-      {hoverCell && (
-        <div className="pointer-events-none absolute top-2.5 left-2.5 px-2.5 py-1 rounded bg-[#0e1114]/85 border border-line text-[11px] text-ink tabular-nums backdrop-blur-xs">
-          Cell ({hoverCell[0]}, {hoverCell[1]}) · {(hoverCell[1] * 0.1).toFixed(1)} km E, {(hoverCell[0] * 0.1).toFixed(1)} km S ·{' '}
-          <span className={clickMode === 'ignite' ? 'text-orange-400 font-medium' : 'text-sky-400 font-medium'}>
-            {clickMode === 'ignite' ? 'Click to ignite' : 'Click to inspect'}
+      {hoverCell && hoverIdx !== null && (
+        <div className="pointer-events-none absolute top-3 left-3 px-2.5 py-1 rounded bg-charcoal/90 border border-line text-[11px] text-ink tabular-nums shadow-md">
+          Cell ({hoverCell[0]}, {hoverCell[1]}) · {Math.round(staticData.elevation[hoverIdx])} m · Risk{' '}
+          {(Math.max(staticData.ignition_risk[hoverIdx], simState.priority_risk[hoverIdx])).toFixed(2)} ·{' '}
+          <span className={clickMode === 'ignite' ? 'text-fire font-semibold' : 'text-agent font-semibold'}>
+            {clickMode === 'ignite' ? 'Ignite' : 'Inspect'}
           </span>
         </div>
       )}

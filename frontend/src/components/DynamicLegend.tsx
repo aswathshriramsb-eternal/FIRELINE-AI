@@ -15,8 +15,8 @@ export function DynamicLegend({ layerState, allowedIds }: DynamicLegendProps) {
   if (activeLegends.length === 0) return null
 
   return (
-    <div className="pointer-events-none max-w-[235px] max-h-[250px] overflow-y-auto bg-[#0e1114]/88 border border-line/90 rounded-lg p-2.5 space-y-2 text-[10px] backdrop-blur-xs">
-      <div className="text-[10px] font-semibold uppercase tracking-wider text-muted border-b border-line/70 pb-1">
+    <div className="pointer-events-none max-w-[235px] max-h-[250px] overflow-y-auto bg-charcoal border border-line rounded-lg p-2.5 space-y-2 text-[10px] shadow-md">
+      <div className="text-[10px] font-semibold uppercase tracking-wider text-muted border-b border-line pb-1">
         Active Layer Legend ({activeLegends.length})
       </div>
       {activeLegends.map((def) => {

@@ -9,6 +9,7 @@ import type {
   WeatherOverrides,
 } from '../types'
 import { PlotlyChart } from './PlotlyChart'
+import { NexusBadge, NexusButton, NexusCard, NexusEmptyState, NexusMetricStrip, NexusPageHeader } from './ui/NexusUI'
 
 interface CompareViewProps {
   scenarios: ScenarioMeta[]
@@ -68,92 +69,93 @@ export function CompareView({
 
   return (
     <div className="space-y-4">
-      <div className="bg-panel border border-line rounded-lg p-4 flex flex-wrap items-end justify-between gap-3">
-        <div>
-          <h2 className="text-base font-semibold text-ink flex items-center gap-2">
-            <BarChart3 className="w-4 h-4 text-fire" />
-            Baseline vs Optimised Strategy Comparison
-          </h2>
-          <p className="text-xs text-muted mt-0.5">
-            All strategies run live on identical initial conditions, ignitions, weather, and random seeds. No fabricated metrics.
-          </p>
-        </div>
+      <NexusPageHeader
+        title="Baseline vs Optimised Strategy Comparison"
+        description="All strategies execute live on identical initial conditions, ignitions, weather, and random seeds."
+        icon={<BarChart3 className="w-4 h-4 text-fire" />}
+        badges={
+          <>
+            <NexusBadge tone="orange">DETERMINISTIC BENCHMARK</NexusBadge>
+            <NexusBadge tone="cyan">WILCOXON STATS</NexusBadge>
+          </>
+        }
+        actions={
+          <div className="flex flex-wrap items-end gap-2">
+            <label className="text-[11px] text-muted flex flex-col gap-1">
+              Scenario
+              <select
+                value={scenarioId}
+                onChange={(e) => setScenarioId(e.target.value)}
+                className="bg-charcoal border border-line rounded px-2.5 py-1.5 text-xs text-ink"
+              >
+                {scenarios.map((s) => (
+                  <option key={s.id} value={s.id}>
+                    {s.name}
+                  </option>
+                ))}
+              </select>
+            </label>
+            <label className="text-[11px] text-muted flex flex-col gap-1">
+              Seed
+              <input
+                type="number"
+                min={0}
+                max={9999}
+                value={seed}
+                onChange={(e) => setSeed(Math.max(0, Number(e.target.value)))}
+                className="w-20 bg-charcoal border border-line rounded px-2.5 py-1.5 text-xs text-ink tabular-nums"
+              />
+            </label>
+            <NexusButton variant="danger" onClick={runSingle} disabled={loadingSingle}>
+              {loadingSingle ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <Play className="w-3.5 h-3.5" />}
+              Run Seed Comparison
+            </NexusButton>
 
-        <div className="flex flex-wrap items-end gap-2">
-          <label className="text-[11px] text-muted flex flex-col gap-1">
-            Scenario
-            <select
-              value={scenarioId}
-              onChange={(e) => setScenarioId(e.target.value)}
-              className="bg-charcoal border border-line rounded px-2.5 py-1.5 text-xs text-ink"
-            >
-              {scenarios.map((s) => (
-                <option key={s.id} value={s.id}>
-                  {s.name}
-                </option>
-              ))}
-            </select>
-          </label>
-          <label className="text-[11px] text-muted flex flex-col gap-1">
-            Seed
-            <input
-              type="number"
-              min={0}
-              max={9999}
-              value={seed}
-              onChange={(e) => setSeed(Math.max(0, Number(e.target.value)))}
-              className="w-20 bg-charcoal border border-line rounded px-2.5 py-1.5 text-xs text-ink tabular-nums"
-            />
-          </label>
-          <button
-            onClick={runSingle}
-            disabled={loadingSingle}
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded bg-fire hover:bg-orange-400 text-[#120902] font-semibold text-xs disabled:opacity-50 cursor-pointer"
-          >
-            {loadingSingle ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <Play className="w-3.5 h-3.5" />}
-            Run Seed Comparison
-          </button>
+            <div className="h-7 w-px bg-line mx-1 hidden sm:block" />
 
-          <div className="h-7 w-px bg-line mx-1 hidden sm:block" />
-
-          <label className="text-[11px] text-muted flex flex-col gap-1">
-            Batch Seeds
-            <input
-              type="number"
-              min={2}
-              max={30}
-              value={numSeeds}
-              onChange={(e) => setNumSeeds(Math.max(2, Math.min(30, Number(e.target.value))))}
-              className="w-16 bg-charcoal border border-line rounded px-2.5 py-1.5 text-xs text-ink tabular-nums"
-            />
-          </label>
-          <button
-            onClick={runBatch}
-            disabled={loadingBatch}
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded bg-purple-600 hover:bg-purple-500 text-white font-semibold text-xs disabled:opacity-50 cursor-pointer"
-          >
-            {loadingBatch ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <BarChart3 className="w-3.5 h-3.5" />}
-            Run Multi-Seed Stats
-          </button>
-        </div>
-      </div>
+            <label className="text-[11px] text-muted flex flex-col gap-1">
+              Batch Seeds
+              <input
+                type="number"
+                min={2}
+                max={30}
+                value={numSeeds}
+                onChange={(e) => setNumSeeds(Math.max(2, Math.min(30, Number(e.target.value))))}
+                className="w-16 bg-charcoal border border-line rounded px-2.5 py-1.5 text-xs text-ink tabular-nums"
+              />
+            </label>
+            <NexusButton variant="primary" onClick={runBatch} disabled={loadingBatch}>
+              {loadingBatch ? <Loader2 className="w-3.5 h-3.5 animate-spin" /> : <BarChart3 className="w-3.5 h-3.5" />}
+              Run Multi-Seed Stats
+            </NexusButton>
+          </div>
+        }
+      />
 
       {error && (
-        <div className="bg-red-950/50 border border-red-700/60 text-red-200 rounded-lg px-3 py-2 text-xs">
+        <div className="bg-critical/15 border border-critical/45 text-critical rounded-lg px-3 py-2 text-xs">
           {error}
         </div>
       )}
 
       {!single && !batch && (
-        <div className="bg-panel border border-dashed border-line rounded-lg p-10 text-center text-sm text-muted">
-          Click <strong className="text-ink">Run Seed Comparison</strong> to execute Baseline, Optimised, and De-conflicted Greedy Ablation live on the same seed, or <strong className="text-ink">Run Multi-Seed Stats</strong> for paired Wilcoxon significance tests.
-        </div>
+        <NexusEmptyState
+          title="No Strategy Benchmark Executed Yet"
+          description="Run a single-seed deterministic comparison or a multi-seed paired Wilcoxon statistical test to evaluate Optimised MILP vs Nearest-Unit Baseline."
+          action={
+            <NexusButton variant="danger" onClick={runSingle} disabled={loadingSingle}>
+              <Play className="w-3.5 h-3.5" />
+              Run Seed Comparison
+            </NexusButton>
+          }
+        />
       )}
 
       {single && (
         <div className="space-y-4">
-          <div className="grid grid-cols-2 md:grid-cols-5 gap-3 tabular-nums">
-            {[
+          <NexusMetricStrip
+            className="lg:grid-cols-5"
+            items={[
               ['Burned Area Change', single.delta.burned_km2_reduction_pct],
               ['Containment Time', single.delta.contain_time_reduction_pct],
               ['Charges Used', single.delta.charges_reduction_pct],
@@ -163,17 +165,14 @@ export function CompareView({
               const val = Number(rawVal)
               const better = val > 0
               const worse = val < 0
-              return (
-                <div key={String(label)} className="bg-panel border border-line rounded-lg p-3">
-                  <div className="text-[11px] text-muted">{label}</div>
-                  <div className={`text-xl font-semibold mt-0.5 ${better ? 'text-safe' : worse ? 'text-amber-300' : 'text-ink'}`}>
-                    {better ? `−${val}%` : worse ? `+${Math.abs(val)}%` : '0%'}
-                  </div>
-                  <div className="text-[10px] text-muted">seed {single.seed} vs baseline</div>
-                </div>
-              )
+              return {
+                label: String(label),
+                value: better ? `−${val}%` : worse ? `+${Math.abs(val)}%` : '0%',
+                sub: `Seed ${single.seed} vs baseline`,
+                toneClass: better ? 'text-agent' : worse ? 'text-depot' : 'text-ink',
+              }
             })}
-          </div>
+          />
 
           {/* Grouped Bar Chart: Baseline vs Optimised */}
           <div className="bg-panel border border-line rounded-lg p-3">
@@ -194,7 +193,7 @@ export function CompareView({
                   ],
                   type: 'bar',
                   name: 'Baseline',
-                  marker: { color: '#ef4444' },
+                  marker: { color: '#E58A42' },
                 },
                 {
                   x: ['Burned (ha)', 'Contain (steps)', 'Charges Used', 'Travel (km)', 'Assignments'],
@@ -207,12 +206,12 @@ export function CompareView({
                   ],
                   type: 'bar',
                   name: 'Optimised',
-                  marker: { color: '#22c55e' },
+                  marker: { color: '#3677B8' },
                 },
               ]}
               layout={{
                 barmode: 'group',
-                yaxis: { gridcolor: '#222a32' },
+                yaxis: { gridcolor: '#2E3E4E' },
                 legend: { orientation: 'h', y: 1.15 },
                 margin: { l: 44, r: 16, t: 28, b: 36 },
               }}
@@ -233,7 +232,7 @@ export function CompareView({
                     type: 'scatter',
                     mode: 'lines',
                     name: 'Baseline (Nearest)',
-                    line: { color: '#ef4444', width: 2.3 },
+                    line: { color: '#E58A42', width: 2.3 },
                   },
                   {
                     x: single.strategies.optimised.series_burned_km2.map((_, i) => +((i + 1) / 6).toFixed(2)),
@@ -241,7 +240,7 @@ export function CompareView({
                     type: 'scatter',
                     mode: 'lines',
                     name: 'Optimised (AI + Hungarian)',
-                    line: { color: '#22c55e', width: 2.5 },
+                    line: { color: '#D5E2EC', width: 2.5 },
                   },
                   {
                     x: single.strategies.assign_only.series_burned_km2.map((_, i) => +((i + 1) / 6).toFixed(2)),
@@ -249,12 +248,12 @@ export function CompareView({
                     type: 'scatter',
                     mode: 'lines',
                     name: 'Ablation (Assign Only)',
-                    line: { color: '#a855f7', width: 1.8, dash: 'dot' },
+                    line: { color: '#3677B8', width: 1.8, dash: 'dot' },
                   },
                 ]}
                 layout={{
-                  xaxis: { title: 'Time (h)', gridcolor: '#222a32' },
-                  yaxis: { title: 'Burned Area (km²)', gridcolor: '#222a32' },
+                  xaxis: { title: 'Time (h)', gridcolor: '#2E3E4E' },
+                  yaxis: { title: 'Burned Area (km²)', gridcolor: '#2E3E4E' },
                   legend: { orientation: 'h', y: 1.15 },
                   margin: { l: 48, r: 16, t: 28, b: 36 },
                 }}
@@ -269,9 +268,9 @@ export function CompareView({
                 <thead>
                   <tr className="border-b border-line text-muted">
                     <th className="text-left py-2">Metric</th>
-                    <th className="text-right py-2 text-red-400">Baseline</th>
-                    <th className="text-right py-2 text-purple-300">Assign Only</th>
-                    <th className="text-right py-2 text-safe">Optimised</th>
+                    <th className="text-right py-2 text-fire">Baseline</th>
+                    <th className="text-right py-2 text-risk">Assign Only</th>
+                    <th className="text-right py-2 text-agent">Optimised</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -319,9 +318,9 @@ export function CompareView({
               Multi-Seed Paired Statistics ({batch.seeds} seeds · {batch.scenario_id})
             </h3>
             <div className="text-xs text-ink tabular-nums">
-              Containment: <span className="text-red-400">{Math.round(batch.summary.containment_rate.baseline * 100)}%</span> →{' '}
-              <span className="text-safe font-semibold">{Math.round(batch.summary.containment_rate.optimised * 100)}%</span> · Win Rate:{' '}
-              <span className="text-safe font-semibold">{Math.round(batch.summary.win_rate_burned * 100)}%</span>
+              Containment: <span className="text-fire">{Math.round(batch.summary.containment_rate.baseline * 100)}%</span> →{' '}
+              <span className="text-agent font-semibold">{Math.round(batch.summary.containment_rate.optimised * 100)}%</span> · Win Rate:{' '}
+              <span className="text-agent font-semibold">{Math.round(batch.summary.win_rate_burned * 100)}%</span>
             </div>
           </div>
           <table className="w-full text-xs tabular-nums">
@@ -378,7 +377,7 @@ export function CompareView({
             </h3>
             <button
               onClick={onClearSavedRuns}
-              className="inline-flex items-center gap-1 text-xs text-muted hover:text-red-400 cursor-pointer"
+              className="inline-flex items-center gap-1 text-xs text-muted hover:text-critical cursor-pointer"
             >
               <Trash2 className="w-3.5 h-3.5" /> Clear
             </button>

@@ -18,8 +18,12 @@ venv/
 *.log
 .env
 .env.*
+!.env.example
 *.pem
 *.key
+*firebase-adminsdk*.json
+*service-account*.json
+FIRELINE-ALERT/android-app/app/google-services.json
 
 # Android Studio / Gradle Caches & Builds
 FIRELINE-ALERT/android-app/.gradle/

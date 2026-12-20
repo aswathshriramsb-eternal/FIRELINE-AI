@@ -78,7 +78,7 @@ export function CellInspector({ entity, onClear, onNavigateTo }: CellInspectorPr
     <div className="bg-panel border border-line rounded-lg p-3">
       <div className="flex items-center justify-between gap-2 mb-1.5">
         <span className="text-[11px] font-semibold uppercase tracking-wider text-muted flex items-center gap-1.5">
-          <MapPin className="w-3.5 h-3.5 text-purple-300" />
+          <MapPin className="w-3.5 h-3.5 text-electric" />
           Feature Inspector
         </span>
         {entity && (
@@ -99,7 +99,7 @@ export function CellInspector({ entity, onClear, onNavigateTo }: CellInspectorPr
       ) : entity.kind === 'accommodation' ? (
         <div className="space-y-1.5 text-[11px] tabular-nums">
           <div className="font-semibold text-ink">{entity.name}</div>
-          <div className="text-[10px] uppercase text-purple-300">
+          <div className="text-[10px] uppercase text-agent font-mono">
             Accommodation · {entity.category.replace('_', ' ')}
           </div>
           <div className="grid grid-cols-2 gap-1.5 pt-1 border-t border-line/60">
@@ -109,7 +109,7 @@ export function CellInspector({ entity, onClear, onNavigateTo }: CellInspectorPr
             {entity.osmId && <div><span className="text-muted">OSM:</span> #{entity.osmId}</div>}
           </div>
           {entity.phone && (
-            <div className="flex items-center gap-1.5 text-emerald-300">
+            <div className="flex items-center gap-1.5 text-agent font-mono">
               <Phone className="w-3 h-3" /> {entity.phone}
             </div>
           )}
@@ -165,7 +165,7 @@ export function CellInspector({ entity, onClear, onNavigateTo }: CellInspectorPr
       ) : entity.kind === 'place' ? (
         <div className="space-y-1 text-[11px] tabular-nums">
           <div className="font-semibold text-ink">{entity.name}</div>
-          <div className="text-[10px] uppercase text-emerald-300">{entity.category}</div>
+          <div className="text-[10px] uppercase text-agent font-mono">{entity.category}</div>
           <div className="grid grid-cols-2 gap-1.5 pt-1 border-t border-line/60">
             <div><span className="text-muted">Lat:</span> {entity.lat}°N</div>
             <div><span className="text-muted">Lon:</span> {entity.lon}°E</div>
@@ -219,11 +219,11 @@ export function CellInspector({ entity, onClear, onNavigateTo }: CellInspectorPr
               <div className="flex justify-between"><span className="text-muted">Intensity</span><span>{entity.fireIntensity}</span></div>
             )}
             {entity.predictedRisk !== undefined && (
-              <div className="flex justify-between"><span className="text-muted">Risk</span><span className="text-purple-300">{entity.predictedRisk}</span></div>
+              <div className="flex justify-between"><span className="text-muted">Risk</span><span className="text-fire font-mono">{entity.predictedRisk}</span></div>
             )}
           </div>
           {entity.predictedReason && (
-            <p className="text-[10px] text-purple-200/90 bg-purple-950/25 border border-purple-500/35 rounded p-1.5">
+            <p className="text-[10px] text-agent bg-charcoal border border-line rounded p-1.5">
               {entity.predictedReason}
             </p>
           )}

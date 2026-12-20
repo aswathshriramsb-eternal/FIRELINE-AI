@@ -1,4 +1,5 @@
 """Shared configuration and constants for FIRELINE AI Digital Twin."""
+import os
 from pathlib import Path
 import numpy as np
 
@@ -51,3 +52,26 @@ ROOT_DIR: Path = Path(__file__).resolve().parents[2]
 DATA_RAW_DIR: Path = ROOT_DIR / "data" / "raw"
 DATA_CLEAN_DIR: Path = ROOT_DIR / "data" / "clean"
 OUTPUTS_DIR: Path = ROOT_DIR / "outputs"
+
+
+def load_env_file(env_path: Path) -> None:
+    """Load KEY=VALUE lines from a local .env file without overriding deployed host env vars."""
+    if not env_path.is_file():
+        return
+    for raw_line in env_path.read_text(encoding="utf-8").splitlines():
+        line = raw_line.strip()
+        if not line or line.startswith("#") or "=" not in line:
+            continue
+        if line.startswith("export "):
+            line = line[7:].strip()
+        key, value = line.split("=", 1)
+        key = key.strip()
+        value = value.strip()
+        if len(value) >= 2 and value[0] == value[-1] and value[0] in ('"', "'"):
+            value = value[1:-1]
+        if key:
+            os.environ.setdefault(key, value)
+
+
+load_env_file(ROOT_DIR / ".env")
+load_env_file(ROOT_DIR / ".env.local")

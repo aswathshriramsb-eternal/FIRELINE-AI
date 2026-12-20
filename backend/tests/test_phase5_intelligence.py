@@ -6,7 +6,8 @@ from fastapi.testclient import TestClient
 from backend.api.main import app
 
 
-def test_phase5_intelligence_and_alert_emit() -> None:
+def test_phase5_intelligence_and_alert_emit(monkeypatch) -> None:
+    monkeypatch.delenv("FIRELINE_ALERT_URL", raising=False)
     with TestClient(app) as client:
         # Advance 3 steps so burning cells exist for smoke estimate
         client.post("/api/step", json={"steps": 3})

@@ -99,7 +99,7 @@ export function SystemHealthView() {
       />
 
       {error && (
-        <div className="p-3 rounded-lg bg-red-950/60 border border-red-800 text-xs text-red-200">
+        <div className="p-3 rounded-lg bg-critical/15 border border-critical/45 text-xs text-critical">
           Failed to load model status registry: {error}
         </div>
       )}
